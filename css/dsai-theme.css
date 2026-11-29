@@ -1,0 +1,1139 @@
+/**
+ * COEP Tech DSAI Club - Shared Design System & Theme Stylesheet
+ * Academic Year 2026-27 Redesign
+ * 
+ * Target Aesthetics: Academic, Professional, Modern, Technology-Oriented
+ * Strictly avoids: neon effects, streetwear/hip-hop styles, gaming/cyberpunk themes
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Restrained Institutional Color Palette */
+  --dsai-navy: #0B132B;
+  --dsai-slate: #1C2541;
+  --dsai-canvas: #F8FAFC;
+  --dsai-card-bg: #FFFFFF;
+  --dsai-border: #E2E8F0;
+  --dsai-border-hover: #CBD5E1;
+  --dsai-text: #0F172A;
+  --dsai-muted: #64748B;
+  --dsai-accent: #2563EB;
+  --dsai-accent-hover: #1D4ED8;
+  --dsai-accent-subtle: #EFF6FF;
+  --dsai-accent-border: #BFDBFE;
+
+  /* Typography */
+  --dsai-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Elevation & Shadows */
+  --dsai-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --dsai-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --dsai-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+  --dsai-shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.09);
+
+  /* Radius */
+  --dsai-radius-sm: 6px;
+  --dsai-radius-md: 10px;
+  --dsai-radius-lg: 14px;
+  --dsai-radius-pill: 9999px;
+
+  /* Dimensions */
+  --dsai-nav-height: 72px;
+  --dsai-container-max: 1200px;
+
+  /* Transitions */
+  --dsai-transition: all 0.2s ease-in-out;
+}
+
+/* Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--dsai-font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dsai-text);
+  background-color: var(--dsai-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  padding-top: var(--dsai-nav-height);
+}
+
+/* Accessibility: Support Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus outline for keyboard navigation */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--dsai-accent);
+  outline-offset: 2px;
+}
+
+/* Layout Utilities */
+.dsai-container {
+  width: 100%;
+  max-width: var(--dsai-container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.dsai-section {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.dsai-section-sm {
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+
+.dsai-section-title-wrap {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 40px auto;
+}
+
+.dsai-section-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dsai-accent);
+  background-color: var(--dsai-accent-subtle);
+  border: 1px solid var(--dsai-accent-border);
+  padding: 4px 12px;
+  border-radius: var(--dsai-radius-pill);
+  margin-bottom: 12px;
+}
+
+.dsai-section-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--dsai-navy);
+  margin: 0 0 12px 0;
+  letter-spacing: -0.02em;
+}
+
+.dsai-section-subtitle {
+  font-size: 16px;
+  color: var(--dsai-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Global Navbar */
+.dsai-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--dsai-nav-height);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--dsai-border);
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  transition: var(--dsai-transition);
+}
+
+.dsai-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.dsai-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--dsai-navy);
+}
+
+.dsai-brand-logos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dsai-brand-logos img {
+  height: 42px;
+  width: auto;
+  border-radius: 4px;
+  display: block;
+  object-fit: contain;
+}
+
+.dsai-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.dsai-brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dsai-navy);
+  letter-spacing: -0.01em;
+}
+
+.dsai-brand-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--dsai-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Nav Links */
+.dsai-nav-menu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 6px;
+}
+
+.dsai-nav-item {
+  position: relative;
+}
+
+.dsai-nav-link {
+  display: block;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dsai-slate);
+  text-decoration: none;
+  border-radius: var(--dsai-radius-sm);
+  transition: var(--dsai-transition);
+}
+
+.dsai-nav-link:hover {
+  color: var(--dsai-accent);
+  background-color: var(--dsai-accent-subtle);
+}
+
+.dsai-nav-link.active {
+  color: var(--dsai-accent);
+  font-weight: 600;
+  background-color: var(--dsai-accent-subtle);
+}
+
+/* Mobile Toggler */
+.dsai-nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--dsai-border);
+  padding: 8px 10px;
+  border-radius: var(--dsai-radius-sm);
+  cursor: pointer;
+  color: var(--dsai-slate);
+}
+
+.dsai-nav-toggle:focus {
+  outline: 2px solid var(--dsai-accent);
+}
+
+.dsai-nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--dsai-slate);
+  margin: 4px 0;
+  transition: var(--dsai-transition);
+}
+
+/* Cards */
+.dsai-card {
+  background: var(--dsai-card-bg);
+  border: 1px solid var(--dsai-border);
+  border-radius: var(--dsai-radius-md);
+  padding: 24px;
+  box-shadow: var(--dsai-shadow-xs);
+  transition: var(--dsai-transition);
+}
+
+.dsai-card:hover {
+  border-color: var(--dsai-border-hover);
+  box-shadow: var(--dsai-shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Buttons */
+.dsai-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--dsai-font);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: var(--dsai-radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: var(--dsai-transition);
+}
+
+.dsai-btn-primary {
+  background-color: var(--dsai-accent);
+  color: #FFFFFF !important;
+}
+
+.dsai-btn-primary:hover {
+  background-color: var(--dsai-accent-hover);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+.dsai-btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--dsai-slate) !important;
+  border-color: var(--dsai-border);
+}
+
+.dsai-btn-secondary:hover {
+  border-color: var(--dsai-accent);
+  color: var(--dsai-accent) !important;
+  background-color: var(--dsai-accent-subtle);
+}
+
+.dsai-btn-outline {
+  background-color: transparent;
+  color: var(--dsai-accent) !important;
+  border-color: var(--dsai-accent);
+}
+
+.dsai-btn-outline:hover {
+  background-color: var(--dsai-accent);
+  color: #FFFFFF !important;
+}
+
+/* Academic Year Navigation Tabs */
+.dsai-year-selector {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 24px 0 36px 0;
+}
+
+.dsai-year-tab {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--dsai-muted);
+  background: var(--dsai-card-bg);
+  border: 1px solid var(--dsai-border);
+  border-radius: var(--dsai-radius-pill);
+  transition: var(--dsai-transition);
+}
+
+.dsai-year-tab:hover {
+  color: var(--dsai-accent);
+  border-color: var(--dsai-accent);
+  background: var(--dsai-accent-subtle);
+}
+
+.dsai-year-tab.active {
+  color: #FFFFFF;
+  background: var(--dsai-navy);
+  border-color: var(--dsai-navy);
+  font-weight: 600;
+}
+
+/* Footer */
+.dsai-footer {
+  background-color: var(--dsai-navy);
+  color: #94A3B8;
+  padding-top: 56px;
+  padding-bottom: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dsai-footer a {
+  color: #CBD5E1;
+  text-decoration: none;
+  transition: var(--dsai-transition);
+}
+
+.dsai-footer a:hover {
+  color: #FFFFFF;
+}
+
+.dsai-footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.dsai-footer-brand h4 {
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+}
+
+.dsai-footer-brand p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+  color: #94A3B8;
+}
+
+.dsai-footer-dept {
+  font-size: 13px;
+  color: #94A3B8;
+  line-height: 1.5;
+  border-left: 2px solid var(--dsai-accent);
+  padding-left: 12px;
+  margin-top: 14px;
+}
+
+.dsai-footer-col h5 {
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  letter-spacing: 0.02em;
+}
+
+.dsai-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dsai-footer-links li {
+  margin-bottom: 10px;
+}
+
+.dsai-footer-links a {
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dsai-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.dsai-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--dsai-radius-sm);
+  color: #CBD5E1 !important;
+  transition: var(--dsai-transition);
+}
+
+.dsai-social-btn:hover {
+  background: var(--dsai-accent);
+  color: #FFFFFF !important;
+  border-color: var(--dsai-accent);
+  transform: translateY(-2px);
+}
+
+.dsai-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #64748B;
+}
+
+/* Hero Section */
+.dsai-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border-bottom: 1px solid var(--dsai-border);
+  padding: 60px 0 50px 0;
+  position: relative;
+}
+
+.dsai-hero-inner {
+  max-width: 900px;
+}
+
+.dsai-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dsai-accent);
+  background-color: var(--dsai-accent-subtle);
+  border: 1px solid var(--dsai-accent-border);
+  padding: 5px 14px;
+  border-radius: var(--dsai-radius-pill);
+  margin-bottom: 18px;
+}
+
+.dsai-hero-title {
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--dsai-navy);
+  line-height: 1.25;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.025em;
+}
+
+.dsai-hero-lead {
+  font-size: 17px;
+  color: var(--dsai-muted);
+  line-height: 1.65;
+  margin: 0 0 28px 0;
+  max-width: 780px;
+}
+
+.dsai-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Verified Metrics Bar */
+.dsai-metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--dsai-border);
+}
+
+.dsai-metric-card {
+  background: #FFFFFF;
+  border: 1px solid var(--dsai-border);
+  border-radius: var(--dsai-radius-md);
+  padding: 16px 20px;
+  box-shadow: var(--dsai-shadow-xs);
+  transition: var(--dsai-transition);
+}
+
+.dsai-metric-card:hover {
+  border-color: var(--dsai-border-hover);
+  transform: translateY(-2px);
+}
+
+.dsai-metric-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dsai-navy);
+  margin-bottom: 4px;
+}
+
+.dsai-metric-label {
+  font-size: 12px;
+  color: var(--dsai-muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Vision & Mission Grid */
+.dsai-vision-mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.dsai-vm-card {
+  background: #FFFFFF;
+  border: 1px solid var(--dsai-border);
+  border-radius: var(--dsai-radius-md);
+  padding: 32px;
+  box-shadow: var(--dsai-shadow-xs);
+  display: flex;
+  flex-direction: column;
+}
+
+.dsai-vm-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dsai-vm-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--dsai-radius-sm);
+  background-color: var(--dsai-accent-subtle);
+  color: var(--dsai-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.dsai-vm-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dsai-navy);
+  margin: 0;
+}
+
+.dsai-vm-intro {
+  font-size: 15px;
+  color: var(--dsai-muted);
+  line-height: 1.6;
+  margin: 0 0 18px 0;
+}
+
+.dsai-vm-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dsai-vm-list li {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dsai-text);
+}
+
+.dsai-vm-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--dsai-canvas);
+  border: 1px solid var(--dsai-border);
+  color: var(--dsai-accent);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+/* Four Pillars Grid */
+.dsai-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.dsai-pillar-card {
+  background: #FFFFFF;
+  border: 1px solid var(--dsai-border);
+  border-radius: var(--dsai-radius-md);
+  padding: 24px;
+  box-shadow: var(--dsai-shadow-xs);
+  transition: var(--dsai-transition);
+}
+
+.dsai-pillar-card:hover {
+  border-color: var(--dsai-accent);
+  box-shadow: var(--dsai-shadow-md);
+  transform: translateY(-2px);
+}
+
+.dsai-pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--dsai-radius-sm);
+  background-color: var(--dsai-accent-subtle);
+  color: var(--dsai-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.dsai-pillar-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dsai-navy);
+  margin: 0 0 10px 0;
+}
+
+.dsai-pillar-desc {
+  font-size: 14px;
+  color: var(--dsai-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Highlights Grid */
+.dsai-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.dsai-highlight-card {
+  background: #FFFFFF;
+  border: 1px solid var(--dsai-border);
+  border-radius: var(--dsai-radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--dsai-shadow-xs);
+  transition: var(--dsai-transition);
+}
+
+.dsai-highlight-card:hover {
+  border-color: var(--dsai-border-hover);
+  box-shadow: var(--dsai-shadow-md);
+  transform: translateY(-2px);
+}
+
+.dsai-highlight-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.dsai-highlight-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dsai-navy);
+  margin: 0 0 10px 0;
+  line-height: 1.35;
+}
+
+.dsai-highlight-desc {
+  font-size: 14px;
+  color: var(--dsai-muted);
+  line-height: 1.55;
+  margin: 0 0 18px 0;
+  flex-grow: 1;
+}
+
+.dsai-highlight-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dsai-accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--dsai-transition);
+}
+
+.dsai-highlight-link:hover {
+  color: var(--dsai-accent-hover);
+  text-decoration: underline;
+}
+
+/* Quick Navigation Banner */
+.dsai-quick-banner {
+  background: #FFFFFF;
+  border: 1px solid var(--dsai-border);
+  border-radius: var(--dsai-radius-md);
+  padding: 32px;
+  text-align: center;
+}
+
+.dsai-quick-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Team & Member Cards */
+.dsai-team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.dsai-faculty-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.dsai-faculty-grid .dsai-member-card {
+  width: 100%;
+  max-width: 320px;
+}
+
+.dsai-member-card {
+  background: #FFFFFF;
+  border: 1px solid var(--dsai-border);
+  border-radius: var(--dsai-radius-md);
+  overflow: hidden;
+  box-shadow: var(--dsai-shadow-xs);
+  transition: var(--dsai-transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.dsai-member-card:hover {
+  border-color: var(--dsai-border-hover);
+  box-shadow: var(--dsai-shadow-md);
+  transform: translateY(-3px);
+}
+
+.dsai-member-img-wrap {
+  width: 100%;
+  height: 270px;
+  background-color: #F1F5F9;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dsai-member-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.3s ease;
+}
+
+.dsai-member-card:hover .dsai-member-img {
+  transform: scale(1.03);
+}
+
+.dsai-member-body {
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex-grow: 1;
+}
+
+.dsai-member-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dsai-navy);
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+.dsai-member-role {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dsai-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 14px 0;
+}
+
+.dsai-member-social {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+
+/* Registered Members Roster */
+.dsai-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.dsai-roster-card {
+  background: #FFFFFF;
+  border: 1px solid var(--dsai-border);
+  border-radius: var(--dsai-radius-sm);
+  overflow: hidden;
+  text-align: center;
+  box-shadow: var(--dsai-shadow-xs);
+  transition: var(--dsai-transition);
+}
+
+.dsai-roster-card:hover {
+  border-color: var(--dsai-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--dsai-shadow-sm);
+}
+
+.dsai-roster-img-wrap {
+  width: 100%;
+  height: 170px;
+  background-color: #F8FAFC;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dsai-roster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.dsai-roster-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dsai-navy);
+  padding: 10px 8px;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Event Cards & Architecture */
+.dsai-event-card {
+  background: #FFFFFF;
+  border: 1px solid var(--dsai-border);
+  border-radius: var(--dsai-radius-md);
+  padding: 32px;
+  margin-bottom: 28px;
+  box-shadow: var(--dsai-shadow-xs);
+  transition: var(--dsai-transition);
+}
+
+.dsai-event-card:hover {
+  border-color: var(--dsai-border-hover);
+  box-shadow: var(--dsai-shadow-md);
+}
+
+.dsai-event-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dsai-event-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dsai-navy);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.dsai-event-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 14px 0 18px 0;
+  padding: 12px 18px;
+  background-color: #F8FAFC;
+  border: 1px solid var(--dsai-border);
+  border-radius: var(--dsai-radius-sm);
+  font-size: 13px;
+  color: var(--dsai-slate);
+}
+
+.dsai-event-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dsai-event-meta-item i {
+  color: var(--dsai-accent);
+}
+
+.dsai-event-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--dsai-text);
+  margin: 0 0 18px 0;
+}
+
+.dsai-event-desc p {
+  margin: 0 0 12px 0;
+}
+
+.dsai-event-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.dsai-event-photo-wrap {
+  width: 100%;
+  height: 180px;
+  border-radius: var(--dsai-radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--dsai-border);
+  background-color: #F1F5F9;
+}
+
+.dsai-event-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.dsai-event-photo:hover {
+  transform: scale(1.04);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 991px) {
+  .dsai-nav-toggle {
+    display: block;
+  }
+
+  .dsai-nav-menu {
+    display: none;
+    position: absolute;
+    top: var(--dsai-nav-height);
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--dsai-border);
+    flex-direction: column;
+    padding: 16px 24px;
+    gap: 4px;
+    box-shadow: var(--dsai-shadow-md);
+  }
+
+  .dsai-nav-menu.is-open {
+    display: flex;
+  }
+
+  .dsai-nav-link {
+    width: 100%;
+    padding: 10px 14px;
+  }
+
+  .dsai-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .dsai-metrics-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dsai-vision-mission-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dsai-pillar-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dsai-highlight-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --dsai-nav-height: 64px;
+  }
+
+  .dsai-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .dsai-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .dsai-hero {
+    padding: 40px 0 32px 0;
+  }
+
+  .dsai-hero-title {
+    font-size: 26px;
+  }
+
+  .dsai-hero-lead {
+    font-size: 15px;
+  }
+
+  .dsai-hero-actions {
+    flex-direction: column;
+  }
+
+  .dsai-hero-actions .dsai-btn {
+    width: 100%;
+  }
+
+  .dsai-metrics-bar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 24px;
+  }
+
+  .dsai-pillar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dsai-section-title {
+    font-size: 24px;
+  }
+
+  .dsai-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .dsai-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .dsai-brand-sub {
+    display: none;
+  }
+}
