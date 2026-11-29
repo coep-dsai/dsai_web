@@ -1,217 +1,164 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <title>DSAI PHOTO-GALLERY</title>
-   <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery &amp; Visual Archives | COEP DSAI Club</title>
+  <meta name="description" content="Visual archives, workshop albums, and event photo collections of the Data Science and Artificial Intelligence Club, COEP Technological University.">
+  <link rel="icon" type="image/x-icon" href="logos/DSAI.jpeg">
+  <link rel="stylesheet" href="css/dsai-theme.css">
+  <script src="templates/navbar.js" defer></script>
+  <script src="templates/footer.js" defer></script>
+</head>
+<body>
+  <header-comp></header-comp>
 
-  <link href="https://fonts.googleapis.com/css?family=Muli:400,700|Hepta+Slab:400,700&display=swap" rel="stylesheet">
+  <!-- Hero Section -->
+  <section class="dsai-hero">
+    <div class="dsai-container dsai-hero-inner" style="text-align: center; margin: 0 auto;">
+      <span class="dsai-hero-badge">Visual Archives</span>
+      <h1 class="dsai-hero-title">Photo Gallery &amp; Albums</h1>
+      <p class="dsai-hero-lead" style="margin-left: auto; margin-right: auto;">
+        Documenting student workshops, national AI seminars, keynote lectures, hackathons, and laboratory sessions conducted by the COEP DSAI Club since November 2018.
+      </p>
+    </div>
+  </section>
 
-  <link rel="stylesheet" href="fonts/icomoon/style.css">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/bootstrap-datepicker.css">
-  <link rel="stylesheet" href="css/jquery.fancybox.min.css">
-  <link rel="stylesheet" href="css/owl.carousel.min.css">
-  <link rel="stylesheet" href="css/owl.theme.default.min.css">
-  <link rel="stylesheet" href="fonts/flaticon/font/flaticon.css">
-  <link rel="stylesheet" href="css/aos.css">
+  <!-- Albums Grid Section -->
+  <section class="dsai-section">
+    <div class="dsai-container">
+      <div class="dsai-section-title-wrap">
+        <span class="dsai-section-badge">Curated Collections</span>
+        <h2 class="dsai-section-title">Featured Photographic Collections</h2>
+        <p class="dsai-section-subtitle">Select an album below to explore high-resolution photographic archives and session highlights.</p>
+      </div>
 
-  <!-- MAIN CSS -->
-  <link rel="stylesheet" href="css/style.css">
-  <script src="templates/navbar.js" type="text/javascript" defer></script>
-  <script src="templates/footer.js" type="text/javascript" defer></script>
-  <link rel="stylesheet" type="text/css" href="css/index.css?crc=72712201" id="pagesheet" />
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; max-width: 1100px; margin: 0 auto;">
+        <!-- Album 1: Complete Workshop Master Gallery (76 Photos) -->
+        <article class="dsai-card" style="display: flex; flex-direction: column; overflow: hidden; padding: 0;">
+          <div style="height: 220px; overflow: hidden; background: #0B132B; position: relative;">
+            <img src="images/1.jpeg" alt="Bennett &amp; NVIDIA Workshop Cover Photo" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" loading="lazy">
+            <span style="position: absolute; bottom: 12px; right: 12px; background: rgba(11, 19, 43, 0.85); color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px; backdrop-filter: blur(4px);">
+              76 Photographs
+            </span>
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
+            <div>
+              <span class="dsai-section-badge" style="margin-bottom: 8px;">Master Collection</span>
+              <h3 style="font-size: 18px; font-weight: 700; color: var(--dsai-navy); margin: 0 0 10px 0;">
+                Workshop on AI &amp; Deep Learning (19–23 Dec 2018)
+              </h3>
+              <p style="font-size: 14px; color: var(--dsai-muted); line-height: 1.6; margin: 0 0 18px 0;">
+                Comprehensive five-day national workshop organized in collaboration with Bennett University and NVIDIA featuring hands-on laboratory sessions.
+              </p>
+            </div>
+            <div>
+              <a href="photoGallery.html" class="dsai-btn dsai-btn-primary" style="width: 100%;">
+                View All 76 Photos &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
 
-   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-   <style>
-    body {
-      background: #f9f9f9;
-      /* font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-      color: #c2c2c2; */
-    }
-    .center {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 24px;
-    }
-    .btn-1,
-    .btn-2 {
-      width: 300px;
-      height: 300px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-    }
-    
-    .btn-1 a,
-    .btn-2 a {
-      width: 300px;
-      text-decoration: none;
-      border: 2px solid #1f2022;
-      padding: 15px;
-      color: #1f2022;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      position: relative;
-      display: inline-block;
-    }
-    span {
-      position: relative;
-      z-index: 3;
-    }
-    .btn-1 a::before {
-      content: "";
-      position: absolute;
-      top: 25px;
-      left: -2px;
-      width: calc(100% + 50px);
-      height: calc(100% - 50px);
-      background-color: #f9f9f9;
-      transition: all 0.5s ease-in-out;
-      transform: scaleY(1);
-    }
-    
-    .btn-1 a:hover::before,
-    .btn-2 a:hover::before {
-      transform: scaleY(0);
-    }
-    
-    .btn-1 a::after {
-      content: "";
-      position: absolute;
-      left: 25px;
-      top: -5px;
-      width: calc(100% - 50px);
-      /*100% plus double the times left values*/
-      height: calc(100% + 50px);
-      background-color: #f9f9f9;
-      transition: all 0.5s ease-in-out;
-      transform: scaleX(1);
-    }
-    /* Created by http://grohit.com/  */
-    
-    .btn-1 a:hover::after,
-    .btn-2 a:hover::after {
-      transform: scaleX(0);
-    }
-    
-    /* Button 2 styles */
-    
-    .btn-2 a {
-      color: #f9f9f9;
-      transition: all 0.5s ease-in-out;
-    }
-    
-    .btn-2 a:hover {
-      color: #1f2022;
-      transition: all 0.5s ease-in-out;
-    }
-    
-    .btn-2 a::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: #1f2022;
-      transition: all 0.5s ease-in-out;
-      transform: scaleY(1);
-    }
-    
-    .btn-2 a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: #1f2022;
-      transition: all 0.5s ease-in-out;
-      transform: scaleX(1);
-    }
-    
-    /* Created by http://grohit.com/  */
+        <!-- Album 2: Bennett University & NVIDIA Workshop Subset (20 Photos) -->
+        <article class="dsai-card" style="display: flex; flex-direction: column; overflow: hidden; padding: 0;">
+          <div style="height: 220px; overflow: hidden; background: #0B132B; position: relative;">
+            <img src="images/10.jpeg" alt="Workshop on AI and Deep Learning Highlights" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" loading="lazy">
+            <span style="position: absolute; bottom: 12px; right: 12px; background: rgba(11, 19, 43, 0.85); color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px; backdrop-filter: blur(4px);">
+              20 Highlights
+            </span>
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
+            <div>
+              <span class="dsai-section-badge" style="margin-bottom: 8px;">Workshop Highlights</span>
+              <h3 style="font-size: 18px; font-weight: 700; color: var(--dsai-navy); margin: 0 0 10px 0;">
+                Bennett University &amp; NVIDIA Workshop Highlights
+              </h3>
+              <p style="font-size: 14px; color: var(--dsai-muted); line-height: 1.6; margin: 0 0 18px 0;">
+                Curated photo highlights and participant interactions from the joint deep learning workshop.
+              </p>
+            </div>
+            <div>
+              <a href="wbn.html" class="dsai-btn dsai-btn-outline" style="width: 100%;">
+                View Workshop Album &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
 
-    .header {
-      margin: 0;
-      padding: 0;
-      background-color: #1f2022;
-      padding: 4rem 2rem;
-      text-align: center;
-    }
-  
-    .header__title {
-      margin: 0;
-      color: #fff;
-      font-weight: 300;
-    }
-   </style>
-    <link rel="icon" type="image/x-icon" href="logos/DSAI.jpeg">
-  </head>
+        <!-- Album 3: Learning With Machines by Aditya Khandelwal -->
+        <article class="dsai-card" style="display: flex; flex-direction: column; overflow: hidden; padding: 0;">
+          <div style="height: 220px; overflow: hidden; background: #0B132B; position: relative;">
+            <img src="images/lwmak/1642249641467.jpeg" alt="Learning With Machines by Aditya Khandelwal" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" loading="lazy">
+            <span style="position: absolute; bottom: 12px; right: 12px; background: rgba(11, 19, 43, 0.85); color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px; backdrop-filter: blur(4px);">
+              Session Archive
+            </span>
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
+            <div>
+              <span class="dsai-section-badge" style="margin-bottom: 8px;">Guest Lecture</span>
+              <h3 style="font-size: 18px; font-weight: 700; color: var(--dsai-navy); margin: 0 0 10px 0;">
+                Learning With Machines
+              </h3>
+              <p style="font-size: 14px; color: var(--dsai-muted); line-height: 1.6; margin: 0 0 18px 0;">
+                Interactive machine learning lecture and hands-on session conducted by Aditya Khandelwal.
+              </p>
+            </div>
+            <div>
+              <a href="adk.html" class="dsai-btn dsai-btn-outline" style="width: 100%;">
+                View Session Album &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
 
-<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-  <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="index.html"><img class="navbar-img" src="./logos/DSAI.jpeg"></img></a><a class="navbar-brand" href="https://www.coeptech.ac.in/" target=”_blank”><img class="navbar-img" src="./logos/CoEP.png"></img></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-          <li class="nav-item" id="home">
-            <a class="nav-link " aria-current="page" href="index.html">Home</a>
-          </li>
-          <li class="nav-item" id="team"> 
-            <a class="nav-link" href="team2023.html">Team</a>
-          </li>
-          <li class="nav-item" id="events">
-             <a class="nav-link" href="events2023.html">Events</a>
-           </li>
-           <li class="nav-item" id="work">
-             <a class="nav-link" href="work.html">Work</a>
-           </li>
-           <li class="nav-item" id="photo-gallery">
-             <a class="nav-link active" href="photoGallery2.html">Photo Gallery</a>
-           </li>
-        </ul>
+        <!-- Album 4: Intro to NLP by Jinit Sanghvi -->
+        <article class="dsai-card" style="display: flex; flex-direction: column; overflow: hidden; padding: 0;">
+          <div style="height: 220px; overflow: hidden; background: #0B132B; position: relative;">
+            <img src="images/injs/Screenshot from 2022-09-09 17-43-17.png" alt="Intro to NLP by Jinit Sanghvi" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" loading="lazy">
+            <span style="position: absolute; bottom: 12px; right: 12px; background: rgba(11, 19, 43, 0.85); color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px; backdrop-filter: blur(4px);">
+              Technical Workshop
+            </span>
+          </div>
+          <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
+            <div>
+              <span class="dsai-section-badge" style="margin-bottom: 8px;">Live Hands-on</span>
+              <h3 style="font-size: 18px; font-weight: 700; color: var(--dsai-navy); margin: 0 0 10px 0;">
+                Introduction to NLP with Spam Classification
+              </h3>
+              <p style="font-size: 14px; color: var(--dsai-muted); line-height: 1.6; margin: 0 0 18px 0;">
+                Natural Language Processing session conducted by Jinit Sanghvi demonstrating text classification workflows.
+              </p>
+            </div>
+            <div>
+              <a href="njs.html" class="dsai-btn dsai-btn-outline" style="width: 100%;">
+                View Session Album &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
-  </nav>
-  <header class="header" style="margin-top: 84px">
-    <h1 class="header__title">Photo Gallery</h1>
-  </header>  
-  <div class="row clearfix justify-content-md-center">
-  <div class="team-block col-lg-6 col-md-6 col-sm-12">
-  <div class="center">
-    <div class="btn-1">
-      <a href="./njs.html"><span>Intro to NLP by Jinit Sanghvi</span></a>
-    </div>
-  </div>
-  </div>
-  <div class="team-block col-lg-4 col-md-6 col-sm-12">
-    <div class="center">
-      <div class="btn-1">
-        <a href="./adk.html"><span>Learning with machines by Aditya Khandelwal</span></a>
-      </div>
-    </div>
-    </div>
-    <div class="team-block col-lg-4 col-md-6 col-sm-12">
-      <div class="center">
-        <div class="btn-1">
-          <a href="./wbn.html"><span>Workshop on AI and Deep Learning by Bennett University and Nvidia</span></a>
-        </div>
-      </div>
-      </div>
-  </div>
-  <br />
-  <br />
-   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-  </body>
+  </section>
 
+  <!-- Cross-link to Historical Events Archive -->
+  <section class="dsai-section-sm" style="background-color: #FFFFFF; border-top: 1px solid var(--dsai-border);">
+    <div class="dsai-container" style="text-align: center;">
+      <h3 style="font-size: 20px; font-weight: 700; color: var(--dsai-navy); margin-bottom: 8px;">Looking for Specific Event Reports?</h3>
+      <p style="font-size: 14px; color: var(--dsai-muted); max-width: 600px; margin: 0 auto 20px auto;">
+        All event posters, lecture dates, venues, attendance numbers, and speaker profiles are chronicled in our year-by-year historical events archive.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+        <a href="events2023.html" class="dsai-btn dsai-btn-primary">
+          Browse Events Archive (2018–2024)
+        </a>
+        <a href="work.html" class="dsai-btn dsai-btn-outline">
+          Explore Technical Work
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer-comp></footer-comp>
+</body>
 </html>

@@ -1,294 +1,178 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="utf-8">
-    <title>Event</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
-        integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-        crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
-        integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
-        crossorigin="anonymous"></script>
-    <script src="templates/navbar.js" type="text/javascript" defer></script>
-    <script src="templates/footer.js" type="text/javascript" defer></script>
-    <link rel="stylesheet" type="text/css" href="css/index.css?crc=72712201" id="pagesheet" />
-    <link rel="stylesheet" type="text/css" href="css/fancyLine.css" id="pagesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <!-- <link rel="stylesheet" type="text/css" href="particles.css"/> -->
-    <style>
-         body
-        {
-            overflow-x: hidden;
-        }
-       
-    </style>
-    <link rel="icon" type="image/x-icon" href="logos/DSAI.jpeg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Club Events (2022–23) | COEP Tech DSAI Club</title>
+  
+  <link rel="icon" type="image/x-icon" href="logos/DSAI.jpeg">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/dsai-theme.css">
+  
+  <script src="templates/navbar.js" defer></script>
+  <script src="templates/footer.js" defer></script>
 </head>
+<body>
 
-<body style="background-color: #f9f9f9;">
-    <!-- <div id="particles-js"></div> -->
-    <!-- <header-comp></header-comp> -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="index.html"><img class="navbar-img" src="./logos/DSAI.jpeg"></img></a><a class="navbar-brand" href="https://www.coeptech.ac.in/" target=”_blank”><img class="navbar-img" src="./logos/CoEP.png"></img></a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-              <li class="nav-item" id="home">
-                <a class="nav-link " aria-current="page" href="index.html">Home</a>
-              </li>
-              <li class="nav-item" id="team"> 
-                <a class="nav-link" href="team2023.html">Team</a>
-              </li>
-              <li class="nav-item" id="events">
-                 <a class="nav-link active" href="events2023.html">Events</a>
-               </li>
-               <li class="nav-item" id="work">
-                 <a class="nav-link" href="work.html">Work</a>
-               </li>
-               <li class="nav-item" id="photo-gallery">
-                 <a class="nav-link" href="photoGallery2.html">Photo Gallery</a>
-               </li>
-              
-            </ul>
-          </div>
-        </div>
+  <!-- Global Sticky Navbar -->
+  <header-comp></header-comp>
+
+  <!-- Page Header & Academic Year Tabs -->
+  <section class="dsai-section-sm" style="background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%); border-bottom: 1px solid var(--dsai-border); text-align: center;">
+    <div class="dsai-container">
+      <span class="dsai-section-badge">Events &amp; Initiatives</span>
+      <h1 class="dsai-section-title" style="margin-bottom: 8px;">Club Events &amp; Workshops</h1>
+      <p class="dsai-section-subtitle" style="max-width: 650px; margin: 0 auto;">
+        Documenting the technical competitions, workshops, and symposiums for the 2022–23 academic term.
+      </p>
+
+      <!-- Academic Year Navigation -->
+      <nav class="dsai-year-selector" aria-label="Academic Year Navigation">
+        <a class="dsai-year-tab" href="events2023.html">2023–24 (Latest Available Record)</a>
+        <a class="dsai-year-tab active" href="events2022.html">2022–23</a>
+        <a class="dsai-year-tab" href="events2021.html">2021–22</a>
+        <a class="dsai-year-tab" href="events2020.html">2020–21</a>
+        <a class="dsai-year-tab" href="events2019.html">2019–20</a>
+        <a class="dsai-year-tab" href="events2018.html">2018–19</a>
       </nav>
-    <section id="title" style="margin-top: 84px">
+    </div>
+  </section>
 
-        <header class="header" style="width: 100%; ">
-            <h1 class="header__title" style="display: inline">Club Events 2022</h1>
-            <button style="position: relative;margin-left: 10px; margin-bottom: 18px"
-                class="btn btn-secondary btn-light dropdown-toggle" type="button" id="dropdownMenuButton1"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                style="background-color: #212121; color: #f9f9f9; position: absolute; margin-top: 16px; margin-bottom: 16px; right: 0; margin-right: 5%">
-                Year
-            </button>
-            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                <li><a class="dropdown-item" href="events2023.html">2023</a></li>
-                <li><a class="dropdown-item" href="events2022.html">2022</a></li>
-                <li><a class="dropdown-item" href="events2021.html">2021</a></li>
-                <li><a class="dropdown-item" href="events2020.html">2020</a></li>
-                <li><a class="dropdown-item" href="events2019.html">2019</a></li>
-                <li><a class="dropdown-item" href="events2018.html">2018</a></li>
-            </ul>
-        </header>
-    </section>
+  <!-- Events List 2022–23 -->
+  <section class="dsai-section">
+    <div class="dsai-container" style="max-width: 920px;">
 
-   
+      <!-- Event 1: Inauguration Ceremony 2022 -->
+      <article class="dsai-event-card">
+        <div class="dsai-event-header">
+          <h2 class="dsai-event-title">Inauguration Ceremony 2022</h2>
+          <span class="dsai-section-badge" style="margin-bottom: 0;">Club Inauguration</span>
+        </div>
 
-   
+        <div class="dsai-event-desc">
+          <p>
+            The formal Inauguration Ceremony of the COEP Tech Data Science and Artificial Intelligence Club for the 2022–23 academic year, commemorating the handover of leadership and unveiling the roadmap of upcoming hackathons, study circles, and technical workshops.
+          </p>
+        </div>
 
-    <section class="event1   bg-light text-dark">
+        <div style="max-width: 600px; margin: 16px auto; border-radius: var(--dsai-radius-sm); overflow: hidden; border: 1px solid var(--dsai-border);">
+          <img src="images/2022/inaug2022.jpeg" alt="Inauguration Ceremony 2022 Poster" style="width: 100%; height: auto; display: block;">
+        </div>
+      </article>
 
-        <div class="container-fluid event-container">
-            <h3 class="title">Inauguration Ceremony 2022</h3>
-            <div id="carouselExampleSlidesOnly" class="carousel slide" data-ride="carousel" data-pause="hover"
-                data-interval="3000">
-                <div class="carousel-inner">
-                    <div class="carousel-item active"
-                        style="display: flex; justify-content: center; align-items: center; height: 100vh;padding-left: 10px;padding-right: 10px;">
-                        <img src="images/2022/inaug2022.jpeg" style="max-width: 100%; height: 100%; object-fit: fill;"
-                            alt="Event images">
-                    </div>
-                    <!-- <div class="carousel-item">
-            <img src="images/2020/img5.7.png" class="w-100 event-img" alt="Event images">
+      <!-- Event 2: Neurohack 1.0 2022 -->
+      <article class="dsai-event-card">
+        <div class="dsai-event-header">
+          <h2 class="dsai-event-title">Neurohack 1.0 2022</h2>
+          <div>
+            <span class="dsai-section-badge" style="margin-bottom: 0;">NLP Hackathon</span>
+            <span class="dsai-section-badge" style="margin-bottom: 0; background: #FEF3C7; color: #92400E; border-color: #FDE68A;">Sponsored by Whirlpool</span>
           </div>
-          <div class="carousel-item">
-            <img src="images/2020/img5.8.png" class="w-100 event-img" alt="Event images">
+        </div>
+
+        <div class="dsai-event-meta-row">
+          <div class="dsai-event-meta-item">
+            <i class="fa fa-handshake-o" aria-hidden="true"></i>
+            <span><strong>Collaboration:</strong> MindSpark'22</span>
           </div>
-          <div class="carousel-item">
-            <img src="images/2020/img5.9.png" class="w-100 event-img" alt="Event images">
-          </div> -->
-                </div>
-            </div>
-            <div class=" data">
-                <div class="" style="font-size:1.25rem;margin: 0 2%;">
-                    <p>
-                        The Inauguration Ceremony of the DSAI Club 2022 was a momentous occasion marked by esteemed
-                        guests and an air of anticipation for the academic year ahead. The event was graced by
-                        Sangmeshwar Patil, a senior scientist at TCS research, who was invited as the chief guest. Dr.
-                        Yashodhara Haribhakta, a distinguished faculty member from the Department of Computer
-                        Engineering and Information Technology, and the Faculty Advisor of the Club, also joined as a
-                        chief guest. Their presence added a significant academic weight to the ceremony. The mantle of
-                        responsibility for the upcoming year was passed on to Ritik Naik, who assumed the role of the
-                        new secretary. The chief guest, Sangmeshwar Patil, delivered a keynote address, sharing valuable
-                        insights into the realm of Data Science and offering a glimpse into its future trends. The
-                        ceremony set a promising tone for the DSAI Club, fostering enthusiasm and a sense of purpose
-                        among its members
-                    </p>
-                    <!-- <p>
-                        Relevant Links:
-                    <ul>
-                        <li> Introduction to CV by Shaunak: </li>
-                        Lecture - <a href="https://lnkd.in/eYfNKHt">https://lnkd.in/eYfNKHt</a> <br>
-                        Notebook - <a href="https://lnkd.in/e-f3bG92">https://lnkd.in/e-f3bG92</a>
-                        <li>Introduction to NLP by Jinit:</li>
-                        Lecture - <a href="https://lnkd.in/enc_N6B">https://lnkd.in/enc_N6B</a> <br>
-                        Notebook - <a href="https://lnkd.in/eQZSA3W">https://lnkd.in/eQZSA3W</a>
-                    </ul>
-                    </p> -->
-                </div>
-            </div>
-
-    </section>
-
-    <center><img src="logos/switch.png" ></center>
-    <section class="event1  bg-light text-dark">
-
-        <div class="container-fluid event-container">
-            <h3 class="title">Neurohack 1.0 2022</h3>
-            <div class=" data">
-                <div class="" style="font-size:1.25rem;margin: 0 2%">
-                    <p>
-                        In collaboration with MindSpark’22, the club organized Neurohack 1.0 2022,
-                        a hackathon based on NLP.
-                        This hackathon was conducted online and was led by Ketaki Jadhav and Prathmesh Wani,
-                        who are the Administrative Lead and Outreach Lead respectively.
-                        The hackathon was sponsored by Whirpool.<br>
-                        Event Link: <a href="https://www.kaggle.com/competitions/neurohack">Visit here</a>
-                    </p>
-                </div>
-            </div>
+          <div class="dsai-event-meta-item">
+            <i class="fa fa-users" aria-hidden="true"></i>
+            <span><strong>Organizers:</strong> Ketaki Jadhav (Admin Lead) &amp; Prathamesh Wani (Outreach Lead)</span>
+          </div>
+          <div class="dsai-event-meta-item">
+            <i class="fa fa-trophy" aria-hidden="true"></i>
+            <span><strong>Platform:</strong> Kaggle Competition</span>
+          </div>
         </div>
 
-    </section>
-    <center><img src="logos/switch.png" ></center>
-
-    <!-- <section class="event1  bg-light text-dark">
-
-        <h3 class="title">NASA SpaceApps Hackathon</h3>
-        <div class="container-fluid event-container">
-            <div class=" data">
-                <div class="" style="font-size:1.25rem;margin: 0 2%;">
-                    <p>
-                        Club Members participated in the global hackathon organized by NASA by forming club teams and
-                        worked on interesting problem statements such as “Automated Detection of Natural Hazards”.
-                        Teams involved worked on these tasks over a period of two days and produced interesting results
-                        and models to tackle the issue.
-                    </p>
-                </div>
-            </div>
+        <div class="dsai-event-desc">
+          <p>
+            In collaboration with MindSpark'22, the club organized Neurohack 1.0 2022, a hackathon based on Natural Language Processing (NLP). This hackathon was conducted online and was led by Ketaki Jadhav and Prathamesh Wani, who are the Administrative Lead and Outreach Lead respectively. The hackathon was sponsored by Whirlpool.
+          </p>
         </div>
 
-    </section> -->
+        <div style="margin-top: 12px;">
+          <a class="dsai-btn dsai-btn-secondary" href="https://www.kaggle.com/competitions/neurohack" target="_blank" rel="noopener noreferrer">
+            <i class="fa fa-external-link" aria-hidden="true"></i> View Competition on Kaggle ↗
+          </a>
+        </div>
+      </article>
 
-    <!-- <center><img src="logos/switch.png" ></center> -->
+      <!-- Featured Specialized Workshops Archive -->
+      <div class="dsai-event-card" style="background: #F8FAFC; border: 1px dashed var(--dsai-border);">
+        <h3 style="font-size: 18px; font-weight: 700; color: var(--dsai-navy); margin: 0 0 10px 0;">Specialized Workshop Archives</h3>
+        <p style="font-size: 14px; color: var(--dsai-muted); margin: 0 0 16px 0;">
+          Explore dedicated interactive workshop archives from this term:
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a class="dsai-btn dsai-btn-primary" href="adk.html">
+            <i class="fa fa-book" aria-hidden="true"></i> Learning With Machines (Aditya Khandelwal)
+          </a>
+          <a class="dsai-btn dsai-btn-secondary" href="njs.html">
+            <i class="fa fa-code" aria-hidden="true"></i> Introduction to NLP (Jinit Sanghvi)
+          </a>
+        </div>
+      </div>
 
-    <!-- <section class="event1   bg-light text-dark">
-
-        <h3 class="title">Session on Classical Computer Vision by Shaunak Joshi</h3>
-        <div class="container-fluid event-container">
-            <div class=" data">
-                <div class="" style="font-size:1.25rem;margin: 0 2%;">
-                    <p>
-                        The Club organized a session on classical computer vision which was conducted by Shaunak Joshi,
-                        a Software R&D engineer at
-                        Axogyan AI and an AI researcher who has worked with institutions such as Korea Institute of
-                        Science and Technology, Seoul and Indian Institute of Science, Bangalore.
-                        The session was covered over 2 days with equal importance associated to theory and
-                        implementation.
-                        The session was made open to all interested students.
-                    </p>
-                </div>
-            </div>
+      <!-- Event 3: NASA SpaceApps Hackathon -->
+      <article class="dsai-event-card">
+        <div class="dsai-event-header">
+          <h2 class="dsai-event-title">NASA SpaceApps Hackathon</h2>
+          <span class="dsai-section-badge" style="margin-bottom: 0;">Global Hackathon</span>
         </div>
 
-    </section> -->
+        <div class="dsai-event-desc">
+          <p>
+            Club Members participated in the global hackathon organized by NASA by forming club teams and worked on interesting problem statements such as "Automated Detection of Natural Hazards". Teams involved worked on these tasks over a period of two days and produced interesting results and models to tackle the issue.
+          </p>
+        </div>
+      </article>
 
-    <!-- <center><img src="logos/switch.png" ></center> -->
-
-    <!-- <section class="event1   bg-light text-dark">
-
-        <div class="container-fluid event-container">
-            <h3 class="title">Research Paper Discussion</h3>
-            <div class=" data">
-                <div class="" style="font-size:1.25rem;margin: 0 2%;">
-                    <p>
-                        To emulate a better research culture within the college, the club has been conducting discussion
-                        sessions where groups present and explain a research paper followed by a discussion on the ideas
-                        presented.
-                        These research papers cover domains such as Machine Learning, Deep Learning, Computer Vision,
-                        Natural Language Processing,etc.
-                    </p>
-                </div>
-            </div>
+      <!-- Event 4: Classical Computer Vision -->
+      <article class="dsai-event-card">
+        <div class="dsai-event-header">
+          <h2 class="dsai-event-title">Session on Classical Computer Vision by Shaunak Joshi</h2>
+          <span class="dsai-section-badge" style="margin-bottom: 0;">Technical Session</span>
         </div>
 
-    </section> -->
-
-    <!-- <center><img src="logos/switch.png" ></center> -->
-
-    <!-- <section class="event1   bg-light text-dark bottom-event">
-
-        <div class="container-fluid event-container">
-            <h3 class="title">Expert Talk on Research Directions in Machine Learning and AI by Prof. Amit Awekar</h3>
-            <div id="carouselExampleSlidesOnly" class="carousel slide" data-ride="carousel" data-pause="hover"
-                data-interval="3000">
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <img src="images/2020/img5.1.jpg" class=" w-100 event-img" alt="Event images">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="images/2020/img5.2.jpg" class="w-100 event-img" alt="Event images">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="images/2020/img5.3.jpg" class="w-100 event-img" alt="Event images">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="images/2020/img5.4.jpg" class="w-100 event-img" alt="Event images">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="images/2020/img5.5.jpg" class="w-100 event-img" alt="Event images">
-                    </div>
-                </div>
-            </div>
-
-            <div class=" data carousel-content">
-                <div class="carousel-data" style="font-size:1.25rem;margin: 0 2%;">
-
-                    <p><b>Date: </b>09/01/2020</p>
-                    <p><b>Time: </b>5:30 PM to 7:30 PM</p>
-                    <p><b>Venue: </b>AC 204, Academic Complex</p>
-                    <p><b>No. of Students Attended: </b>100</p><br>
-                    <p><b>Title: </b> Expert Talk on Research Directions in Machine Learning and AI</p>
-                    <p><b>Detailed Report: </b><br>DSAI club in association with the Department of Computer and
-                        Information technology is organizing an Expert Talk on Research Directions in Machine Learning
-                        and AI by Prof. Amit Awekar. Prof. Amit Awekar is currently working as Assistant Professor in
-                        CSE department at IIT Guwahati. He has completed his masters from IIT Kanpur and PhD from North
-                        Carolina State University. His areas of interest are Data Mining, Natural Language Processing
-                        and Machine Learning.
-                        To know more about Prof. Amit Awekar, Please visit Following link:
-                        http://www.iitg.ac.in/awekar/
-
-
-
-                    </p>
-                </div>
-                <div class="carousel-data">
-                    <img class="poster" src="images/2020/img-04.jpeg" alt="poster">
-                </div>
-            </div>
+        <div class="dsai-event-meta-row">
+          <div class="dsai-event-meta-item">
+            <i class="fa fa-user" aria-hidden="true"></i>
+            <span><strong>Speaker:</strong> Shaunak Joshi (Axogyan AI, KIST Seoul, IISc Bangalore)</span>
+          </div>
+          <div class="dsai-event-meta-item">
+            <i class="fa fa-clock-o" aria-hidden="true"></i>
+            <span><strong>Duration:</strong> 2 Days (Theory &amp; Implementation)</span>
+          </div>
         </div>
 
+        <div class="dsai-event-desc">
+          <p>
+            The Club organized a session on classical computer vision which was conducted by Shaunak Joshi, a Software R&amp;D engineer at Axogyan AI and an AI researcher who has worked with institutions such as Korea Institute of Science and Technology, Seoul and Indian Institute of Science, Bangalore. The session was covered over 2 days with equal importance associated to theory and implementation. The session was made open to all interested students.
+          </p>
+        </div>
+      </article>
 
+      <!-- Event 5: Research Paper Discussion -->
+      <article class="dsai-event-card">
+        <div class="dsai-event-header">
+          <h2 class="dsai-event-title">Research Paper Discussion Sessions</h2>
+          <span class="dsai-section-badge" style="margin-bottom: 0;">Academic Circle</span>
+        </div>
 
-    </section> -->
-    <script src='https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js'></script>
-    <script src='https://threejs.org/examples/js/libs/stats.min.js'></script>
-    <script src="./particles.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-        crossorigin="anonymous"></script>
+        <div class="dsai-event-desc">
+          <p>
+            To emulate a better research culture within the college, the club has been conducting discussion sessions where groups present and explain a research paper followed by a discussion on the ideas presented. These research papers cover domains such as Machine Learning, Deep Learning, Computer Vision, and Natural Language Processing.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Global Institutional Footer -->
+  <footer-comp></footer-comp>
+
 </body>
-
 </html>

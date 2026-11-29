@@ -1,639 +1,415 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<!-- Mirrored from www.coep.org.in/dsai/assets/index3.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 23 Jan 2021 06:34:25 GMT -->
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-    <meta charset="utf-8">
- <meta http-equiv="X-UA-Compatible" content="IE=Edge">
- <title>Alumni</title>
- <meta name="keywords" content="">
- <meta name="description" content="">
- <meta name="viewport" content="width=device-width, initial-scale=1">
- 
- <link href='https://fonts.googleapis.com/css?family=Unica+One' rel='stylesheet' type='text/css'>
- <!-- css files -->
- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
- <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
- <link rel="stylesheet" href="https://daneden.github.io/animate.css/animate.min.css">
- <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- <link rel="stylesheet" type="text/css" href="css/site_global.css?crc=49775291" /> -->
-    <link rel="stylesheet" type="text/css" href="css/index.css?crc=72712201" id="pagesheet" />
- <script src="templates/navbar.js" type="text/javascript" defer></script>
- <script src="templates/footer.js" type="text/javascript" defer></script>
- <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
- <style>
-   body{
-     background-color: #f9f9f9;
-     overflow-x: hidden;
-   }        
-   ul {
-     margin: 0;
-     padding: 0;
-     list-style: none;
-   }
-   img {
-     max-width: 100%;
-     height: auto;
-   }
-   
-   
-   .team-page-section{
-       position:relative;
-       padding-top:21px;
-   }
-   
-   .team-page-section .team-block{
-       margin-bottom:60px;
-   }
-   
-   .sec-title{
-       position:relative;
-       z-index:1;
-       margin-bottom:45px;
-   }
-   
-   .sec-title .title{
-       position:relative;
-       font-size:25px;
-       color:#1f2022;
-       font-weight:700;
-       margin-bottom:12px;
-       text-transform:capitalize;
-   }
-   
-   .sec-title h2{
-       position:relative;
-       color:#1f2022;
-       font-weight:700;
-       font-size:36px;
-       line-height:1.2em;
-       margin-top:35px;
-   }
-   .sec-title h3{
-     position:relative;
-     color:#1f2022;
-     font-weight:700;
-     font-size:36px;
-     line-height:1.2em;
-     margin-top:35px;
- }
-   
-   .sec-title .text{
-       position:relative;
-       font-size:14px;
-       line-height:1.9em;
-       color:#1f2022;
-       margin-top:10px;
-   }
-   
-   .sec-title.centered .separator{
-       margin:0 auto !important;
-       float:none !important;
-   }
-   
-   .sec-title.centered{
-       text-align: center !important;
-   }
-   
-   .sec-title.light .title{
-       color: #1f2022;
-   }
-   
-   .sec-title.light h2{
-       color:#1f2022;
-   }
-   
-   .sec-title.light .separator span{
-       background-color:#1f2022;
-   }
-   
-   .sec-title.light .separator:before,
-   .sec-title.light .separator:after{
-       background-color:#1f2022;
-   }
-   
-   .team-section{
-       position:relative;
-       padding:80px 0px 60px;
-   }
-   
-   .team-section.style-two .pattern-layer{
-       position:absolute;
-       left:0px;
-       top:0px;
-       right:0px;
-       bottom:0px;
-       background-position:center center;
-       background-repeat:no-repeat;
-   }
-   
-   .team-section .title-box{
-       position:relative;
-       text-align:center;
-   }
-   
-   .team-section .title-box h2{
-       position: relative;
-       color: #f9f9f9;
-       font-size: 36px;
-       font-weight: 700;
-       line-height: 1.3em;
-       margin-bottom: 50px;
-   }
-   
-   
-   .team-block{
-       position:relative;
-       margin: auto;
-   }
-   
-   .team-block .inner-box{
-       position:relative;
-       padding:45px;
-   }
-   
-   .team-block .inner-box:before{
-       position:absolute;
-       content:'';
-       right:0px;
-       top:0px;
-       left:0px;
-       bottom:0px;
-       border-radius:5px;
-       background-color:#f9f9f9;
-       -webkit-transition:all 600ms ease;
-       -moz-transition:all 600ms ease;
-       -ms-transition:all 600ms ease;
-       -o-transition:all 600ms ease;
-       transition:all 600ms ease;
-   }
- 
-   .ms-auto {
-     margin-left: auto !important;
-   }
-   
-   .team-block .inner-box::after{
-       position:absolute;
-       content:'';
-       top:0px;
-       left:0px;
-       bottom:0px;
-       width:0%;
-       border-radius:8px;
-       -webkit-transition:all 600ms ease;
-       -moz-transition:all 600ms ease;
-       -ms-transition:all 600ms ease;
-       -o-transition:all 600ms ease;
-       transition:all 600ms ease;
-       background-image: -ms-linear-gradient(top, #1f2022 0%, #1f2022 100%);
-       background-image: -moz-linear-gradient(top, #1f2022 0%, #1f2022 100%);
-       background-image: -o-linear-gradient(top, #1f2022 0%, #1f2022 100%);
-       background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #1f2022), color-stop(100, #1f2022));
-       background-image: -webkit-linear-gradient(top, #1f2022 0%, #1f2022 100%);
-       background-image: linear-gradient(to bottom, #1f2022 0%, #1f2022 100%);
-   }
-   
-   .team-block .inner-box:hover::after{
-       width:100%;
-   }
-   
-   .team-block .inner-box .social-icons{
-       position:absolute;
-       right:30px;
-       top:100px;
-       z-index:1;
-   }
-   
-   .team-block .inner-box .social-icons li{
-       margin-bottom:20px;
-       margin-left: 80%;
-   }
-   
-   .team-block .inner-box .social-icons li a{
-       position:relative;
-       color:#1f2022;
-       font-size:25px;
-       -webkit-transition: all 0.4s;
-       -moz-transition: all 0.4s;
-       -o-transition: all 0.4s;
-       transition: all 0.4s;
-   }
-   
-   .team-block .inner-box:hover .lower-content h3,
-   .team-block .inner-box:hover .social-icons li a,
-   .team-block .inner-box:hover .lower-content .designation{
-       color:#f9f9f9;
-   }
-   
-   .team-block .inner-box .image{
-       position:relative;
-       z-index:1;
-       border-radius:10px;
-       background-color:#1f2022;
-       box-shadow:inset 0px 0px 35px rgba(0,0,0,0.20);
-   }
-   
-   .team-block .inner-box .image img{
-       position:relative;
-       width:100%;
-       display:block;
-   }
-   
-   .team-block .inner-box .lower-content{
-       position:relative;
-       text-align:right;
-       z-index:1;
-       padding:30px 15px 0px 15px;
- 
-   }
-   
-   .team-block .inner-box .lower-content h3{
-       position:relative;
-       font-size:18px;
-       font-weight:700;
-       line-height:1.3em;
-   }
-   
-   .team-block .inner-box .lower-content h3{
-       position:relative;
-       color:#1f2022;
-       -webkit-transition: all 0.4s;
-       -moz-transition: all 0.4s;
-       -o-transition: all 0.4s;
-       transition: all 0.4s;
-   }
-   
-   .team-block .inner-box .lower-content .designation{
-       position:relative;
-       margin-top:5px;
-       color:#1f2022;
-       font-size:14px;
-   }
-   
-   .team-block.style-two .inner-box .lower-content h3,
-   .team-block.style-two .inner-box .social-icons li a{
-       color:#1f2022;
-   }
-   
-   .team-block.style-two .inner-box:hover .lower-content h3,
-   .team-block.style-two .inner-box:hover .social-icons li a{
-       color:#1f2022;
-   }
- .animated-text {
-     display: flex;
-     align-items: center;
-     justify-content: center;
- }
-     .moving h2 {
-         color: #1f2022;
-         font-size: 3vw;
-         position: relative;
-         text-transform: uppercase;
-         
-     }
- 
-     @media (max-width: 1000px) {
-         .movable{
-             display: none;
-         }
-       }
- 
-       /* @media (max-width: 600px) {
-         .medium {
-             display: none;
-         }
-         
-         .team-block {
-             width: 60%;
-             margin: auto;
-         }
-       } */
- 
- </style>
-     <link rel="icon" type="image/x-icon" href="logos/DSAI.jpeg">
- </head>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alumni &amp; Former Core Team | COEP DSAI Club</title>
+  <meta name="description" content="Distinguished alumni and former core team members of the Data Science and Artificial Intelligence Club, COEP Technological University.">
+  <link rel="icon" type="image/x-icon" href="logos/DSAI.jpeg">
+  <link rel="stylesheet" href="css/dsai-theme.css">
+  <script src="templates/navbar.js" defer></script>
+  <script src="templates/footer.js" defer></script>
+</head>
 <body>
-    <!-- <header-comp></header-comp> -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="https://www.coep.org.in"><img class="navbar-img" src="./logos/CoEP.png"></img><img class="navbar-img" src="./logos/DSAI.jpeg"></img></a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-              <li class="nav-item" id="home">
-                <a class="nav-link" aria-current="page" href="index.html">Home</a>
-              </li>
-              <li class="nav-item" id="team"> 
-                <a class="nav-link" href="team2.html">Team</a>
-              </li>
-              <li class="nav-item" id="events">
-                 <a class="nav-link" href="events2021.html">Events</a>
-               </li>
-               <li class="nav-item" id="work">
-                 <a class="nav-link" href="work.html">Work</a>
-               </li>
-               <li class="nav-item" id="photo-gallery">
-                 <a class="nav-link" href="photoGallery2.html">Photo Gallery</a>
-               </li>
-               <li class="nav-item" id="alumni">
-                 <a class="nav-link active" href="alumni.html">Alumni</a>
-               </li>
-            </ul>
+  <header-comp></header-comp>
+
+  <!-- Page Header -->
+  <section class="dsai-hero">
+    <div class="dsai-container dsai-hero-inner" style="text-align: center; margin: 0 auto;">
+      <span class="dsai-hero-badge">Institutional Heritage</span>
+      <h1 class="dsai-hero-title">Alumni &amp; Former Core Leadership</h1>
+      <p class="dsai-hero-lead" style="margin-left: auto; margin-right: auto;">
+        Honoring the founding leaders, former executives, and alumni who established the club's academic culture, mentored student cohorts, and advanced data science excellence at COEP Technological University.
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 1: Ex-Core Team -->
+  <section class="dsai-section" style="border-bottom: 1px solid var(--dsai-border);">
+    <div class="dsai-container">
+      <div class="dsai-section-title-wrap">
+        <span class="dsai-section-badge">Past Executive Cohorts</span>
+        <h2 class="dsai-section-title">Ex-Core Team Leadership</h2>
+        <p class="dsai-section-subtitle">Former club secretaries, technical directors, research heads, and administrative leads.</p>
+      </div>
+
+      <div class="dsai-team-grid">
+        <!-- 1. Vishwajit Kadam -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Vishwajit Kadam.jpg" alt="Vishwajit Kadam" loading="lazy" onerror="this.src='./images/main.png';">
           </div>
-        </div>
-      </nav>
-  <section>
-    <header class="header" style="margin-top: 84px;width: 100%">
-        <h1 class="header__title">Alumni</h1>
-    </header> 
-    <section class="team-page-section">
-        <div class="container">
-            <h1 style="display: block; text-align: center; text-decoration: underline;">Ex-core Team</h1>
-            <div class="row clearfix justify-content-md-center">
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/vishwajitkadam/"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Vishwajit Kadam.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Vishwajit Kadam</h3>
-                            <div class="designation">Secretary</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/anwaypimpalkar/" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Anway Pimpalkar.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Anway Pimpalkar</h3>
-                            <div class="designation">Research Lead</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/nimit-jain-09911/" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Nimit Jain.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Nimit Jain</h3>
-                            <div class="designation">Technical Lead</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/ketaki-jadhav-27b5591b4/" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Ketaki Jadhav.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Ketaki Jadhav</h3>
-                            <div class="designation">Administration Lead</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/jinit-sanghvi-4329a016b/"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Jinit Sanghvi.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Jinit Sanghvi</h3>
-                            <div class="designation">Secretary</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/shaunak-halbe-565a0716b" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Shaunak Halbe.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Shaunak Halbe</h3>
-                            <div class="designation">Research Lead</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/vasu-s-40527b119" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Vasu Sharma.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Vasu Sharma</h3>
-                            <div class="designation">Technical Lead</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/gouri-n-7a364017a" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/GOURI NANGLIYA.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Gouri Nangliya</h3>
-                            <div class="designation">Administration Lead</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/gouri-n-7a364017a" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Siddhant Kandge.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Siddhant Kandge</h3>
-                            <div class="designation">Administration Lead</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/hrishikesh-jayant-athalye" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Hrishikesh Athalye.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Hrishikesh Athalye</h3>
-                            <div class="designation">Outreach Lead</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <h1 style="display: block; text-align: center; text-decoration: underline;">Alumni</h1>
-            <div class="row clearfix justify-content-md-center">
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/yashodhan-kadam-aa9534170" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Yashodhan kadam.jpeg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Yashodhan Kadam</h3>
-                            <div class="designation">Alumni</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/aditya-khandelwal" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Aditya Khadelwal.jpeg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Aditya Khadelwal</h3>
-                            <div class="designation">Alumni</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/ashutoshbsathe" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Ashutosh Sathe.jpeg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Ashutosh Sathe</h3>
-                            <div class="designation">Alumni</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/devashishgaikwad" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Devashish Gaikwad.jpeg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Devashish Gaikwad</h3>
-                            <div class="designation">Alumni</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/yash-agrawal-652509149" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Yash Agrawal.jpeg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Yash Agrawal</h3>
-                            <div class="designation">Alumni</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/savannahar" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Savan Nahar.jpeg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Savan Nahar</h3>
-                            <div class="designation">Alumni</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/prasadrathod" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Prasad Rathod.jpeg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Prasad Rathod</h3>
-                            <div class="designation">Alumni</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/sanketpatil29sp" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/Sanket_patil - sanket patil.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Sanket Patil</h3>
-                            <div class="designation">Alumni</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-6">
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.linkedin.com/in/mayank-v-jain/"><i class="fab fa-linkedin-in"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/mayank - Mayank Jain.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Mayank Jain</h3>
-                            <div class="designation">Alumni</div>
-                        </div>
-                    </div>
-                </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Vishwajit Kadam</h3>
+            <div class="dsai-member-role">Secretary</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/vishwajitkadam/" target="_blank" rel="noopener noreferrer" aria-label="Vishwajit Kadam LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
             </div>
           </div>
-        </div>
-    </section>
-</section>
-   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+        </article>
+
+        <!-- 2. Anway Pimpalkar -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Anway Pimpalkar.jpg" alt="Anway Pimpalkar" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Anway Pimpalkar</h3>
+            <div class="dsai-member-role">Research Lead</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/anwaypimpalkar/" target="_blank" rel="noopener noreferrer" aria-label="Anway Pimpalkar LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Nimit Jain -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Nimit Jain.jpg" alt="Nimit Jain" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Nimit Jain</h3>
+            <div class="dsai-member-role">Technical Lead</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/nimit-jain-09911/" target="_blank" rel="noopener noreferrer" aria-label="Nimit Jain LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Ketaki Jadhav -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Ketaki Jadhav.jpg" alt="Ketaki Jadhav" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Ketaki Jadhav</h3>
+            <div class="dsai-member-role">Administration Lead</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/ketaki-jadhav-27b5591b4/" target="_blank" rel="noopener noreferrer" aria-label="Ketaki Jadhav LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Jinit Sanghvi -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Jinit Sanghvi.jpg" alt="Jinit Sanghvi" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Jinit Sanghvi</h3>
+            <div class="dsai-member-role">Secretary</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/jinit-sanghvi-4329a016b/" target="_blank" rel="noopener noreferrer" aria-label="Jinit Sanghvi LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Shaunak Halbe -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Shaunak Halbe.jpg" alt="Shaunak Halbe" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Shaunak Halbe</h3>
+            <div class="dsai-member-role">Research Lead</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/shaunak-halbe-565a0716b" target="_blank" rel="noopener noreferrer" aria-label="Shaunak Halbe LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Vasu Sharma -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Vasu Sharma.jpg" alt="Vasu Sharma" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Vasu Sharma</h3>
+            <div class="dsai-member-role">Technical Lead</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/vasu-s-40527b119" target="_blank" rel="noopener noreferrer" aria-label="Vasu Sharma LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Gouri Nangliya -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/GOURI NANGLIYA.jpg" alt="Gouri Nangliya" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Gouri Nangliya</h3>
+            <div class="dsai-member-role">Administration Lead</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/gouri-n-7a364017a" target="_blank" rel="noopener noreferrer" aria-label="Gouri Nangliya LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Siddhant Kandge -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Siddhant Kandge.jpg" alt="Siddhant Kandge" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Siddhant Kandge</h3>
+            <div class="dsai-member-role">Administration Lead</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/gouri-n-7a364017a" target="_blank" rel="noopener noreferrer" aria-label="Siddhant Kandge Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. Hrishikesh Athalye -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Hrishikesh Athalye.jpg" alt="Hrishikesh Athalye" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Hrishikesh Athalye</h3>
+            <div class="dsai-member-role">Outreach Lead</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/hrishikesh-jayant-athalye" target="_blank" rel="noopener noreferrer" aria-label="Hrishikesh Athalye LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Alumni -->
+  <section class="dsai-section">
+    <div class="dsai-container">
+      <div class="dsai-section-title-wrap">
+        <span class="dsai-section-badge">Graduated Members</span>
+        <h2 class="dsai-section-title">Club Alumni Network</h2>
+        <p class="dsai-section-subtitle">COEP DSAI alumni progressing in leading research laboratories, technology firms, and graduate universities worldwide.</p>
+      </div>
+
+      <div class="dsai-team-grid">
+        <!-- 11. Yashodhan Kadam -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Yashodhan kadam.jpeg" alt="Yashodhan Kadam" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Yashodhan Kadam</h3>
+            <div class="dsai-member-role">Alumni</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/yashodhan-kadam-aa9534170" target="_blank" rel="noopener noreferrer" aria-label="Yashodhan Kadam LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12. Aditya Khandelwal -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Aditya Khadelwal.jpeg" alt="Aditya Khandelwal" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Aditya Khandelwal</h3>
+            <div class="dsai-member-role">Alumni (Former Technical Secretary)</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/aditya-khandelwal" target="_blank" rel="noopener noreferrer" aria-label="Aditya Khandelwal LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13. Ashutosh Sathe -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Ashutosh Sathe.jpeg" alt="Ashutosh Sathe" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Ashutosh Sathe</h3>
+            <div class="dsai-member-role">Alumni</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/ashutoshbsathe" target="_blank" rel="noopener noreferrer" aria-label="Ashutosh Sathe LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 14. Devashish Gaikwad -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Devashish Gaikwad.jpeg" alt="Devashish Gaikwad" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Devashish Gaikwad</h3>
+            <div class="dsai-member-role">Alumni</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/devashishgaikwad" target="_blank" rel="noopener noreferrer" aria-label="Devashish Gaikwad LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 15. Yash Agrawal -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Yash Agrawal.jpeg" alt="Yash Agrawal" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Yash Agrawal</h3>
+            <div class="dsai-member-role">Alumni</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/yash-agrawal-652509149" target="_blank" rel="noopener noreferrer" aria-label="Yash Agrawal LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 16. Savan Nahar -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Savan Nahar.jpeg" alt="Savan Nahar" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Savan Nahar</h3>
+            <div class="dsai-member-role">Alumni</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/savannahar" target="_blank" rel="noopener noreferrer" aria-label="Savan Nahar LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 17. Prasad Rathod -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Prasad Rathod.jpeg" alt="Prasad Rathod" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Prasad Rathod</h3>
+            <div class="dsai-member-role">Alumni</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/prasadrathod" target="_blank" rel="noopener noreferrer" aria-label="Prasad Rathod LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 18. Sanket Patil -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/Sanket_patil - sanket patil.jpg" alt="Sanket Patil" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Sanket Patil</h3>
+            <div class="dsai-member-role">Alumni</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/sanketpatil29sp" target="_blank" rel="noopener noreferrer" aria-label="Sanket Patil LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 19. Mayank Jain -->
+        <article class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/mayank - Mayank Jain.jpg" alt="Mayank Jain" loading="lazy" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Mayank Jain</h3>
+            <div class="dsai-member-role">Alumni</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: #0A66C2 !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/mayank-v-jain/" target="_blank" rel="noopener noreferrer" aria-label="Mayank Jain LinkedIn Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connect Banner -->
+  <section class="dsai-section-sm" style="background-color: #FFFFFF; border-top: 1px solid var(--dsai-border);">
+    <div class="dsai-container" style="text-align: center;">
+      <h3 style="font-size: 20px; font-weight: 700; color: var(--dsai-navy); margin-bottom: 8px;">Are you a COEP DSAI Club Alumnus?</h3>
+      <p style="font-size: 14px; color: var(--dsai-muted); max-width: 600px; margin: 0 auto 20px auto;">
+        We welcome our alumni to stay connected, mentor junior developers, and speak at upcoming workshops and technical sessions.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+        <a href="https://www.linkedin.com/company/dsaicoep/" target="_blank" rel="noopener noreferrer" class="dsai-btn dsai-btn-primary">
+          Connect on LinkedIn
+        </a>
+        <a href="team2023.html" class="dsai-btn dsai-btn-outline">
+          View Active Teams
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer-comp></footer-comp>
 </body>
-<script>
-    AOS.init({
-        duration: 1200,
-      });
-</script>
-<!-- Mirrored from www.coep.org.in/dsai/assets/index3.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 23 Jan 2021 06:34:50 GMT -->
 </html>

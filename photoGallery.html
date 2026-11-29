@@ -1,535 +1,891 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <title>DSAI PHOTO-GALLERY</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop Photo Gallery (76 Records) | COEP DSAI Club</title>
+  <meta name="description" content="Complete photographic archive of 76 records from the Workshop on AI and Deep Learning with Hands-on, organized with Bennett University and NVIDIA at COEP.">
+  <link rel="icon" type="image/x-icon" href="logos/DSAI.jpeg">
+  <link rel="stylesheet" href="css/dsai-theme.css">
+  <script src="templates/navbar.js" defer></script>
+  <script src="templates/footer.js" defer></script>
+  <style>
+    /* Lightweight Zero-Dependency Lightbox Modal */
+    .dsai-lightbox-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(11, 19, 43, 0.92);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      backdrop-filter: blur(6px);
+    }
 
-  <link href="https://fonts.googleapis.com/css?family=Muli:400,700|Hepta+Slab:400,700&display=swap" rel="stylesheet">
+    .dsai-lightbox-modal.is-active {
+      display: flex;
+    }
 
-  <link rel="stylesheet" href="fonts/icomoon/style.css">
+    .dsai-lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/bootstrap-datepicker.css">
-  <link rel="stylesheet" href="css/jquery.fancybox.min.css">
-  <link rel="stylesheet" href="css/owl.carousel.min.css">
-  <link rel="stylesheet" href="css/owl.theme.default.min.css">
-  <link rel="stylesheet" href="fonts/flaticon/font/flaticon.css">
-  <link rel="stylesheet" href="css/aos.css">
+    .dsai-lightbox-img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: var(--dsai-radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
 
-  <!-- MAIN CSS -->
-  <link rel="stylesheet" href="css/style.css">
+    .dsai-lightbox-caption {
+      color: #F8FAFC;
+      font-size: 14px;
+      margin-top: 12px;
+      font-weight: 500;
+      text-align: center;
+    }
 
+    .dsai-lightbox-close {
+      position: absolute;
+      top: -44px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      font-size: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .dsai-lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Interactive thumbnail cards */
+    .dsai-gallery-card {
+      background: #FFFFFF;
+      border: 1px solid var(--dsai-border);
+      border-radius: var(--dsai-radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dsai-gallery-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--dsai-accent);
+      box-shadow: var(--dsai-shadow-md);
+    }
+
+    .dsai-gallery-thumb-wrap {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      background-color: #F1F5F9;
+      position: relative;
+    }
+
+    .dsai-gallery-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .dsai-gallery-card:hover .dsai-gallery-thumb {
+      transform: scale(1.04);
+    }
+
+    .dsai-gallery-info {
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--dsai-muted);
+      border-top: 1px solid var(--dsai-border);
+    }
+  </style>
 </head>
+<body>
+  <header-comp></header-comp>
 
-<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+  <!-- Page Header -->
+  <section class="dsai-hero">
+    <div class="dsai-container dsai-hero-inner" style="text-align: center; margin: 0 auto;">
+      <div style="margin-bottom: 12px;">
+        <a href="photoGallery2.html" class="dsai-btn dsai-btn-outline" style="font-size: 13px; padding: 6px 14px;">
+          &larr; Back to Photo Gallery Hub
+        </a>
+      </div>
+      <span class="dsai-hero-badge">Archival Collection</span>
+      <h1 class="dsai-hero-title">Workshop on AI and Deep Learning with Hands-on</h1>
+      <p class="dsai-hero-lead" style="margin-left: auto; margin-right: auto; max-width: 850px;">
+        Conducted from <strong>19th to 23rd December 2018</strong> at COEP Technological University in association with <strong>Bennett University</strong> and <strong>NVIDIA</strong>. Full chronological photographic archive of all 76 session records.
+      </p>
+    </div>
+  </section>
 
-  <div class="ftco-blocks-cover-1">
-    <div class="site-section-cover overlay" style="background-image: url('images/back.jpg')">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-12" >
-          <h1 class="col-md-12 text-center">Photo Gallery</h1>
+  <!-- Gallery Grid Section (All 76 Photos) -->
+  <section class="dsai-section">
+    <div class="dsai-container">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <span style="font-size: 13px; font-weight: 600; color: var(--dsai-accent); text-transform: uppercase; letter-spacing: 0.05em;">Photographic Records</span>
+          <h2 style="font-size: 22px; font-weight: 700; color: var(--dsai-navy); margin: 4px 0 0 0;">Complete Photo Album (1 to 76)</h2>
+        </div>
+        <div style="font-size: 13px; color: var(--dsai-muted);">
+          Click any photograph to view in high resolution
         </div>
       </div>
-    </div>
-    </div>
-  </div>
 
-  <div class="container" style="margin-top: 10%;">
-    <div class="row align-items-center">
-      <div class="col-md-12" >
-        <h2 class="col-md-12 text-center">Workshop on AI and Deep Leaning with hands-on" during 19th -23rd Dec 2018 in association with Bennett University and Nvidia</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px;">
+        <article class="dsai-gallery-card" onclick="openLightbox('images/1.jpeg', 'Workshop Photograph #1')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/1.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 1" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #1</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/2.jpeg', 'Workshop Photograph #2')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/2.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 2" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #2</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/3.jpeg', 'Workshop Photograph #3')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/3.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 3" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #3</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/4.jpeg', 'Workshop Photograph #4')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/4.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 4" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #4</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/5.jpeg', 'Workshop Photograph #5')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/5.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 5" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #5</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/6.jpeg', 'Workshop Photograph #6')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/6.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 6" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #6</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/7.jpeg', 'Workshop Photograph #7')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/7.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 7" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #7</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/8.jpeg', 'Workshop Photograph #8')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/8.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 8" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #8</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/9.jpeg', 'Workshop Photograph #9')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/9.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 9" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #9</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/10.jpeg', 'Workshop Photograph #10')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/10.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 10" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #10</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/11.jpeg', 'Workshop Photograph #11')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/11.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 11" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #11</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/12.jpeg', 'Workshop Photograph #12')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/12.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 12" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #12</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/13.jpeg', 'Workshop Photograph #13')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/13.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 13" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #13</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/14.jpeg', 'Workshop Photograph #14')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/14.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 14" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #14</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/15.jpeg', 'Workshop Photograph #15')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/15.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 15" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #15</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/16.jpeg', 'Workshop Photograph #16')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/16.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 16" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #16</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/17.jpeg', 'Workshop Photograph #17')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/17.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 17" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #17</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/18.jpeg', 'Workshop Photograph #18')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/18.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 18" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #18</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/19.jpeg', 'Workshop Photograph #19')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/19.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 19" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #19</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/20.jpeg', 'Workshop Photograph #20')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/20.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 20" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #20</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/21.jpeg', 'Workshop Photograph #21')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/21.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 21" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #21</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/22.jpeg', 'Workshop Photograph #22')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/22.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 22" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #22</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/23.jpeg', 'Workshop Photograph #23')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/23.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 23" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #23</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/24.jpeg', 'Workshop Photograph #24')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/24.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 24" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #24</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/25.jpeg', 'Workshop Photograph #25')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/25.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 25" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #25</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/26.jpeg', 'Workshop Photograph #26')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/26.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 26" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #26</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/27.jpeg', 'Workshop Photograph #27')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/27.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 27" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #27</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/28.jpeg', 'Workshop Photograph #28')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/28.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 28" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #28</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/29.jpeg', 'Workshop Photograph #29')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/29.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 29" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #29</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/30.jpeg', 'Workshop Photograph #30')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/30.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 30" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #30</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/31.jpeg', 'Workshop Photograph #31')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/31.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 31" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #31</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/32.jpeg', 'Workshop Photograph #32')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/32.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 32" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #32</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/33.jpeg', 'Workshop Photograph #33')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/33.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 33" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #33</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/34.jpeg', 'Workshop Photograph #34')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/34.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 34" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #34</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/35.jpeg', 'Workshop Photograph #35')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/35.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 35" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #35</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/36.jpeg', 'Workshop Photograph #36')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/36.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 36" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #36</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/37.jpeg', 'Workshop Photograph #37')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/37.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 37" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #37</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/38.jpeg', 'Workshop Photograph #38')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/38.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 38" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #38</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/39.jpeg', 'Workshop Photograph #39')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/39.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 39" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #39</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/40.jpeg', 'Workshop Photograph #40')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/40.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 40" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #40</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/41.jpeg', 'Workshop Photograph #41')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/41.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 41" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #41</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/42.jpeg', 'Workshop Photograph #42')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/42.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 42" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #42</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/43.jpeg', 'Workshop Photograph #43')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/43.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 43" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #43</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/44.jpeg', 'Workshop Photograph #44')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/44.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 44" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #44</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/45.jpeg', 'Workshop Photograph #45')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/45.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 45" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #45</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/46.jpeg', 'Workshop Photograph #46')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/46.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 46" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #46</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/47.jpeg', 'Workshop Photograph #47')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/47.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 47" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #47</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/48.jpeg', 'Workshop Photograph #48')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/48.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 48" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #48</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/49.jpeg', 'Workshop Photograph #49')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/49.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 49" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #49</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/50.jpeg', 'Workshop Photograph #50')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/50.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 50" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #50</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/51.jpeg', 'Workshop Photograph #51')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/51.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 51" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #51</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/52.jpeg', 'Workshop Photograph #52')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/52.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 52" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #52</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/53.jpeg', 'Workshop Photograph #53')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/53.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 53" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #53</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/54.jpeg', 'Workshop Photograph #54')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/54.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 54" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #54</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/55.jpeg', 'Workshop Photograph #55')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/55.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 55" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #55</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/56.jpeg', 'Workshop Photograph #56')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/56.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 56" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #56</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/57.jpeg', 'Workshop Photograph #57')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/57.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 57" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #57</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/58.jpeg', 'Workshop Photograph #58')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/58.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 58" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #58</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/59.jpeg', 'Workshop Photograph #59')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/59.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 59" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #59</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/60.jpeg', 'Workshop Photograph #60')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/60.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 60" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #60</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/61.jpeg', 'Workshop Photograph #61')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/61.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 61" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #61</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/62.jpeg', 'Workshop Photograph #62')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/62.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 62" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #62</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/63.jpeg', 'Workshop Photograph #63')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/63.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 63" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #63</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/64.jpeg', 'Workshop Photograph #64')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/64.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 64" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #64</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/65.jpeg', 'Workshop Photograph #65')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/65.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 65" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #65</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/66.jpeg', 'Workshop Photograph #66')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/66.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 66" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #66</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/67.jpeg', 'Workshop Photograph #67')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/67.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 67" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #67</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/68.jpeg', 'Workshop Photograph #68')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/68.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 68" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #68</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/69.jpeg', 'Workshop Photograph #69')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/69.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 69" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #69</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/70.jpeg', 'Workshop Photograph #70')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/70.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 70" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #70</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/71.jpeg', 'Workshop Photograph #71')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/71.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 71" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #71</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/72.jpeg', 'Workshop Photograph #72')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/72.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 72" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #72</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/73.jpeg', 'Workshop Photograph #73')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/73.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 73" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #73</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/74.jpeg', 'Workshop Photograph #74')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/74.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 74" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #74</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/75.jpeg', 'Workshop Photograph #75')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/75.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 75" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #75</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
+        <article class="dsai-gallery-card" onclick="openLightbox('images/76.jpeg', 'Workshop Photograph #76')">
+          <div class="dsai-gallery-thumb-wrap">
+            <img class="dsai-gallery-thumb" src="images/76.jpeg" alt="Bennett &amp; NVIDIA Workshop Photograph 76" loading="lazy">
+          </div>
+          <div class="dsai-gallery-info">
+            <span style="font-weight: 600; color: var(--dsai-navy);">Photo #76</span>
+            <span>19–23 Dec 2018</span>
+          </div>
+        </article>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="site-section">
-    <div class="container">
-
-      <div id="posts" class="row no-gutter">
-
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/1.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/1.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/2.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/2.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/3.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/3.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/4.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/4.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/5.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/5.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/6.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/6.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/7.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/7.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/8.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/8.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/9.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/9.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/10.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/10.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/11.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/11.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/12.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/12.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/13.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/13.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/14.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/14.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/15.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/15.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/16.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/16.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/17.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/17.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/18.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/18.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/19.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/19.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/20.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/20.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/21.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/21.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/22.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/22.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/23.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/23.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/24.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/24.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/25.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/25.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/26.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/26.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/27.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/27.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/28.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/28.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/29.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/29.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/30.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/30.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/31.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/31.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/32.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/32.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/33.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/33.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/34.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/34.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/35.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/35.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/36.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/36.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/37.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/37.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/38.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/38.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/39.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/39.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/40.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/40.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/41.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/41.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/42.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/42.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/43.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/43.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/44.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/44.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/45.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/45.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/46.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/46.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/47.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/47.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/48.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/48.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/49.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/49.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/50.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/50.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/51.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/51.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/52.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/52.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/53.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/53.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/54.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/54.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/55.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/55.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/56.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/56.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/57.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/57.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/58.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/58.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/59.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/59.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/60.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/60.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/61.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/61.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/62.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/62.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/63.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/63.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/64.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/64.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/65.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/65.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/66.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/66.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/67.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/67.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/68.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/68.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/69.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/69.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/70.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/70.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/71.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/71.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/72.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/72.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/73.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/73.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/74.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/74.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/75.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/75.jpeg">
-          </a>
-        </div>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-          <a href="images/76.jpeg" class="item-wrap" data-fancybox="gal">
-            <span class="icon-search2"></span>
-            <img class="img-fluid" src="images/76.jpeg">
-          </a>
-        </div>
-
-      </div>
+  <!-- Lightbox Modal Container -->
+  <div id="dsaiLightbox" class="dsai-lightbox-modal" onclick="closeLightbox(event)">
+    <div class="dsai-lightbox-content">
+      <button class="dsai-lightbox-close" onclick="closeLightboxDirect()" aria-label="Close image viewer">&times;</button>
+      <img id="lightboxImg" class="dsai-lightbox-img" src="images/1.jpeg" alt="Enlarged gallery photo">
+      <div id="lightboxCaption" class="dsai-lightbox-caption"></div>
     </div>
   </div>
-  
-  </div>
 
-  <script src="js/jquery-3.3.1.min.js"></script>
-  <script src="js/jquery-migrate-3.0.0.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.sticky.js"></script>
-  <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/jquery.animateNumber.min.js"></script>
-  <script src="js/jquery.fancybox.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/jquery.easing.1.3.js"></script>
-  <script src="js/bootstrap-datepicker.min.js"></script>
-  <script src="js/isotope.pkgd.min.js"></script>
-  <script src="js/aos.js"></script>
+  <script>
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('dsaiLightbox');
+      const img = document.getElementById('lightboxImg');
+      const cap = document.getElementById('lightboxCaption');
+      img.src = src;
+      img.alt = caption;
+      cap.textContent = caption + " — Workshop on AI and Deep Learning (Bennett University & NVIDIA)";
+      modal.classList.add('is-active');
+      document.body.style.overflow = 'hidden';
+    }
 
-  <script src="js/main.js"></script>
+    function closeLightbox(e) {
+      if (e.target.id === 'dsaiLightbox') {
+        closeLightboxDirect();
+      }
+    }
 
+    function closeLightboxDirect() {
+      const modal = document.getElementById('dsaiLightbox');
+      modal.classList.remove('is-active');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeLightboxDirect();
+      }
+    });
+  </script>
+
+  <footer-comp></footer-comp>
 </body>
-
 </html>

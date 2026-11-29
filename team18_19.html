@@ -1,530 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<!-- Mirrored from www.coep.org.in/dsai/assets/index3.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 23 Jan 2021 06:34:25 GMT -->
 <head>
-   <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-   <meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=Edge">
-<title>Our Team</title>
-<meta name="keywords" content="">
-<meta name="description" content="">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<link href='https://fonts.googleapis.com/css?family=Unica+One' rel='stylesheet' type='text/css'>
-<!-- css files -->
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
-<link rel="stylesheet" href="https://daneden.github.io/animate.css/animate.min.css">
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-   <!-- <link rel="stylesheet" type="text/css" href="css/site_global.css?crc=49775291" /> -->
-   <link rel="stylesheet" type="text/css" href="css/index.css?crc=72712201" id="pagesheet" />
-<script src="templates/navbar.js" type="text/javascript" defer></script>
-<script src="templates/footer.js" type="text/javascript" defer></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<style>
-  body{
-    background-color: #f9f9f9;
-    overflow-x: hidden;
-  }      
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  img {
-    max-width: 100%;
-    height: auto;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Our Team (2018–19) | COEP Tech DSAI Club</title>
   
+  <link rel="icon" type="image/x-icon" href="logos/DSAI.jpeg">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/dsai-theme.css">
   
-  .team-page-section{
-      position:relative;
-      padding-top:21px;
-  }
-  
-  .team-page-section .team-block{
-      margin-bottom:60px;
-  }
-  
-  .sec-title{
-      position:relative;
-      z-index:1;
-      margin-bottom:45px;
-  }
-  
-  .sec-title .title{
-      position:relative;
-      font-size:25px;
-      color:#1f2022;
-      font-weight:700;
-      margin-bottom:12px;
-      text-transform:capitalize;
-  }
-  
-  .sec-title h2{
-      position:relative;
-      color:#1f2022;
-      font-weight:700;
-      font-size:36px;
-      line-height:1.2em;
-      margin-top:35px;
-  }
-  .sec-title h3{
-    position:relative;
-    color:#1f2022;
-    font-weight:700;
-    font-size:36px;
-    line-height:1.2em;
-    margin-top:35px;
-}
-  
-  .sec-title .text{
-      position:relative;
-      font-size:14px;
-      line-height:1.9em;
-      color:#1f2022;
-      margin-top:10px;
-  }
-  
-  .sec-title.centered .separator{
-      margin:0 auto !important;
-      float:none !important;
-  }
-  
-  .sec-title.centered{
-      text-align: center !important;
-  }
-  
-  .sec-title.light .title{
-      color: #1f2022;
-  }
-  
-  .sec-title.light h2{
-      color:#1f2022;
-  }
-  
-  .sec-title.light .separator span{
-      background-color:#1f2022;
-  }
-  
-  .sec-title.light .separator:before,
-  .sec-title.light .separator:after{
-      background-color:#1f2022;
-  }
-  
-  .team-section{
-      position:relative;
-      padding:80px 0px 60px;
-  }
-  
-  .team-section.style-two .pattern-layer{
-      position:absolute;
-      left:0px;
-      top:0px;
-      right:0px;
-      bottom:0px;
-      background-position:center center;
-      background-repeat:no-repeat;
-  }
-  
-  .team-section .title-box{
-      position:relative;
-      text-align:center;
-  }
-  
-  .team-section .title-box h2{
-      position: relative;
-      color: #f9f9f9;
-      font-size: 36px;
-      font-weight: 700;
-      line-height: 1.3em;
-      margin-bottom: 50px;
-  }
-  
-  
-  .team-block{
-      position:relative;
-      /* margin: auto; */
-  }
-  
-  .team-block .inner-box{
-      position:relative;
-      padding:45px;
-  }
-  
-  .team-block .inner-box:before{
-      position:absolute;
-      content:'';
-      right:0px;
-      top:0px;
-      left:0px;
-      bottom:0px;
-      border-radius:5px;
-      background-color:#f9f9f9;
-      -webkit-transition:all 600ms ease;
-      -moz-transition:all 600ms ease;
-      -ms-transition:all 600ms ease;
-      -o-transition:all 600ms ease;
-      transition:all 600ms ease;
-  }
-
-  .ms-auto {
-    margin-left: auto !important;
-  }
-  
-  .team-block .inner-box::after{
-      position:absolute;
-      content:'';
-      top:0px;
-      left:0px;
-      bottom:0px;
-      width:0%;
-      border-radius:8px;
-      -webkit-transition:all 600ms ease;
-      -moz-transition:all 600ms ease;
-      -ms-transition:all 600ms ease;
-      -o-transition:all 600ms ease;
-      transition:all 600ms ease;
-      background-image: -ms-linear-gradient(top, #1f2022 0%, #1f2022 100%);
-      background-image: -moz-linear-gradient(top, #1f2022 0%, #1f2022 100%);
-      background-image: -o-linear-gradient(top, #1f2022 0%, #1f2022 100%);
-      background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0, #1f2022), color-stop(100, #1f2022));
-      background-image: -webkit-linear-gradient(top, #1f2022 0%, #1f2022 100%);
-      background-image: linear-gradient(to bottom, #1f2022 0%, #1f2022 100%);
-  }
-  
-  .team-block .inner-box:hover::after{
-      width:100%;
-  }
-  
-  .team-block .inner-box .social-icons{
-      position:absolute;
-      right:30px;
-      top:100px;
-      z-index:1;
-  }
-  
-  .team-block .inner-box .social-icons li{
-      margin-bottom:20px;
-      margin-left: 80%;
-  }
-  
-  .team-block .inner-box .social-icons li a{
-      position:relative;
-      color:#1f2022;
-      font-size:25px;
-      -webkit-transition: all 0.4s;
-      -moz-transition: all 0.4s;
-      -o-transition: all 0.4s;
-      transition: all 0.4s;
-  }
-  
-  .team-block .inner-box:hover .lower-content h3,
-  .team-block .inner-box:hover .social-icons li a,
-  .team-block .inner-box:hover .lower-content .designation{
-      color:#f9f9f9;
-  }
-  
-  .team-block .inner-box .image{
-      position:relative;
-      z-index:1;
-      border-radius:10px;
-      background-color:#1f2022;
-      box-shadow:inset 0px 0px 35px rgba(0,0,0,0.20);
-  }
-  
-  .team-block .inner-box .image img{
-      position:relative;
-      width:100%;
-      display:block;
-  }
-  
-  .team-block .inner-box .lower-content{
-      position:relative;
-      text-align:right;
-      z-index:1;
-      padding:30px 15px 0px 15px;
-
-  }
-  
-  .team-block .inner-box .lower-content h3{
-      position:relative;
-      font-size:18px;
-      font-weight:700;
-      line-height:1.3em;
-  }
-  
-  .team-block .inner-box .lower-content h3{
-      position:relative;
-      color:#1f2022;
-      -webkit-transition: all 0.4s;
-      -moz-transition: all 0.4s;
-      -o-transition: all 0.4s;
-      transition: all 0.4s;
-  }
-  
-  .team-block .inner-box .lower-content .designation{
-      position:relative;
-      margin-top:5px;
-      color:#1f2022;
-      font-size:14px;
-  }
-  
-  .team-block.style-two .inner-box .lower-content h3,
-  .team-block.style-two .inner-box .social-icons li a{
-      color:#1f2022;
-  }
-  
-  .team-block.style-two .inner-box:hover .lower-content h3,
-  .team-block.style-two .inner-box:hover .social-icons li a{
-      color:#1f2022;
-  }
-.animated-text {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-    .moving h2 {
-        color: #1f2022;
-        font-size: 3vw;
-        position: relative;
-        text-transform: uppercase;
-        
-    }
-
-    @media (max-width: 1000px) {
-        .movable{
-            display: none;
-        }
-      }
-
-      /* @media (max-width: 600px) {
-        .medium {
-            display: none;
-        }
-        
-        .team-block {
-            width: 60%;
-            margin: auto;
-        }
-      } */
-
-</style>
-    <link rel="icon" type="image/x-icon" href="logos/DSAI.jpeg">
+  <script src="templates/navbar.js" defer></script>
+  <script src="templates/footer.js" defer></script>
 </head>
-
 <body>
-    <!-- <header-comp></header-comp> -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#"><img class="navbar-img" src="./logos/DSAI.jpeg"></img></a><a class="navbar-brand" href="https://www.coep.org.in/" target=”_blank”><img class="navbar-img" src="./logos/CoEP.png"></img></a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-              <li class="nav-item" id="home">
-                <a class="nav-link " aria-current="page" href="index.html">Home</a>
-              </li>
-              <li class="nav-item" id="team"> 
-                <a class="nav-link active" href="team2.html">Team</a>
-              </li>
-              <li class="nav-item" id="events">
-                 <a class="nav-link" href="events2023.html">Events</a>
-               </li>
-               <li class="nav-item" id="work">
-                 <a class="nav-link" href="work.html">Work</a>
-               </li>
-               <li class="nav-item" id="photo-gallery">
-                 <a class="nav-link" href="photoGallery2.html">Photo Gallery</a>
-               </li>
-              
-            </ul>
-          </div>
-        </div>
-      </nav>
-  <section>
-    <section id="title" style="margin-top: 84px">
-    
-        <header class="header" style="width: 100%; ">
-          <h1 class="header__title" style="display: inline">Our Team</h1>
-          <button style="position: relative;margin-left: 10px; margin-bottom: 18px" class="btn btn-secondary btn-light dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #212121; color: #f9f9f9; position: absolute; margin-top: 16px; margin-bottom: 16px; right: 0; margin-right: 5%">
-            Year
-          </button>
-          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-            <li><a class="dropdown-item" href="team2.html">2023-24</a></li>
-            <li><a class="dropdown-item" href="team2022.html">2022-23</a></li>
-            <li><a class="dropdown-item" href="team2021.html">2021-22</a></li>
-            <li><a class="dropdown-item" href="team.html">2020-21</a></li>
-            <li><a class="dropdown-item" href="team19_20.html">2019-20</a></li>
-            <li><a class="dropdown-item" href="team18_19.html">2018-19</a></li>
-          </ul>
-      </header> 
-      </section> 
-    <section class="team-page-section">
-        <div class="container">
-            <!-- Sec Title -->
-            <div class="row clearfix justify-content-md-center">
-                
-                <!-- Team Block -->
-                <!-- <div class="team-block col-lg-4 col-md-6 col-sm-8">
-                    <div class="animated-text moving"><h2 style="margin-bottom:75%" data-text="Faculty">Faculty</h2></div>
-                </div> -->
-                <div class="movable team-block col-lg-4 col-md-6 col-sm-6 col-6">
-                </div>
-                <div class="team-block col-lg-4 col-md-6 col-sm-8">
-                    
-                    <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                        <ul class="social-icons">
-                            <li><a href="https://www.coep.org.in/mycoep/yblcompcoepacin"><i class="fas fa-envelope"></i></a></li>
-                        </ul>
-                        <div class="image img-responsive">
-                            <img src="./images/2021/members/yvh.jpg" alt="" />
-                        </div>
-                        <div class="lower-content">
-                            <h3>Dr. Y. V. HARIBHAKTA</h3>
-                            <div class="designation">Faculty Advisor</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="movable col-lg-4 col-md-6 col-sm-8">
-                    <div class="item" style="color: #1f2022;text-align:right;font-size:2rem; padding-top:30%" data-aos="fade-left"><div class="animated-text moving"><h2 data-text="Faculty">Faculty</h2></div></div>
-                    <div class="item" style="color: #1f2022;text-align:right;font-size:2rem;" data-aos="fade-left"><div class="animated-text moving"><h2 data-text="Advisor">Advisor</h2></div></div>
-                </div>
-                
-                <!-- <div class="team-block col-lg-4 col-md-6 col-sm-8">
-                    <div class="animated-text moving"><h2 style="margin-top:75%" data-text="Advisor">Advisor</h2></div>
-                </div> -->
-                <!-- Team Block -->
-          <!-- <div class="animated-text moving"><h2 style="margin-top:35%" data-text="Coding...">Coding...</h2></div> -->
-          </div>
-                <!-- Team Block -->
-                <div class="sec-title centered">
-                
-                  <h3>2018-2019</h3>
-              </div>
-                <div class="row clearfix justify-content-md-center">
-                    
-                  <div class="team-block col-lg-4 col-md-6 col-sm-8">
-                      <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                          <ul class="social-icons">
-                              <li><a href="https://www.linkedin.com/in/sumedh-pendurkar-b9095144/"><i class="fab fa-linkedin-in"></i></a></li>
-                          </ul>
-                          <div class="image">
-                              <img src="./images/2018/members/sumedh.jpeg" alt="" />
-                          </div>
-                          <div class="lower-content">
-                            <h3>Sumedh Pendurkar </h3>
-                              <div class="designation">Secretary</div>
-                          </div>
-                      </div>
-                  </div>
-                  <div class="movable team-block col-lg-4 col-md-6 col-sm-8">
-                    <div class="item" style="color: #1f2022;text-align:right;font-size:2rem; padding-top:30%" data-aos="fade-right"><div class="animated-text moving"><h2 data-text="Research">Secretary</h2></div></div>
-                    <div class="item" style="color: #1f2022;text-align:right;font-size:2rem;" data-aos="fade-right"></div>
-                </div>
-            </div>
-            <div class="row clearfix justify-content-md-center">
-                <div class="movable team-block col-lg-4 col-md-6 col-sm-8">
-                    <div class="item" style="color: #1f2022;text-align:right;font-size:2rem; padding-top:30%" data-aos="fade-right"><div class="animated-text moving"><h2 data-text="Research">Finance</h2></div></div>
-                    <div class="item" style="color: #1f2022;text-align:right;font-size:2rem;" data-aos="fade-right"><div class="animated-text moving"><h2 data-text="Leads">Lead</h2></div></div>
-                </div>
-              
-              <div class="team-block col-lg-4 col-md-6 col-sm-8">
-                <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                    <ul class="social-icons">
-                        <li><a href="https://www.linkedin.com/in/yashodhan-kadam-aa9534170/"><i class="fab fa-linkedin-in"></i></a></li>
-                    </ul>
-                    <div class="image">
-                        <img src="./images/2018/members/yashodhan.jpg" alt="" />
-                    </div>
-                    <div class="lower-content">
-                      <h3>Yashodhan Kadam</h3>
-                        <div class="designation">Finance Lead</div>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
-        <div class="row clearfix justify-content-md-center">
-           
-          <div class="team-block col-lg-4 col-md-6 col-sm-8">
-              <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                  <ul class="social-icons">
-                      <li><a href="https://www.linkedin.com/in/aditya-khandelwal/"><i class="fab fa-linkedin-in"></i></a></li>
-                  </ul>
-                  <div class="image">
-                      <img src="./images/2018/members/aditya.jpeg" alt="" />
-                  </div>
-                  <div class="lower-content">
-                    <h3>Aditya Khandelwal</h3>
-                      <div class="designation">Technical Lead</div>
-                  </div>
-              </div>
-          </div>
-          <div class="movable team-block col-lg-4 col-md-6 col-sm-8">
-            <div class="item" style="color: #1f2022;text-align:left;font-size:2rem; padding-top:30%" data-aos="fade-left"><div class="animated-text moving"><h2 data-text="Technical">Technical</h2></div></div>
-            <div class="item" style="color: #1f2022;text-align:left;font-size:2rem;" data-aos="fade-left"><div class="animated-text moving"><h2 data-text="Leads">Lead</h2></div></div>
-        </div>
-         
-    </div>
-  
-    <div class="row clearfix justify-content-md-center">
-        <div class="movable team-block col-lg-4 col-md-6 col-sm-8">
-            <div class="item" style="color: #1f2022;text-align:right;font-size:2rem; padding-top:30%" data-aos="fade-right"><div class="animated-text moving"><h2 data-text="Administrative">Administrative</h2></div></div>
-            <div class="item" style="color: #1f2022;text-align:right;font-size:2rem;" data-aos="fade-right"><div class="animated-text moving"><h2 data-text="Leads">Lead</h2></div></div>
-        </div>
-      <div class="team-block col-lg-4 col-md-6 col-sm-8">
-          <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-              <ul class="social-icons">
-                  <li><a href="https://www.linkedin.com/in/shreyas-dhoot-46095111b/"><i class="fab fa-linkedin-in"></i></a></li>
-              </ul>
-              <div class="image">
-                  <img src="./images/2018/members/shreyash.jpg" alt="" />
-              </div>
-              <div class="lower-content">
-                <h3>   Shreyas Dhoot  </h3>
-                  <div class="designation">Administrative Lead</div>
-              </div>
-          </div>
-      </div>
-     
-    
-</div>
-<div class="row clearfix justify-content-md-center">
-    
-  <div class="team-block col-lg-4 col-md-6 col-sm-8">
-      <div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-          <ul class="social-icons">
-              <li><a href="https://www.linkedin.com/in/devashishgaikwad/"><i class="fab fa-linkedin-in"></i></a></li>
-          </ul>
-          <div class="image">
-              <img src="./images/2018/members/Devashish.jpeg" alt="" />
-          </div>
-          <div class="lower-content">
-            <h3>Devashish Gaikwad</h3>
-              <div class="designation">Outreach Lead</div>
-          </div>
-      </div>
-  </div>
-  <div class="movable team-block col-lg-4 col-md-6 col-sm-8">
-    <div class="item" style="color: #1f2022;text-align:left;font-size:2rem; padding-top:30%" data-aos="fade-left"><div class="animated-text moving"><h2 data-text="Outreach">Outreach</h2></div></div>
-    <div class="item" style="color: #1f2022;text-align:left;font-size:2rem;" data-aos="fade-left"><div class="animated-text moving"><h2 data-text="Leads">Lead</h2></div></div>
-</div>
- 
-</div>
 
+  <!-- Global Sticky Navbar -->
+  <header-comp></header-comp>
+
+  <!-- Page Header -->
+  <section class="dsai-section-sm" style="background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%); border-bottom: 1px solid var(--dsai-border); text-align: center;">
+    <div class="dsai-container">
+      <span class="dsai-section-badge">Inaugural Term</span>
+      <h1 class="dsai-section-title" style="margin-bottom: 8px;">Our Team &amp; Leadership</h1>
+      <p class="dsai-section-subtitle" style="max-width: 650px; margin: 0 auto;">
+        Honoring the founding student leadership and faculty mentors for the 2018–19 inaugural term at COEP Technological University.
+      </p>
+
+      <!-- Academic Year Navigation Tabs -->
+      <nav class="dsai-year-selector" aria-label="Academic Year Navigation">
+        <a class="dsai-year-tab" href="team2023.html">2023–24 (Latest Available Record)</a>
+        <a class="dsai-year-tab" href="team2022.html">2022–23</a>
+        <a class="dsai-year-tab" href="team2021.html">2021–22</a>
+        <a class="dsai-year-tab" href="team2020.html">2020–21</a>
+        <a class="dsai-year-tab" href="team2019.html">2019–20</a>
+        <a class="dsai-year-tab active" href="team2018.html">2018–19</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Faculty Mentorship Section (Dr. Y. V. Haribhakt only, accurate to 2018-19 record) -->
+  <section class="dsai-section-sm" style="border-bottom: 1px solid var(--dsai-border); background-color: #FFFFFF;">
+    <div class="dsai-container">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <span class="dsai-section-badge">Academic Guidance</span>
+        <h2 style="font-size: 22px; font-weight: 700; color: var(--dsai-navy); margin: 6px 0 0 0;">Faculty Advisor (2018–19)</h2>
+      </div>
+
+      <div class="dsai-faculty-grid">
+        <div class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2021/members/yvh.jpg" alt="Dr. Y. V. Haribhakt" onerror="this.src='./images/main.png';">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Dr. Y. V. HARIBHAKTA</h3>
+            <div class="dsai-member-role">Faculty Advisor</div>
+            <p style="font-size: 13px; color: var(--dsai-muted); margin: 0 0 14px 0;">
+              Department of Computer Engineering &amp; IT
+            </p>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: var(--dsai-navy) !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.coep.org.in/mycoep/yblcompcoepacin" target="_blank" rel="noopener noreferrer" aria-label="Faculty Profile">
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
         </div>
-    </section>
-</section>
-   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Team 2018–19 Section -->
+  <section class="dsai-section">
+    <div class="dsai-container">
+      <div style="text-align: center; margin-bottom: 32px;">
+        <span class="dsai-section-badge">Founding Leadership</span>
+        <h2 class="dsai-section-title">Core Team (2018–19 Academic Term)</h2>
+        <p class="dsai-section-subtitle">The founding student team that established the COEP Tech DSAI Club on 1st November 2018.</p>
+      </div>
+
+      <div class="dsai-team-grid">
+        <!-- Secretary -->
+        <div class="dsai-member-card" style="border-top: 3px solid var(--dsai-accent);">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2018/members/sumedh.jpeg" alt="Sumedh Pendurkar">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Sumedh Pendurkar</h3>
+            <div class="dsai-member-role">Secretary</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: var(--dsai-navy) !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/sumedh-pendurkar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                <i class="fa fa-linkedin" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finance Lead -->
+        <div class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2018/members/yashodhan.jpg" alt="Yashodhan Kadam">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Yashodhan Kadam</h3>
+            <div class="dsai-member-role">Finance Lead</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: var(--dsai-navy) !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/yashodhan-kadam-aa9534170" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                <i class="fa fa-linkedin" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Lead -->
+        <div class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2018/members/aditya.jpeg" alt="Aditya Khandelwal">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Aditya Khandelwal</h3>
+            <div class="dsai-member-role">Technical Lead</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: var(--dsai-navy) !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/aditya-khandelwal" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                <i class="fa fa-linkedin" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Administrative Lead -->
+        <div class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2018/members/shreyash.jpg" alt="Shreyas Dhoot">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Shreyas Dhoot</h3>
+            <div class="dsai-member-role">Administrative Lead</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: var(--dsai-navy) !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/shreyas-dhoot" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                <i class="fa fa-linkedin" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Outreach Lead -->
+        <div class="dsai-member-card">
+          <div class="dsai-member-img-wrap">
+            <img class="dsai-member-img" src="./images/2018/members/Devashish.jpeg" alt="Devashish Gaikwad">
+          </div>
+          <div class="dsai-member-body">
+            <h3 class="dsai-member-name">Devashish Gaikwad</h3>
+            <div class="dsai-member-role">Outreach Lead</div>
+            <div class="dsai-member-social">
+              <a class="dsai-social-btn" style="color: var(--dsai-navy) !important; background: var(--dsai-canvas); border-color: var(--dsai-border);" href="https://www.linkedin.com/in/devashishgaikwad" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                <i class="fa fa-linkedin" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Institutional Footer -->
+  <footer-comp></footer-comp>
+
 </body>
-<script>
-    AOS.init({
-        duration: 1200,
-      });
-</script>
-   <!-- Mirrored from www.coep.org.in/dsai/assets/index3.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 23 Jan 2021 06:34:50 GMT -->
 </html>
