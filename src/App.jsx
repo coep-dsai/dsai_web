@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link, Outlet, ScrollRestoration, useHref, useMatches } from 'react-router';
+import { Link, Outlet, ScrollRestoration, useHref, useLocation, useMatches, useNavigationType } from 'react-router';
 import { pages } from './config/pages';
 import { About } from './components/About';
 import { Events } from './components/Events';
@@ -40,6 +40,10 @@ export function App() {
   const main = useRef(null);
   const page = useMatches().at(-1).handle;
   const root = useHref('/');
+  const { hash } = useLocation();
+  const navigation = useNavigationType();
+  // Let ScrollRestoration jump immediately on direct visits and Back/Forward.
+  const smoothScroll = navigation !== 'POP' && hash && hash !== '#main';
 
   useEffect(() => {
     const url = new URL(page.path, import.meta.env.VITE_SITE_URL || window.location.origin + root).href;
@@ -61,7 +65,7 @@ export function App() {
         Skip to content
       </Link>
       <Header page={page} />
-      <main id="main" ref={main} tabIndex={-1}>
+      <main id="main" ref={main} tabIndex={-1} data-scroll={smoothScroll ? 'smooth' : undefined}>
         <Outlet />
       </main>
       <Footer />

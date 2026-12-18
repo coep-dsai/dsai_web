@@ -30,6 +30,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#main[data-scroll="smooth"]) {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
   background: var(--white);
