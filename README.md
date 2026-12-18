@@ -15,7 +15,7 @@ Open the local URL printed by Vite. Changes to components, content and styles ap
 
 ## Editing the site
 
-This is a single-page application. React Router renders the homepage, `/events/`, `/projects/` and `/team/` inside the same layout. Use `Link` from `react-router` for internal navigation. The router handles section links and restores scroll positions on Back and Forward.
+This is a single-page application. React Router renders the homepage, `/events/`, `/projects/`, `/team/` and `/blogs/` inside the same layout. Use `Link` from `react-router` for internal navigation. The router handles section links and restores scroll positions on Back and Forward.
 
 | What to change | File |
 | --- | --- |
@@ -23,12 +23,15 @@ This is a single-page application. React Router renders the homepage, `/events/`
 | Header links and hero introduction | `src/components/Header.jsx`, `src/components/Hero.jsx` |
 | Vision, mission, numbers, learning steps, projects, FAQ and photo captions | `src/config/content.js` |
 | Event archive and homepage event count | `src/config/events.js` |
+| Blog posts and illustrations | `src/config/blogs.js`, `src/components/BlogCover.jsx` |
 | Social links, membership form and group invite | `src/config/links.js` |
 | Layout, colours and responsive rules | `src/styles/global.css` |
 | Live demos and tab controls | `src/components/Fields.jsx`, `src/components/Playground.jsx`, `src/components/playground/` |
 | Page titles and sharing metadata | `src/config/pages.js`, `index.html` |
 
 To add an event, copy one entry in `src/config/events.js` and update its numeric `year`, `type`, `title` and `summary`. Include a `date` such as `9 Mar` when known. Years sort automatically, newest first. Events within a year follow file order. Share a year directly with a link like `/events/#year-2023`.
+
+To add a blog post, copy an entry in `src/config/blogs.js` and set its title, author, publication date (`YYYY-MM-DD`) and full article URL. Reuse an existing cover or omit it for the default network illustration. Posts sort automatically, newest first. The initial six articles come from the [club archive](https://coepdsai.github.io/).
 
 Each section has a JSX component under `src/components/`. To change a project description, find its name in `src/config/content.js` and edit the corresponding `d` field. The graph reads the project's field IDs from `l`. These IDs must appear in `DOMAINS`.
 
@@ -51,4 +54,4 @@ npm run preview
 
 The build writes to `dist/`. Set `VITE_SITE_URL` to the published URL with its trailing slash for the canonical and sharing tags. Vite generates copies of the single HTML template for direct visits on GitHub Pages. All of them load the same React app. Publish the entire `dist/` folder.
 
-Before publishing, fill in the six link placeholders, confirm eligible branches and years and the membership fee, and get project leads to approve all five summaries. The photo captions are complete.
+Before publishing, fill in the five link placeholders, confirm eligible branches and years and the membership fee, and get project leads to approve all five summaries. The photo captions are complete.

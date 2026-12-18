@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { routes } from './App';
+import { BLOGS } from './config/blogs';
 import { PHOTOS, STATS } from './config/content';
 import { EVENTS } from './config/events';
 import { buildPoints, clickInput, heroLayout, HERO_SEED, HERO_SIZES } from './hero/scene';
@@ -26,7 +27,7 @@ it('keeps the landing page in the reference order with working section anchors',
   expect(html).toContain('Our Vision');
   expect(html).toContain('Our Mission');
   expect(html).toContain('remote sensing');
-  for (const page of ['events', 'projects', 'team']) {
+  for (const page of ['events', 'projects', 'team', 'blogs']) {
     expect(html).toContain('href="/' + page + '/"');
     expect(html).not.toContain('id="' + page + '"');
   }
@@ -35,6 +36,7 @@ it('keeps the landing page in the reference order with working section anchors',
 });
 
 it.each([
+  ['blogs', 'events', 'Club blogs.'],
   ['events', 'projects', 'Club events.'],
   ['projects', 'team', 'What members are building.'],
   ['team', 'projects', '66 people built this club.'],
@@ -59,6 +61,18 @@ it('resolves direct links, anchors and assets under the GitHub Pages base path',
   expect(html).toContain('href="/dsai_web/#about"');
   expect(html).toContain('src="/dsai_web/assets/logos/dsai-logo.jpeg"');
   expect(html).toContain('/dsai_web/assets/photos/inauguration-2018-talk-640.jpg');
+});
+
+it('lists posts newest first and links the header and footer to the blog archive', () => {
+  const html = renderRoute('/dsai_web/blogs/', '/dsai_web/');
+  expect(html.match(/href="\/dsai_web\/blogs\/"/g)).toHaveLength(2);
+  expect(html.match(/class="blog-post"/g)).toHaveLength(BLOGS.length);
+  const dates = [...html.matchAll(/<time dateTime="([^"]+)"/gi)].map((match) => match[1]);
+  expect(dates).toEqual(BLOGS.map((post) => post.date).sort().reverse());
+  for (const post of BLOGS) {
+    expect(html).toContain(post.author);
+    expect(html).toContain('href="' + post.url + '" target="_blank" rel="noopener noreferrer"');
+  }
 });
 
 it('groups all events by descending calendar year with a working link to each year', () => {

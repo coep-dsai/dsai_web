@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, Outlet, ScrollRestoration, useHref, useLocation, useMatches, useNavigationType } from 'react-router';
 import { pages } from './config/pages';
 import { About } from './components/About';
+import { Blogs } from './components/Blogs';
 import { Events } from './components/Events';
 import { Faq } from './components/Faq';
 import { Fields } from './components/Fields';
@@ -83,6 +84,7 @@ export const routes = [
       { path: pages.events.path, Component: Events, handle: pages.events },
       { path: pages.projects.path, Component: Projects, handle: pages.projects },
       { path: pages.team.path, Component: Team, handle: pages.team },
+      { path: pages.blogs.path, Component: Blogs, handle: pages.blogs },
     ],
   },
 ];

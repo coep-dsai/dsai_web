@@ -1,7 +1,6 @@
 // Replace the placeholder anchors once the club supplies the official URLs.
 export const links = {
   github: '#github', // TODO: GitHub organisation
-  blog: '#blog', // TODO: club blog
   linkedin: '#linkedin', // TODO: LinkedIn page
   instagram: '#instagram', // TODO: Instagram account
   joinForm: '#join-form', // TODO: membership form
@@ -12,10 +11,6 @@ export const footerLinks = [
   {
     label: 'GitHub',
     href: links.github,
-  },
-  {
-    label: 'Blog',
-    href: links.blog,
   },
   {
     label: 'LinkedIn',

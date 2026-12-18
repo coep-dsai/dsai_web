@@ -20,4 +20,9 @@ export const pages = {
     title: 'Team | DSAI COEP',
     description: 'Meet the DSAI COEP community through an interactive view of its members and photos from club events since 2018.',
   },
+  blogs: {
+    path: 'blogs/',
+    title: 'Blogs | DSAI COEP',
+    description: 'Read tutorials and research notes from DSAI COEP members on Python, computer vision, forecasting and machine learning.',
+  },
 };

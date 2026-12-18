@@ -1,4 +1,4 @@
-import { useHref } from 'react-router';
+import { Link, useHref } from 'react-router';
 import { ext, footerLinks } from '../config/links';
 
 export function Footer() {
@@ -11,6 +11,7 @@ export function Footer() {
           DSAI, COEP Technological University, Pune. Made by students, for students.
         </span>
         <div className="footer__links">
+          <Link to="/blogs/">Blogs</Link>
           {footerLinks.map((l) => (
             <a key={l.label} href={l.href} {...ext(l.href)}>
               {l.label}

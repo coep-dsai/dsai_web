@@ -8,6 +8,7 @@ const links = [
   ['/events/', 'Events'],
   ['/projects/', 'Projects'],
   ['/team/', 'Team'],
+  ['/blogs/', 'Blogs'],
 ];
 
 export function Header({ page }) {
