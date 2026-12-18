@@ -1,0 +1,21 @@
+import { asset, ext, footerLinks } from '../config/links';
+
+export function Footer() {
+  return (
+    <footer className="dk footer">
+      <div className="wrap footer__in">
+        <span className="footer__brand">
+          <img src={asset('/assets/logos/dsai-logo.jpeg')} alt="DSAI logo" width={36} height={36} loading="lazy" />
+          DSAI, COEP Technological University, Pune. Made by students, for students.
+        </span>
+        <div className="footer__links">
+          {footerLinks.map((l) => (
+            <a key={l.label} href={l.href} {...ext(l.href)}>
+              {l.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </footer>
+  );
+}
