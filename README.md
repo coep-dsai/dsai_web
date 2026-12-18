@@ -1,29 +1,49 @@
-# dsai_web
+# DSAI COEP
 
-Landing page for **DSAI, the Data Science & AI Club of COEP Technological University, Pune**.
-Vite + React + TypeScript, plain CSS, no UI/animation/ML libraries: every visual is hand-written
-Canvas 2D and every model trains in the browser.
+The Data Science & AI Club landing page for COEP Technological University, Pune. Built with Vite, React JSX, plain JavaScript and CSS. All the models and Canvas 2D drawings run in the browser.
 
-```bash
-npm install
-npm run dev       # local dev server
-npm test          # Vitest unit tests for src/ml
-npm run build     # type-check + production build to dist/
+## Getting started
+
+Use Node.js 24 and npm. In the project folder, run
+
+```sh
+npm ci
+npm run dev
 ```
 
-## Layout
+Open the local URL printed by Vite. Changes to components, content and styles appear in the browser when you save.
 
-| Path | What |
+## Editing the site
+
+| What to change | File |
 | --- | --- |
-| `src/components/` | One component per page section (`Hero`, `LearningPath`, `Fields`, `Playground`, `Projects`, `Team`, `Faq`, `Join`, `Footer`, …) |
-| `src/hero/` | Hero scene: particles → network → DS·AI wordmark (`scene.ts`, `useHeroCanvas.ts`, `drawNet.ts`) |
-| `src/ml/` | The models and algorithms (`net.ts`, `mlp.ts`, `shapes.ts`, `split.ts`, `viz/*.ts`) plus `ml.test.ts` |
-| `src/lib/loop.ts` | The single `requestAnimationFrame` loop all canvases share (`useFrame`) |
-| `src/config/content.ts` | Page copy: stats, steps, projects, FAQ, photos |
-| `src/config/links.ts` | All external links (GitHub, blog, socials, join form, community group) |
-| `src/styles/` | `global.css` (colour tokens as CSS variables) and `fonts.css` |
-| `src/assets/fonts/` | Self-hosted woff2 fonts: Chakra Petch, IBM Plex Sans, IBM Plex Mono (SIL OFL) |
-| `public/assets/` | Logos (unchanged) and event photos (AVIF/WebP/JPEG at 640 and 1200 px) |
-| `.env` | `VITE_SITE_URL`: production URL for the canonical and Open Graph tags |
+| Section order | `src/App.jsx` |
+| Header links and hero introduction | `src/components/Header.jsx`, `src/components/Hero.jsx` |
+| Numbers, learning steps, projects, FAQ and photo captions | `src/config/content.js` |
+| Social links, membership form and group invite | `src/config/links.js` |
+| Layout, colours and responsive rules | `src/styles/global.css` |
+| Live demos and tab controls | `src/components/Fields.jsx`, `src/components/Playground.jsx`, `src/components/playground/` |
+| Page title and sharing metadata | `index.html` |
 
-The previous static site (Bootstrap/jQuery pages) was removed; it is still in git history at commit `2b0318b`.
+Each section has a JSX component under `src/components/`. To change a project description, find its name in `src/config/content.js` and edit the corresponding `d` field. The graph reads the project's field IDs from `l`. These IDs must appear in `DOMAINS`.
+
+The three hero phases live in `src/hero/`. The models and five field demos are in `src/ml/`. Use `useFrame` from `src/hooks/useFrame.js` for canvas animation and `sizeCanvas` from `src/lib/canvas.js` to skip offscreen canvases. The shared clock in `src/lib/loop.js` handles reduced motion.
+
+## Assets
+
+- `public/assets/logos/dsai-logo.jpeg` and `public/assets/logos/coep-logo.png` are the original logos.
+- `public/assets/photos/` holds five event photos. The base names are `inauguration-2018-talk`, `inauguration-2018-panel`, `python-series-2019`, `openvino-2019-session` and `openvino-2019-lab`. Each has `-640` and `-1200` versions in AVIF, WebP and JPEG. Add the base path, dimensions, description and caption to `PHOTOS` when adding a new set.
+- `public/og-image.png`, `public/favicon.ico`, `public/favicon-32.png` and `public/apple-touch-icon.png` supply sharing and browser icons.
+- `src/assets/fonts/` holds self-hosted Google Fonts files for Chakra Petch, IBM Plex Sans and IBM Plex Mono.
+
+## Checks and publishing
+
+```sh
+npm test
+npm run build
+npm run preview
+```
+
+The build writes to `dist/`. Set `VITE_SITE_URL` to the published URL with its trailing slash for the canonical and sharing tags.
+
+Before publishing, fill in the six link placeholders, confirm eligible branches and years and the membership fee, and get project leads to approve all five summaries. The photo captions are complete.
