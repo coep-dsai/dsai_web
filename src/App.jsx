@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, Outlet, ScrollRestoration, useHref, useMatches } from 'react-router';
 import { pages } from './config/pages';
 import { About } from './components/About';
+import { Events } from './components/Events';
 import { Faq } from './components/Faq';
 import { Fields } from './components/Fields';
 import { Footer } from './components/Footer';
@@ -30,7 +31,7 @@ function Home() {
 }
 
 // Direct visits share the router's "default" key. Keep their scroll positions
-// separate so a previous visit to home cannot override a direct section link.
+// separate so a previous visit to home cannot override a link to an event year.
 function scrollKey({ key, pathname, search, hash }) {
   return key === 'default' ? pathname + search + hash : key;
 }
@@ -75,6 +76,7 @@ export const routes = [
     Component: App,
     children: [
       { index: true, Component: Home, handle: pages.home },
+      { path: pages.events.path, Component: Events, handle: pages.events },
       { path: pages.projects.path, Component: Projects, handle: pages.projects },
       { path: pages.team.path, Component: Team, handle: pages.team },
     ],

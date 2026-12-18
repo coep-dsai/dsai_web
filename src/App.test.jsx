@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { routes } from './App';
-import { PHOTOS } from './config/content';
+import { PHOTOS, STATS } from './config/content';
+import { EVENTS } from './config/events';
 import { buildPoints, clickInput, heroLayout, HERO_SEED, HERO_SIZES } from './hero/scene';
 import { makeNet } from './ml/net';
 
@@ -25,7 +26,7 @@ it('keeps the landing page in the reference order with working section anchors',
   expect(html).toContain('Our Vision');
   expect(html).toContain('Our Mission');
   expect(html).toContain('remote sensing');
-  for (const page of ['projects', 'team']) {
+  for (const page of ['events', 'projects', 'team']) {
     expect(html).toContain('href="/' + page + '/"');
     expect(html).not.toContain('id="' + page + '"');
   }
@@ -34,6 +35,7 @@ it('keeps the landing page in the reference order with working section anchors',
 });
 
 it.each([
+  ['events', 'projects', 'Club events.'],
   ['projects', 'team', 'What members are building.'],
   ['team', 'projects', '66 people built this club.'],
 ])('renders a standalone %s page with links back to home', (page, other, heading) => {
@@ -53,10 +55,27 @@ it.each([
 it('resolves direct links, anchors and assets under the GitHub Pages base path', () => {
   const html = renderRoute('/dsai_web/team', '/dsai_web/');
   expect(html).toContain('id="team"');
-  expect(html).toContain('href="/dsai_web/projects/"');
+  expect(html).toContain('href="/dsai_web/events/"');
   expect(html).toContain('href="/dsai_web/#about"');
   expect(html).toContain('src="/dsai_web/assets/logos/dsai-logo.jpeg"');
   expect(html).toContain('/dsai_web/assets/photos/inauguration-2018-talk-640.jpg');
+});
+
+it('groups all events by descending calendar year with a working link to each year', () => {
+  const html = renderRoute('/events/');
+  const years = [...html.matchAll(/id="year-(\d{4})"/g)].map((match) => Number(match[1]));
+  const expected = [...new Set(EVENTS.map((event) => event.year))].sort((a, b) => b - a);
+  expect(years).toEqual(expected);
+  expect(years).toContain(2018);
+  expect(years).toContain(2024);
+  for (const year of years) {
+    expect(html).toContain('href="/events/#year-' + year + '"');
+    const section = html.split('id="year-' + year + '"')[1].split('</section>')[0];
+    const entries = EVENTS.filter((event) => event.year === year);
+    expect(section.match(/<h3>/g)).toHaveLength(entries.length);
+    if (year === 2024) expect(section).toContain('Large Language Models');
+  }
+  expect(STATS[0].n).toBe(String(EVENTS.length));
 });
 
 it('has alt text, captions and all six renditions of each event photo', () => {

@@ -5,6 +5,7 @@ const links = [
   ['/#about', 'About'],
   ['/#learn', "What you'll learn"],
   ['/#playground', 'Try it'],
+  ['/events/', 'Events'],
   ['/projects/', 'Projects'],
   ['/team/', 'Team'],
 ];

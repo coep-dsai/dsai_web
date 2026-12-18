@@ -5,6 +5,11 @@ export const pages = {
     title: 'DSAI: Data Science & AI Club, COEP Tech',
     description: "DSAI is COEP Technological University's data science and AI club in Pune. We learn machine learning by building it, together, through sessions, project teams and the Neurohack hackathon. Since 2018.",
   },
+  events: {
+    path: 'events/',
+    title: 'Events | DSAI COEP',
+    description: 'Browse DSAI COEP events by year, from guest lectures and hands-on workshops to Neurohack and Predict-X.',
+  },
   projects: {
     path: 'projects/',
     title: 'Projects | DSAI COEP',

@@ -1,3 +1,5 @@
+import { EVENTS } from './events';
+
 // Adapted from the club's vision and mission at https://dsai-coep.netlify.app/
 export const VISION = [
   'We want COEP to be a home for data science and AI enthusiasts. Students should gain a deep understanding of artificial intelligence, machine learning and fields such as natural language processing and geographic information systems, and connect with companies working in these areas.',
@@ -18,7 +20,7 @@ export const MISSION = {
 
 export const STATS = [
   {
-    n: '18',
+    n: String(EVENTS.length),
     label: 'events since 2018',
   },
   {
