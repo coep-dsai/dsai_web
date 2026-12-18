@@ -1,3 +1,4 @@
+import { About } from './components/About';
 import { Faq } from './components/Faq';
 import { Fields } from './components/Fields';
 import { Footer } from './components/Footer';
@@ -20,6 +21,7 @@ export function App() {
       <main id="main">
         <Hero />
         <Stats />
+        <About />
         <LearningPath />
         <Fields />
         <Playground />

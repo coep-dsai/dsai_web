@@ -1,6 +1,7 @@
 import { asset } from '../config/links';
 
 const NAV = [
+  ['#about', 'About'],
   ['#learn', "What you'll learn"],
   ['#playground', 'Try it'],
   ['#projects', 'Projects'],

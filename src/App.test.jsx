@@ -9,13 +9,16 @@ import { makeNet } from './ml/net';
 it('keeps the landing page in the reference order with working section anchors', () => {
   const html = renderToStaticMarkup(<App />);
   expect(html.match(/<h1\b/g)).toHaveLength(1);
-  const sections = ['top', 'learn', 'playground', 'projects', 'team', 'join'];
+  const sections = ['top', 'about', 'learn', 'playground', 'projects', 'team', 'join'];
   const positions = sections.map((id) => html.indexOf('id="' + id + '"'));
   for (const id of sections) {
     expect(html).toContain('id="' + id + '"');
     expect(html).toContain('href="#' + id + '"');
   }
   expect(positions).toEqual([...positions].sort((a, b) => a - b));
+  expect(html).toContain('Our Vision');
+  expect(html).toContain('Our Mission');
+  expect(html).toContain('remote sensing');
   expect(html.match(/<details\b/g)).toHaveLength(4);
   expect(html.match(/role="tabpanel"/g)).toHaveLength(2);
 });

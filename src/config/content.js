@@ -1,4 +1,20 @@
-/** Page copy and data, taken verbatim from dsai-landing-reference.html. */
+// Adapted from the club's vision and mission at https://dsai-coep.netlify.app/
+export const VISION = [
+  'We want COEP to be a home for data science and AI enthusiasts. Students should gain a deep understanding of artificial intelligence, machine learning and fields such as natural language processing and geographic information systems, and connect with companies working in these areas.',
+  'We aim to bring students from every engineering branch together through a shared passion for data science and artificial intelligence.',
+  'We aim to make COEP a leading college for data science and AI by working with clubs, companies and institutes across disciplines on projects and research.',
+];
+
+export const MISSION = {
+  intro:
+    'The Data Science and Artificial Intelligence Club promotes research, education, training and development in artificial intelligence, data science, natural language processing, deep learning, remote sensing and geographic information systems.',
+  objectives: [
+    'Give students, faculty and the public a forum to present research, discuss ideas and debate developments in these fields.',
+    'Encourage students to take part in and organise hackathons, datathons and other technical events.',
+    'Encourage and support student research.',
+    'Create an informal space for people to meet and build professional connections, and invite technical experts to share their knowledge.',
+  ],
+};
 
 export const STATS = [
   {

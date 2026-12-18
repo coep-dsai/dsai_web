@@ -404,6 +404,46 @@ canvas:focus-visible {
   color: var(--grey-2);
   font-size: 15px;
 }
+/* ---------- vision and mission ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 88px);
+  margin-top: clamp(48px, 7vw, 100px);
+  padding-top: 40px;
+}
+.about .h2 {
+  margin-bottom: 28px;
+}
+.about p,
+.about ol {
+  margin: 0;
+  padding: 0;
+  color: var(--grey-1);
+}
+.about p {
+  margin-bottom: 24px;
+}
+.about ol {
+  counter-reset: point;
+}
+.about li {
+  counter-increment: point;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  border-top: 1px solid var(--line);
+  padding-block: 16px;
+}
+.about li::before {
+  content: counter(point, decimal-leading-zero);
+  color: var(--ink);
+  font: 600 15px/1.8 var(--font-mono);
+}
+@media (max-width: 800px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
 /* ---------- learning path ---------- */
 .path__canvas {
   display: block;

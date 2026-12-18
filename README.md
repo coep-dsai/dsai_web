@@ -19,7 +19,7 @@ Open the local URL printed by Vite. Changes to components, content and styles ap
 | --- | --- |
 | Section order | `src/App.jsx` |
 | Header links and hero introduction | `src/components/Header.jsx`, `src/components/Hero.jsx` |
-| Numbers, learning steps, projects, FAQ and photo captions | `src/config/content.js` |
+| Vision, mission, numbers, learning steps, projects, FAQ and photo captions | `src/config/content.js` |
 | Social links, membership form and group invite | `src/config/links.js` |
 | Layout, colours and responsive rules | `src/styles/global.css` |
 | Live demos and tab controls | `src/components/Fields.jsx`, `src/components/Playground.jsx`, `src/components/playground/` |
