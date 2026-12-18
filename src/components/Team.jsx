@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { PHOTOS } from '../config/content';
-import { asset } from '../config/links';
+import { useHref } from 'react-router';
 import { useFrame } from '../hooks/useFrame';
 import { sizeCanvas } from '../lib/canvas';
 import { rng } from '../lib/math';
@@ -26,6 +26,7 @@ function teamDots() {
 }
 
 export function Team() {
+  const root = useHref('/');
   const cvRef = useRef(null);
   const T = useRef(null);
   if (!T.current) T.current = teamDots();
@@ -93,10 +94,10 @@ export function Team() {
     ctx.globalAlpha = 1;
   });
   return (
-    <section id="team" className="wrap sec team" aria-labelledby="team-h">
-      <h2 id="team-h" className="h2">
+    <section id="team" className="wrap team" aria-labelledby="team-h">
+      <h1 id="team-h" className="h2">
         66 people built this club.
-      </h2>
+      </h1>
       <p className="lede">
         One dot for each student and faculty member on the team lists since 2018. Move your mouse through them: nobody
         here builds alone.
@@ -108,7 +109,7 @@ export function Team() {
         {PHOTOS.map((photo) => {
           const p = {
             ...photo,
-            src: asset(photo.src),
+            src: root + photo.src.slice(1),
           };
           return (
             <li key={p.src}>

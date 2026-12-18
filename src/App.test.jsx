@@ -1,26 +1,62 @@
 import { existsSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
-import { App } from './App';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { routes } from './App';
 import { PHOTOS } from './config/content';
 import { buildPoints, clickInput, heroLayout, HERO_SEED, HERO_SIZES } from './hero/scene';
 import { makeNet } from './ml/net';
 
+function renderRoute(url, basename = '/') {
+  const router = createMemoryRouter(routes, { initialEntries: [url], basename });
+  return renderToStaticMarkup(<RouterProvider router={router} />);
+}
+
 it('keeps the landing page in the reference order with working section anchors', () => {
-  const html = renderToStaticMarkup(<App />);
+  const html = renderRoute('/');
   expect(html.match(/<h1\b/g)).toHaveLength(1);
-  const sections = ['top', 'about', 'learn', 'playground', 'projects', 'team', 'join'];
+  const sections = ['top', 'about', 'learn', 'playground', 'join'];
   const positions = sections.map((id) => html.indexOf('id="' + id + '"'));
   for (const id of sections) {
     expect(html).toContain('id="' + id + '"');
-    expect(html).toContain('href="#' + id + '"');
+    expect(html).toContain('href="/#' + id + '"');
   }
   expect(positions).toEqual([...positions].sort((a, b) => a - b));
   expect(html).toContain('Our Vision');
   expect(html).toContain('Our Mission');
   expect(html).toContain('remote sensing');
+  for (const page of ['projects', 'team']) {
+    expect(html).toContain('href="/' + page + '/"');
+    expect(html).not.toContain('id="' + page + '"');
+  }
   expect(html.match(/<details\b/g)).toHaveLength(4);
   expect(html.match(/role="tabpanel"/g)).toHaveLength(2);
+});
+
+it.each([
+  ['projects', 'team', 'What members are building.'],
+  ['team', 'projects', '66 people built this club.'],
+])('renders a standalone %s page with links back to home', (page, other, heading) => {
+  const html = renderRoute('/' + page + '/');
+  expect(html.match(/<h1\b/g)).toHaveLength(1);
+  expect(html).toContain(heading);
+  expect(html).toContain('id="' + page + '"');
+  expect(html).not.toContain('id="' + other + '"');
+  expect(html).not.toContain('id="top"');
+  expect(html).toContain('href="/' + other + '/"');
+  expect(html).toContain('href="/#about"');
+  expect(html).toContain('href="/#join"');
+  expect(html).toContain('aria-current="page"');
+  expect(html).toContain('src="/assets/logos/dsai-logo.jpeg"');
+});
+
+it('resolves direct links, anchors and assets under the GitHub Pages base path', () => {
+  const html = renderRoute('/dsai_web/team', '/dsai_web/');
+  expect(html).toContain('id="team"');
+  expect(html).toContain('href="/dsai_web/projects/"');
+  expect(html).toContain('href="/dsai_web/#about"');
+  expect(html).toContain('src="/dsai_web/assets/logos/dsai-logo.jpeg"');
+  expect(html).toContain('/dsai_web/assets/photos/inauguration-2018-talk-640.jpg');
 });
 
 it('has alt text, captions and all six renditions of each event photo', () => {

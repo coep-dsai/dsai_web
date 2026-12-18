@@ -1,3 +1,6 @@
+import { useEffect, useRef } from 'react';
+import { Link, Outlet, ScrollRestoration, useHref, useMatches } from 'react-router';
+import { pages } from './config/pages';
 import { About } from './components/About';
 import { Faq } from './components/Faq';
 import { Fields } from './components/Fields';
@@ -11,26 +14,69 @@ import { Projects } from './components/Projects';
 import { Stats } from './components/Stats';
 import { Team } from './components/Team';
 
-export function App() {
+function Home() {
   return (
     <>
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <Stats />
-        <About />
-        <LearningPath />
-        <Fields />
-        <Playground />
-        <Projects />
-        <Team />
-        <Faq />
-        <Join />
-      </main>
-      <Footer />
+      <Hero />
+      <Stats />
+      <About />
+      <LearningPath />
+      <Fields />
+      <Playground />
+      <Faq />
+      <Join />
     </>
   );
 }
+
+// Direct visits share the router's "default" key. Keep their scroll positions
+// separate so a previous visit to home cannot override a direct section link.
+function scrollKey({ key, pathname, search, hash }) {
+  return key === 'default' ? pathname + search + hash : key;
+}
+
+export function App() {
+  const main = useRef(null);
+  const page = useMatches().at(-1).handle;
+  const root = useHref('/');
+
+  useEffect(() => {
+    const url = new URL(page.path, import.meta.env.VITE_SITE_URL || window.location.origin + root).href;
+    document.title = page.title;
+    document.querySelector('link[rel="canonical"]').href = url;
+    document.querySelector('meta[property="og:url"]').content = url;
+    for (const tag of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
+      tag.content = page.title;
+    }
+    const descriptions = 'meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]';
+    for (const tag of document.querySelectorAll(descriptions)) {
+      tag.content = page.description;
+    }
+  }, [page, root]);
+
+  return (
+    <>
+      <Link className="skip" to="#main" onClick={() => main.current.focus({ preventScroll: true })}>
+        Skip to content
+      </Link>
+      <Header page={page} />
+      <main id="main" ref={main} tabIndex={-1}>
+        <Outlet />
+      </main>
+      <Footer />
+      <ScrollRestoration getKey={scrollKey} />
+    </>
+  );
+}
+
+export const routes = [
+  {
+    path: '/',
+    Component: App,
+    children: [
+      { index: true, Component: Home, handle: pages.home },
+      { path: pages.projects.path, Component: Projects, handle: pages.projects },
+      { path: pages.team.path, Component: Team, handle: pages.team },
+    ],
+  },
+];

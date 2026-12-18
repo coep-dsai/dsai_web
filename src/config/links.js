@@ -8,8 +8,6 @@ export const links = {
   community: '#community', // TODO: community invitation
 };
 
-/** Prefix a path in public/ with Vite's base URL, so the site also works from a subpath. */
-export const asset = (path) => import.meta.env.BASE_URL + path.replace(/^\//, '');
 export const footerLinks = [
   {
     label: 'GitHub',

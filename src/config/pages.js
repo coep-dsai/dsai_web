@@ -1,0 +1,18 @@
+// Shared by React Router and the static links generated for GitHub Pages.
+export const pages = {
+  home: {
+    path: '',
+    title: 'DSAI: Data Science & AI Club, COEP Tech',
+    description: "DSAI is COEP Technological University's data science and AI club in Pune. We learn machine learning by building it, together, through sessions, project teams and the Neurohack hackathon. Since 2018.",
+  },
+  projects: {
+    path: 'projects/',
+    title: 'Projects | DSAI COEP',
+    description: 'Explore DSAI COEP student projects and see how each connects to different fields of data science and AI.',
+  },
+  team: {
+    path: 'team/',
+    title: 'Team | DSAI COEP',
+    description: 'Meet the DSAI COEP community through an interactive view of its members and photos from club events since 2018.',
+  },
+};

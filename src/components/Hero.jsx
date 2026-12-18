@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useHeroCanvas } from '../hero/useHeroCanvas';
 
 const show = (o) => ({
@@ -27,10 +28,10 @@ export function Hero() {
             </h1>
             <p className="hero__sub">We learn machine learning by building it, together. Since 2018.</p>
             <div className="hero__ctas">
-              <a className="btn" href="#join">
+              <Link className="btn" to="#join">
                 Join DSAI
-              </a>
-              <a href="#learn">See what we do</a>
+              </Link>
+              <Link to="#learn">See what we do</Link>
             </div>
             <p className="hero__hint">
               Move your mouse through the noise. Scroll down and watch it train into a neural network.
@@ -43,9 +44,9 @@ export function Hero() {
         </div>
         <div className="fade hero__end" style={show(endO)}>
           <p>Every dot here was noise a moment ago.</p>
-          <a className="btn" href="#join" tabIndex={endO > 0 ? 0 : -1}>
+          <Link className="btn" to="#join" tabIndex={endO > 0 ? 0 : -1}>
             Join DSAI
-          </a>
+          </Link>
         </div>
       </div>
     </section>

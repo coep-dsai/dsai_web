@@ -1,11 +1,13 @@
-import { asset, ext, footerLinks } from '../config/links';
+import { useHref } from 'react-router';
+import { ext, footerLinks } from '../config/links';
 
 export function Footer() {
+  const logo = useHref('/assets/logos/dsai-logo.jpeg');
   return (
     <footer className="dk footer">
       <div className="wrap footer__in">
         <span className="footer__brand">
-          <img src={asset('/assets/logos/dsai-logo.jpeg')} alt="DSAI logo" width={36} height={36} loading="lazy" />
+          <img src={logo} alt="DSAI logo" width={36} height={36} loading="lazy" />
           DSAI, COEP Technological University, Pune. Made by students, for students.
         </span>
         <div className="footer__links">

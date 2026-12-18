@@ -222,6 +222,15 @@ canvas:focus-visible {
   text-decoration: none;
   color: var(--grey-1);
 }
+.navlinks a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.nav__toggle {
+  display: none;
+}
 @media (hover: hover) {
   .navlinks a:hover {
     color: var(--ink);
@@ -229,8 +238,45 @@ canvas:focus-visible {
   }
 }
 @media (max-width: 900px) {
+  .nav {
+    gap: 10px;
+  }
+  .nav__toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    cursor: pointer;
+    background: var(--white);
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
   .navlinks {
     display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 8px 24px 16px;
+    background: var(--white);
+    border-block: 1px solid var(--line);
+    max-height: calc(100dvh - var(--header-h));
+    overflow: auto;
+    gap: 0;
+  }
+  .nav__toggle[aria-expanded="true"] + .navlinks {
+    display: grid;
+  }
+}
+@media (max-width: 370px) {
+  .header__in {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .nav .btn {
+    padding-inline: 12px;
   }
 }
 
@@ -686,13 +732,14 @@ canvas:focus-visible {
 .split__side .note {
   margin-top: 6px;
 }
+/* ---------- standalone pages ---------- */
+.projects__in,
+.team {
+  padding-block: clamp(48px, 6vw, 90px);
+}
 /* ---------- projects ---------- */
 .projects {
   background: var(--tint);
-}
-.projects__in {
-  padding-top: 120px;
-  padding-bottom: 120px;
 }
 .projects .lede {
   max-width: 580px;
@@ -756,7 +803,7 @@ canvas:focus-visible {
   padding: 18px;
   flex: 1;
 }
-.proj__detail h3 {
+.proj__detail h2 {
   margin: 0 0 8px;
   font-size: 24px;
   line-height: 1.1;

@@ -1,6 +1,6 @@
 # DSAI COEP
 
-The Data Science & AI Club landing page for COEP Technological University, Pune. Built with Vite, React JSX, plain JavaScript and CSS. All the models and Canvas 2D drawings run in the browser.
+The Data Science & AI Club website for COEP Technological University, Pune. Built with Vite, React JSX, plain JavaScript and CSS. All the models and Canvas 2D drawings run in the browser.
 
 ## Getting started
 
@@ -15,15 +15,17 @@ Open the local URL printed by Vite. Changes to components, content and styles ap
 
 ## Editing the site
 
+This is a single-page application. React Router renders the homepage, `/projects/` and `/team/` inside the same layout. Use `Link` from `react-router` for internal navigation. The router handles section links and restores scroll positions on Back and Forward.
+
 | What to change | File |
 | --- | --- |
-| Section order | `src/App.jsx` |
+| Routes and homepage section order | `src/App.jsx` |
 | Header links and hero introduction | `src/components/Header.jsx`, `src/components/Hero.jsx` |
 | Vision, mission, numbers, learning steps, projects, FAQ and photo captions | `src/config/content.js` |
 | Social links, membership form and group invite | `src/config/links.js` |
 | Layout, colours and responsive rules | `src/styles/global.css` |
 | Live demos and tab controls | `src/components/Fields.jsx`, `src/components/Playground.jsx`, `src/components/playground/` |
-| Page title and sharing metadata | `index.html` |
+| Page titles and sharing metadata | `src/config/pages.js`, `index.html` |
 
 Each section has a JSX component under `src/components/`. To change a project description, find its name in `src/config/content.js` and edit the corresponding `d` field. The graph reads the project's field IDs from `l`. These IDs must appear in `DOMAINS`.
 
@@ -44,6 +46,6 @@ npm run build
 npm run preview
 ```
 
-The build writes to `dist/`. Set `VITE_SITE_URL` to the published URL with its trailing slash for the canonical and sharing tags.
+The build writes to `dist/`. Set `VITE_SITE_URL` to the published URL with its trailing slash for the canonical and sharing tags. Vite generates copies of the single HTML template for direct visits on GitHub Pages. All of them load the same React app. Publish the entire `dist/` folder.
 
 Before publishing, fill in the six link placeholders, confirm eligible branches and years and the membership fee, and get project leads to approve all five summaries. The photo captions are complete.

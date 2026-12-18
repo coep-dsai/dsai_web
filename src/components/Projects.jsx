@@ -205,9 +205,9 @@ export function Projects() {
   return (
     <section id="projects" className="projects" aria-labelledby="proj-h">
       <div className="wrap projects__in">
-        <h2 id="proj-h" className="h2">
+        <h1 id="proj-h" className="h2">
           What members are building.
-        </h2>
+        </h1>
         <p className="lede">Projects are linked to the fields they draw on. Pick one to light up its connections.</p>
         <div className="proj">
           <div className="proj__graph">
@@ -245,7 +245,7 @@ export function Projects() {
               ))}
             </ul>
             <div className="proj__detail" aria-live="polite">
-              <h3>{P.t}</h3>
+              <h2>{P.t}</h2>
               <p>{P.d}</p>
               <p>
                 Built with {P.tech}. Draws on {P.l.map((l) => DOMAIN_NAME[l]).join(', ')}.
