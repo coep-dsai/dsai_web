@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useFrame } from '../../hooks/useFrame';
 import { sizeCanvas } from '../../lib/canvas';
 import { argmax } from '../../lib/math';
-import { rasterize, SHAPE_EPOCHS, SHAPE_NAMES, shapeStrokes } from '../../ml/shapes';
+import { SHAPE_EPOCHS, SHAPE_NAMES, shapeInput, shapeStrokes } from '../../ml/shapes';
 
 const EXAMPLES = ['Show a circle', 'Show a square', 'Show a triangle'];
 
@@ -29,11 +29,15 @@ export function DrawShape({ getTrainer }) {
   const classify = useCallback(() => {
     const S = pad.current;
     const T = getTrainer();
-    const n = S.strokes.reduce((a, st) => a + st.length, 0);
-    if (n < 4) return;
-    const x = rasterize(S.strokes);
-    const f = T.fwd(x);
+    const x = shapeInput(S.strokes);
     S.input = x;
+    if (!x) {
+      S.hid = null;
+      S.out = null;
+      setGuess('Keep drawing to complete the outline.');
+      return;
+    }
+    const f = T.fwd(x);
     S.hid = f.h;
     S.out = f.p;
     const k = argmax(f.p);
@@ -51,11 +55,9 @@ export function DrawShape({ getTrainer }) {
     return [e.clientX - r.left, e.clientY - r.top];
   };
   const onDown = (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
     const S = pad.current;
-    if (S.fresh) {
-      S.strokes = [];
-      S.fresh = false;
-    }
+    if (S.fresh) clear();
     S.drawing = true;
     S.strokes.push([point(e)]);
     try {
@@ -66,20 +68,25 @@ export function DrawShape({ getTrainer }) {
   };
   const onMove = (e) => {
     const S = pad.current;
-    if (!S.drawing) return;
+    if (!e.isPrimary || !S.drawing) return;
     S.strokes[S.strokes.length - 1].push(point(e));
     S.live = true;
   };
-  const onUp = () => {
+  const onUp = (e) => {
     const S = pad.current;
-    if (S.drawing) {
+    if (e.isPrimary && S.drawing) {
+      // A fast stroke can go straight from pointerdown to pointerup.
+      if (e.type === 'pointerup') S.strokes.at(-1).push(point(e));
       S.drawing = false;
+      S.live = false;
       classify();
     }
   };
   const clear = () => {
     const S = pad.current;
     S.strokes = [];
+    S.drawing = false;
+    S.live = false;
     S.input = null;
     S.hid = null;
     S.out = null;
@@ -91,9 +98,12 @@ export function DrawShape({ getTrainer }) {
     if (!cv) return;
     const w = cv.clientWidth;
     const h = cv.clientHeight;
-    const radius = Math.min(w, h) * 0.3;
-    const st = shapeStrokes(k, Math.random)[0];
-    pad.current.strokes = [st.map(([x, y]) => [w / 2 + x * radius, h / 2 + y * radius])];
+    const strokes = shapeStrokes(k, Math.random);
+    const extent = Math.max(...strokes.flat(2).map(Math.abs));
+    const scale = (Math.min(w, h) * 0.4) / extent;
+    pad.current.strokes = strokes.map((stroke) =>
+      stroke.map(([x, y]) => [w / 2 + x * scale, h / 2 + y * scale]),
+    );
     pad.current.fresh = true;
     classify();
   };
@@ -124,9 +134,9 @@ export function DrawShape({ getTrainer }) {
   });
   const guessTxt = guess || (info.done ? 'Draw something. I will guess.' : 'Learning shapes…');
   const trainTxt = info.done
-    ? 'Trained here in your browser on 900 computer-drawn shapes. Accuracy on 150 shapes it never saw: ' +
+    ? 'The model uses a 16 × 16 image and two measures of how well three or four corners fit. It trained here on 900 generated drawings and correctly classified ' +
       Math.round(info.acc * 100) +
-      '%.'
+      '% of 150 new generated drawings.'
     : 'Training on 900 computer-drawn shapes: epoch ' +
       (info.epoch + 1) +
       ' of ' +

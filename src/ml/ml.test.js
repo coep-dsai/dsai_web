@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { rng } from '../lib/math';
+import { argmax, rng } from '../lib/math';
 import { mlpFwd, mlpInit, mlpPredict } from './mlp';
 import { fwd, makeNet } from './net';
-import { rasterize, shapeStrokes, ShapeTrainer } from './shapes';
+import { rasterize, SHAPE_NAMES, shapeInput, shapeStrokes, ShapeTrainer } from './shapes';
 import { newSplitModel, splitAccuracy, splitPattern, trainSplit } from './split';
 import { convolve, SOBEL_X } from './viz/cv';
 import { KMeans } from './viz/ds';
@@ -50,6 +50,42 @@ describe('forward passes return valid probabilities', () => {
   });
 });
 describe('shape classifier', () => {
+  it('waits for an outline instead of guessing from a dot, straight line or two sides', () => {
+    expect(shapeInput([])).toBeNull();
+    expect(shapeInput([[[12, 30], [12, 30]]])).toBeNull();
+    expect(shapeInput([[[0, 0], [30, 29], [50, 50], [80, 81]]])).toBeNull();
+    expect(shapeInput([[[0, 0], [80, 0], [80, 80]]])).toBeNull();
+  });
+  it('recognises uneven outlines, separate edges and stray marks across rotations', () => {
+    // Independent fixtures rather than samples from the training generator.
+    const examples = [
+      ['circle', [
+        [[2, 41], [7, 32], [19, 27], [30, 26], [40, 29], [48, 36], [53, 45],
+          [52, 52], [45, 61], [33, 64], [20, 62], [8, 55], [4, 47]],
+        [[110, 100], [120, 130]],
+      ]],
+      ['square', [
+        [[38, 8], [74, 27]], [[75, 30], [58, 66]], [[56, 68], [19, 50]],
+        [[18, 48], [35, 9]], [[198, 200], [198, 199]],
+      ]],
+      ['square', [[[13, 25], [117, 10], [128, 70], [9, 66], [13, 24]]]],
+      ['triangle', [[[10, 10], [18, 110], [153, 103], [14, 12]]]],
+      ['triangle', [[[45, 0], [20, 45]], [[18, 48], [90, 55]], [[89, 54], [48, 1]]]],
+    ];
+    const trainer = new ShapeTrainer();
+    trainer.trainAll();
+    for (const [name, strokes] of examples) {
+      for (let i = 0; i < 12; i++) {
+        const c = Math.cos(i * Math.PI / 6);
+        const s = Math.sin(i * Math.PI / 6);
+        const rotated = strokes.map((stroke) => stroke.map(([x, y]) => [x * c - y * s, x * s + y * c]));
+        const input = shapeInput(rotated);
+        expect(input).not.toBeNull();
+        const prediction = argmax(trainer.fwd(input).p);
+        expect(SHAPE_NAMES[prediction]).toBe(name);
+      }
+    }
+  });
   it('rasterises a stroke to a 16×16 image in [0, 1] with ink in it', () => {
     const img = rasterize(shapeStrokes(0, rng(1)));
     expect(img).toHaveLength(256);

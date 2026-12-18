@@ -1,51 +1,60 @@
 import { argmax, gauss, rng } from '../lib/math';
 
 /**
- * "Draw a shape": a 256 → 32 → 3 MLP (tanh hidden, softmax output) trained in the
+ * "Draw a shape": a 258 → 32 → 3 MLP (tanh hidden, softmax output) trained in the
  * browser on computer-drawn circles, squares and triangles.
  */
 export const SHAPE_NAMES = ['circle', 'square', 'triangle'];
-/** A random hand-drawn-looking circle (k=0), square (1) or triangle (2) in roughly [-1.3, 1.3]². */
+/** A random hand-drawn-looking circle (k=0), square (1) or triangle (2). */
 export function shapeStrokes(k, r) {
-  const pts = [];
-  const rot = r() * 6.2832;
-  const ax = 0.75 + r() * 0.5;
-  const j = () => (r() - 0.5) * 0.06;
+  const jitter = (scale) => (r() * 2 - 1) * scale;
+  const angle = r() < 0.5 ? jitter(0.16) : r() * 2 * Math.PI;
+  const c = Math.cos(angle);
+  const s = Math.sin(angle);
+  const aspect = 0.6 + r() * 0.85;
+  const skew = jitter(0.18);
+  const point = (x, y) => {
+    x = x * aspect + y * skew;
+    return [x * c - y * s, x * s + y * c];
+  };
+
   if (k === 0) {
-    const n = 44;
-    const end = 6.2832 * (1.0 + r() * 0.1);
-    for (let i = 0; i <= n; i++) {
-      const t = (i / n) * end;
-      pts.push([Math.cos(t) * ax + j(), Math.sin(t) + j()]);
+    // A hand-drawn loop can wobble, stop short or cross its starting point.
+    const start = r() * 2 * Math.PI;
+    const sweep = (1 + jitter(0.10)) * 2 * Math.PI;
+    const wobble = jitter(0.08);
+    const circle = [];
+    for (let i = 0; i <= 40; i++) {
+      const t = start + (sweep * i) / 40;
+      const radius = 1 + wobble * Math.sin(3 * t) + jitter(0.025);
+      circle.push(point(radius * Math.cos(t), radius * Math.sin(t)));
     }
-  } else {
-    const base =
-      k === 1
-        ? [
-            [-1, -1],
-            [1, -1],
-            [1, 1],
-            [-1, 1],
-          ]
-        : [
-            [0, -1.1],
-            [1, 0.75],
-            [-1, 0.75],
-          ];
-    const V = base.map(([x, y]) => [x * ax + j() * 2, y + j() * 2]);
-    for (let e = 0; e < V.length; e++) {
-      const A = V[e];
-      const B = V[(e + 1) % V.length];
-      for (let q = 0; q < 12; q++) {
-        const t = q / 12;
-        pts.push([A[0] + (B[0] - A[0]) * t + j() * 0.5, A[1] + (B[1] - A[1]) * t + j() * 0.5]);
-      }
-    }
-    pts.push([V[0][0], V[0][1]]);
+    return [circle];
   }
-  const c = Math.cos(rot);
-  const sn = Math.sin(rot);
-  return [pts.map(([x, y]) => [x * c - y * sn, x * sn + y * c])];
+
+  const corners =
+    k === 1
+      ? [[-1, -1], [1, -1], [1, 1], [-1, 1]]
+      : [[jitter(0.95), -1], [1, 1], [-1, 1]];
+  const vertices = corners.map(([x, y]) => [x + jitter(0.15), y + jitter(0.15)]);
+  const separate = r() < 0.45;
+  const strokes = vertices.map(([x, y], i) => {
+    const [endX, endY] = vertices[(i + 1) % vertices.length];
+    const bend = jitter(0.09);
+    const start = separate ? jitter(0.09) : 0;
+    const end = separate ? 1 + jitter(0.09) : 1;
+    const side = [];
+    for (let j = 0; j <= 10; j++) {
+      const t = start + ((end - start) * j) / 10;
+      const curve = bend * Math.sin(Math.PI * t);
+      side.push(point(
+        x + (endX - x) * t - (endY - y) * curve + jitter(0.02),
+        y + (endY - y) * t + (endX - x) * curve + jitter(0.02),
+      ));
+    }
+    return side;
+  });
+  return separate ? strokes : [strokes.flat()];
 }
 
 /**
@@ -109,6 +118,111 @@ export function rasterize(strokes) {
   return out;
 }
 
+// A tap far from a shape can otherwise shrink it to a few pixels. Retain
+// individual sides, even when the user lifted their pen between corners.
+function cleanStrokes(strokes) {
+  const lengths = strokes.map((stroke) => {
+    let length = 0;
+    for (let i = 1; i < stroke.length; i++) {
+      const [x, y] = stroke[i];
+      length += Math.hypot(x - stroke[i - 1][0], y - stroke[i - 1][1]);
+    }
+    return length;
+  });
+  const longest = Math.max(0, ...lengths);
+  // If one stroke is a nearly closed loop, classify that outline on its
+  // own. Otherwise keep the separate edges of a multi-stroke drawing.
+  const loop = strokes[lengths.indexOf(longest)];
+  if (longest > 0 && strokes.length > 1) {
+    const [x, y] = loop[0];
+    const [endX, endY] = loop.at(-1);
+    if (Math.hypot(x - endX, y - endY) < longest * 0.1) {
+      return { drawing: [loop], ink: longest };
+    }
+  }
+  let ink = 0;
+  const drawing = strokes.filter((_, i) => {
+    if (lengths[i] < longest * 0.08) return false;
+    ink += lengths[i];
+    return true;
+  });
+  return { drawing, ink };
+}
+
+// Look at the drawing from 32 directions. Keeping just the furthest point
+// in each direction gives a small, ordered approximation of its convex hull.
+const directions = Array.from({ length: 32 }, (_, i) => {
+  const angle = (2 * Math.PI * i) / 32;
+  return [Math.cos(angle), Math.sin(angle)];
+});
+
+function outline(points) {
+  const hull = [];
+  for (const [dx, dy] of directions) {
+    let max = -Infinity;
+    let best;
+    for (const p of points) {
+      const score = p[0] * dx + p[1] * dy;
+      if (score > max) {
+        max = score;
+        best = p;
+      }
+    }
+    if (best && best !== hull.at(-1)) hull.push(best);
+  }
+  return hull;
+}
+
+// How much of the outline fits inside three or four corners? Area ratios
+// stay stable when someone rotates, stretches or tilts a shape.
+function cornerFeatures(hull, ink) {
+  let area = 0;
+  let perimeter = 0;
+  let triangle = 0;
+  let quad = 0;
+  for (let i = 0; i < hull.length; i++) {
+    const [x, y] = hull[i];
+    const next = hull[(i + 1) % hull.length];
+    area += x * next[1] - y * next[0];
+    perimeter += Math.hypot(next[0] - x, next[1] - y);
+
+    // The largest triangles on opposite sides of a diagonal form the
+    // largest quadrilateral for that diagonal. All areas here are doubled.
+    for (let j = i + 1; j < hull.length; j++) {
+      const dx = hull[j][0] - x;
+      const dy = hull[j][1] - y;
+      let left = 0;
+      let right = 0;
+      for (const p of hull) {
+        const cross = dx * (p[1] - y) - dy * (p[0] - x);
+        left = Math.max(left, cross);
+        right = Math.max(right, -cross);
+      }
+      triangle = Math.max(triangle, left, right);
+      quad = Math.max(quad, left + right);
+    }
+  }
+
+  // Two sides of a triangle also have a triangular hull. Wait for most
+  // of the outline, and ignore dots and nearly straight lines.
+  if (ink < 0.72 * perimeter || area <= 0.025 * perimeter * perimeter) return null;
+  // Centre and scale the two ratios so they have a useful influence
+  // alongside the 256 pixel values. The model still learns the decision.
+  return [(triangle / area - 0.6) * 15, (quad / area - 0.8) * 20];
+}
+
+const INPUTS = 256 + 2;
+
+export function shapeInput(strokes) {
+  const { drawing, ink } = cleanStrokes(strokes);
+  const features = cornerFeatures(outline(drawing.flat()), ink);
+  if (!features) return null;
+  const input = new Float32Array(INPUTS);
+  input.set(rasterize(drawing));
+  input.set(features, 256);
+  return input;
+}
+
 export const SHAPE_EPOCHS = 12;
 export class ShapeTrainer {
   N;
@@ -120,11 +234,12 @@ export class ShapeTrainer {
   done = false;
   constructor(seed = 77) {
     const r = rng(seed);
+    this.shuffle = rng(seed + 1);
     const g = () => gauss(r);
     this.N = {
       W1: Float64Array.from(
         {
-          length: 32 * 256,
+          length: 32 * INPUTS,
         },
         () => g() * 0.08,
       ),
@@ -141,7 +256,11 @@ export class ShapeTrainer {
     this.test = [];
     for (let i = 0; i < 1050; i++) {
       const k = i % 3;
-      (i < 900 ? this.data : this.test).push([rasterize(shapeStrokes(k, r)), k]);
+      let input;
+      do {
+        input = shapeInput(shapeStrokes(k, r));
+      } while (!input);
+      (i < 900 ? this.data : this.test).push([input, k]);
     }
   }
   fwd(x) {
@@ -150,8 +269,8 @@ export class ShapeTrainer {
     const o = [0, 0, 0];
     for (let j = 0; j < 32; j++) {
       let s = N.b1[j];
-      const off = j * 256;
-      for (let i = 0; i < 256; i++) if (x[i]) s += N.W1[off + i] * x[i];
+      const off = j * INPUTS;
+      for (let i = 0; i < INPUTS; i++) if (x[i]) s += N.W1[off + i] * x[i];
       h[j] = Math.tanh(s);
     }
     for (let k = 0; k < 3; k++) {
@@ -176,7 +295,7 @@ export class ShapeTrainer {
   }
 
   /** Per-sample SGD for up to `budgetMs`, so training never blocks the page for long. */
-  train(budgetMs, now = () => performance.now(), shuffle = Math.random) {
+  train(budgetMs, now = () => performance.now(), shuffle = this.shuffle) {
     if (this.done) return;
     const N = this.N;
     const t0 = now();
@@ -197,9 +316,9 @@ export class ShapeTrainer {
         N.b2[k] -= lr * d2[k];
       }
       for (let j = 0; j < 32; j++) {
-        const off = j * 256;
+        const off = j * INPUTS;
         const gg = lr * d1[j];
-        for (let i = 0; i < 256; i++) if (x[i]) N.W1[off + i] -= gg * x[i];
+        for (let i = 0; i < INPUTS; i++) if (x[i]) N.W1[off + i] -= gg * x[i];
         N.b1[j] -= gg;
       }
       if (++this.idx >= this.data.length) {
@@ -220,7 +339,7 @@ export class ShapeTrainer {
   }
 
   /** Train to completion in one go (used for reduced motion and in tests). */
-  trainAll(shuffle = Math.random) {
+  trainAll(shuffle = this.shuffle) {
     while (!this.done) this.train(1e9, () => 0, shuffle);
   }
 }
