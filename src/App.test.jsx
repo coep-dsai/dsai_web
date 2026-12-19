@@ -66,8 +66,9 @@ it('resolves direct links, anchors and assets under the GitHub Pages base path',
 it('lists posts newest first and links the header and footer to the blog archive', () => {
   const html = renderRoute('/dsai_web/blogs/', '/dsai_web/');
   expect(html.match(/href="\/dsai_web\/blogs\/"/g)).toHaveLength(2);
-  expect(html.match(/class="blog-post"/g)).toHaveLength(BLOGS.length);
-  const dates = [...html.matchAll(/<time dateTime="([^"]+)"/gi)].map((match) => match[1]);
+  const archive = html.split('id="blogs"')[1].split('</section>')[0];
+  expect(archive.match(/<li\b/g)).toHaveLength(BLOGS.length);
+  const dates = [...archive.matchAll(/<time\b[^>]*\bdateTime="([^"]+)"/gi)].map((match) => match[1]);
   expect(dates).toEqual(BLOGS.map((post) => post.date).sort().reverse());
   for (const post of BLOGS) {
     expect(html).toContain(post.author);
@@ -86,7 +87,7 @@ it('groups all events by descending calendar year with a working link to each ye
     expect(html).toContain('href="/events/#year-' + year + '"');
     const section = html.split('id="year-' + year + '"')[1].split('</section>')[0];
     const entries = EVENTS.filter((event) => event.year === year);
-    expect(section.match(/<h3>/g)).toHaveLength(entries.length);
+    expect(section.match(/<h3\b/g)).toHaveLength(entries.length);
     if (year === 2024) expect(section).toContain('Large Language Models');
   }
   expect(STATS[0].n).toBe(String(EVENTS.length));

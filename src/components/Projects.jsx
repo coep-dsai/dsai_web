@@ -95,14 +95,16 @@ export function Projects() {
   const G = useRef(null);
   if (!G.current) G.current = buildGraph();
   const positions = useRef([]);
-  const [proj, setProj] = useState(0);
-  const [hov, setHov] = useState(-1);
-  const hovRef = useRef(-1);
-  const sel = hov >= 0 ? hov : proj;
-  function setHover(index) {
-    if (hovRef.current === index) return;
-    hovRef.current = index;
-    setHov(index);
+  const [selected, setSelected] = useState(0);
+  const [hovered, setHovered] = useState(-1);
+  const [focused, setFocused] = useState(-1);
+  // Preview one project across the list, graph and details. Clicking pins it.
+  const active = hovered >= 0 ? hovered : focused >= 0 ? focused : selected;
+
+  function selectProject(index) {
+    setSelected(index);
+    setHovered(-1);
+    setFocused(-1);
   }
 
   // Hit-test taps directly too. Touch screens have no preceding hover.
@@ -124,7 +126,7 @@ export function Projects() {
   function onMove(event) {
     if (event.pointerType !== 'mouse') return;
     const hit = projectAt(event);
-    setHover(hit);
+    setHovered(hit);
     event.currentTarget.style.cursor = hit === -1 ? 'default' : 'pointer';
   }
 
@@ -140,7 +142,7 @@ export function Projects() {
       50 + n.ny * (h - 100) + Math.cos(t * 0.4 + n.ph) * 4,
     ]);
     positions.current = pos;
-    const act = g.nodes.findIndex((n) => n.kind && n.p === sel);
+    const act = g.nodes.findIndex((n) => n.kind && n.p === active);
     const nb = new Set([act]);
     g.edges.forEach(([a, b]) => {
       if (a === act) nb.add(b);
@@ -186,75 +188,84 @@ export function Projects() {
         ctx.stroke();
         ctx.font = '13px "IBM Plex Sans", sans-serif';
       }
-      // Narrow screens: label only the lit nodes, and keep labels inside the canvas.
-      if (nar && !lit) return;
+      // On smaller canvases the project names would overlap neighbouring squares.
+      const labelAbove = n.kind && w < 820;
+      if ((nar || labelAbove) && !lit) return;
       if (nar) ctx.font = n.kind ? '700 13px "Chakra Petch", sans-serif' : '12px "IBM Plex Sans", sans-serif';
       const tw = ctx.measureText(n.label).width;
-      let lx = x + 14 + tw > w - 6 ? x - 14 - tw : x + 14;
-      lx = Math.max(4, Math.min(w - 4 - tw, lx));
+      const beside = x + 14 + tw > w - 6 ? x - 14 - tw : x + 14;
+      const lx = Math.max(4, Math.min(w - 4 - tw, labelAbove ? x - tw / 2 : beside));
+      const ly = labelAbove ? y - 23 : y;
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.fillRect(lx - 3, y - 10, tw + 6, 20);
+      ctx.fillRect(lx - 3, ly - 10, tw + 6, 20);
       ctx.fillStyle = '#0A0A0A';
       ctx.textBaseline = 'middle';
-      ctx.fillText(n.label, lx, y);
+      ctx.fillText(n.label, lx, ly);
       ctx.textBaseline = 'alphabetic';
     });
     ctx.globalAlpha = 1;
   });
-  const P = PROJECTS[sel];
+  const P = PROJECTS[active];
   return (
-    <section id="projects" className="projects" aria-labelledby="proj-h">
-      <div className="wrap projects__in">
-        <h1 id="proj-h" className="h2">
+    <section id="projects" className="flex items-center bg-tint" aria-labelledby="proj-h">
+      <div className="mx-auto w-full max-w-7xl px-6 py-3 compact:py-page">
+        <h1 id="proj-h" className="mb-1 text-[clamp(36px,min(4.6vw,6.5svh),62px)] leading-[1.02] compact:mb-3.5">
           What members are building.
         </h1>
-        <p className="lede">Projects are linked to the fields they draw on. Pick one to light up its connections.</p>
-        <div className="proj">
-          <div className="proj__graph">
+        <p className="mb-4 max-w-3xl text-copy compact:mb-6">
+          Projects are linked to the fields they draw on. Pick one to light up its connections.
+        </p>
+        <div className="grid grid-cols-[minmax(0,1fr)_24rem] border border-ink bg-white compact:grid-cols-1">
+          <div className="relative min-h-[clamp(428px,55svh,520px)] border-r border-ink compact:border-r-0 compact:border-b">
             <canvas
+              className="absolute inset-0 size-full"
               ref={cvRef}
               onPointerMove={onMove}
-              onPointerLeave={() => setHover(-1)}
+              onPointerLeave={() => setHovered(-1)}
               onClick={(event) => {
                 const hit = projectAt(event);
-                if (hit !== -1) setProj(hit);
+                if (hit !== -1) selectProject(hit);
               }}
               role="img"
               aria-label="Graph showing how projects relate to their fields. Use the project list to select a project."
             />
           </div>
-          <div className="proj__side">
-            <ul className="proj__list">
+          <div className="min-w-0">
+            <ul>
               {PROJECTS.map((pp, i) => (
-                <li key={pp.t}>
+                <li key={pp.t} className="border-b border-line">
                   <button
-                    className={'pl' + (i === sel ? ' is-sel' : '')}
+                    data-active={i === active ? '' : undefined}
+                    className="min-h-11 w-full cursor-pointer px-4 py-2.5 text-left leading-[normal] font-semibold data-active:bg-ink data-active:text-white"
                     type="button"
-                    aria-pressed={i === proj}
-                    onClick={() => setProj(i)}
-                    onPointerEnter={(e) => {
-                      if (e.pointerType === 'mouse') setHover(i);
+                    aria-pressed={i === selected}
+                    onClick={() => selectProject(i)}
+                    onPointerMove={(e) => {
+                      if (e.pointerType === 'mouse') setHovered(i);
                     }}
-                    onFocus={() => setHover(i)}
-                    onMouseLeave={() => setHover(-1)}
-                    onBlur={() => setHover(-1)}
+                    onPointerLeave={() => setHovered(-1)}
+                    onFocus={() => {
+                      setHovered(-1);
+                      setFocused(i);
+                    }}
+                    onBlur={() => setFocused(-1)}
                   >
                     {pp.t}
                   </button>
                 </li>
               ))}
             </ul>
-            <div className="proj__detail" aria-live="polite">
-              <h2>{P.t}</h2>
-              <p>{P.d}</p>
-              <p>
+            <div className="p-4 leading-snug" aria-live="polite">
+              <h2 className="mb-2 text-[24px] leading-[1.1]">{P.t}</h2>
+              <p className="mb-2.5 text-[15px] text-copy">{P.d}</p>
+              <p className="text-[14px] text-muted">
                 Built with {P.tech}. Draws on {P.l.map((l) => DOMAIN_NAME[l]).join(', ')}.
               </p>
             </div>
           </div>
         </div>
         {/* TODO: project leads to confirm the summaries in src/config/content.js. */}
-        <p className="fineprint">
+        <p className="mt-2 text-[14px] text-muted">
           Project summaries are drafts written from the project names; the leads will confirm them.
         </p>
       </div>

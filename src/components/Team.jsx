@@ -94,18 +94,27 @@ export function Team() {
     ctx.globalAlpha = 1;
   });
   return (
-    <section id="team" className="wrap team" aria-labelledby="team-h">
-      <h1 id="team-h" className="h2">
+    <section id="team" className="mx-auto max-w-7xl px-6 py-page" aria-labelledby="team-h">
+      <h1 id="team-h" className="mb-3.5 text-section">
         66 people built this club.
       </h1>
-      <p className="lede">
+      <p className="mb-9 max-w-[600px] text-copy">
         One dot for each student and faculty member on the team lists since 2018. Move your mouse through them: nobody
         here builds alone.
       </p>
-      <div className="team__cloud">
-        <canvas ref={cvRef} onMouseMove={onMove} onMouseLeave={onLeave} aria-hidden="true" />
+      <div className="relative h-[420px] border border-ink">
+        <canvas
+          className="absolute inset-0 size-full"
+          ref={cvRef}
+          onMouseMove={onMove}
+          onMouseLeave={onLeave}
+          aria-hidden="true"
+        />
       </div>
-      <ul className="photos" aria-label="Club events">
+      <ul
+        className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4 phone:grid-cols-2 phone:gap-3"
+        aria-label="Club events"
+      >
         {PHOTOS.map((photo) => {
           const p = {
             ...photo,
@@ -126,7 +135,7 @@ export function Team() {
                     sizes="(max-width: 600px) 50vw, 25vw"
                   />
                   <img
-                    className="ph"
+                    className="aspect-3/2 h-auto w-full bg-tint object-cover grayscale hover:filter-none motion-safe:transition-[filter] motion-safe:duration-400"
                     src={`${p.src}-640.jpg`}
                     srcSet={`${p.src}-640.jpg 640w, ${p.src}-1200.jpg 1200w`}
                     sizes="(max-width: 600px) 50vw, 25vw"
@@ -137,7 +146,7 @@ export function Team() {
                     decoding="async"
                   />
                 </picture>
-                <figcaption>{p.caption}</figcaption>
+                <figcaption className="mt-2 text-[14px] text-muted">{p.caption}</figcaption>
               </figure>
             </li>
           );

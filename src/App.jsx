@@ -62,11 +62,21 @@ export function App() {
 
   return (
     <>
-      <Link className="skip" to="#main" onClick={() => main.current.focus({ preventScroll: true })}>
+      <Link
+        className="absolute -top-15 left-2 z-10 bg-ink px-4 py-2.5 text-white underline focus:top-2"
+        to="#main"
+        onClick={() => main.current.focus({ preventScroll: true })}
+      >
         Skip to content
       </Link>
       <Header page={page} />
-      <main id="main" ref={main} tabIndex={-1} data-scroll={smoothScroll ? 'smooth' : undefined}>
+      <main
+        id="main"
+        className="grow has-[#projects]:grid has-[#projects]:grid-cols-1"
+        ref={main}
+        tabIndex={-1}
+        data-scroll={smoothScroll ? 'smooth' : undefined}
+      >
         <Outlet />
       </main>
       <Footer />

@@ -81,25 +81,26 @@ export function Fields() {
     });
   });
   return (
-    <section id="learn" className="wrap sec" aria-labelledby="learn-h">
-      <h2 id="learn-h" className="h2">
+    <section id="learn" className="mx-auto max-w-7xl px-6 pt-35" aria-labelledby="learn-h">
+      <h2 id="learn-h" className="mb-3.5 text-section">
         Five fields, five live computations.
       </h2>
-      <p className="lede">
+      <p className="mb-10 max-w-[600px] text-copy">
         Each picture below is the algorithm itself, running in your browser. These are the ideas our sessions take apart
         and rebuild.
       </p>
-      <div className="bento">
+      <div className="grid grid-cols-3 gap-px border border-ink bg-ink compact:grid-cols-2 phone:grid-cols-1">
         {TILES.map((tile, i) => (
-          <article key={tile.key} className={'wide' in tile && tile.wide ? 'span2' : undefined}>
+          <article key={tile.key} className={`bg-white p-6 ${tile.wide ? 'col-span-2 phone:col-auto' : ''}`}>
             <canvas
+              className="h-[210px] w-full"
               ref={(el) => {
                 cvs.current[i] = el;
               }}
               aria-hidden="true"
             />
-            <h3>{tile.t}</h3>
-            <p>{tile.d}</p>
+            <h3 className="mt-4 mb-1 text-[26px]">{tile.t}</h3>
+            <p className="text-[16px] text-copy">{tile.d}</p>
           </article>
         ))}
       </div>

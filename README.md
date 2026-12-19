@@ -1,6 +1,6 @@
 # DSAI COEP
 
-The Data Science & AI Club website for COEP Technological University, Pune. Built with Vite, React JSX, plain JavaScript and CSS. All the models and Canvas 2D drawings run in the browser.
+The Data Science & AI Club website for COEP Technological University, Pune. Built with Vite, React JSX, JavaScript and Tailwind CSS v4. All the models and Canvas 2D drawings run in the browser.
 
 ## Getting started
 
@@ -25,7 +25,9 @@ This is a single-page application. React Router renders the homepage, `/events/`
 | Event archive and homepage event count | `src/config/events.js` |
 | Blog posts and illustrations | `src/config/blogs.js`, `src/components/BlogCover.jsx` |
 | Social links, membership form and group invite | `src/config/links.js` |
-| Layout, colours and responsive rules | `src/styles/global.css` |
+| Layout and responsive styles | Tailwind utilities in each component's `className` |
+| Shared colours, typography and breakpoints | `src/styles/tailwind.css` |
+| Self-hosted font declarations | `src/styles/fonts.css` |
 | Live demos and tab controls | `src/components/Fields.jsx`, `src/components/Playground.jsx`, `src/components/playground/` |
 | Page titles and sharing metadata | `src/config/pages.js`, `index.html` |
 

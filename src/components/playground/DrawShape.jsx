@@ -101,9 +101,7 @@ export function DrawShape({ getTrainer }) {
     const strokes = shapeStrokes(k, Math.random);
     const extent = Math.max(...strokes.flat(2).map(Math.abs));
     const scale = (Math.min(w, h) * 0.4) / extent;
-    pad.current.strokes = strokes.map((stroke) =>
-      stroke.map(([x, y]) => [w / 2 + x * scale, h / 2 + y * scale]),
-    );
+    pad.current.strokes = strokes.map((stroke) => stroke.map(([x, y]) => [w / 2 + x * scale, h / 2 + y * scale]));
     pad.current.fresh = true;
     classify();
   };
@@ -145,13 +143,13 @@ export function DrawShape({ getTrainer }) {
       '.';
   return (
     <>
-      <div className="panel__col panel__col--left">
-        <p className="panel__hint" id="pad-hint">
+      <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-3 border-r border-copy p-5">
+        <p className="text-[15px] text-soft" id="pad-hint">
           Draw a circle, a square or a triangle here.
         </p>
         <canvas
           ref={padRef}
-          className="pad"
+          className="h-[340px] w-full cursor-crosshair touch-none border border-copy bg-[#141414]"
           role="img"
           aria-label="Drawing pad. Draw a circle, a square or a triangle with your mouse, finger or pen."
           aria-describedby="pad-hint"
@@ -161,23 +159,32 @@ export function DrawShape({ getTrainer }) {
           onPointerCancel={onUp}
           onLostPointerCapture={onUp}
         />
-        <div className="chips">
-          <button className="cb cb--solid" type="button" onClick={clear}>
+        <div className="flex flex-wrap gap-1.5 text-[14px] leading-[normal]">
+          <button
+            className="min-h-11 cursor-pointer border border-white bg-white px-4 font-semibold text-ink"
+            type="button"
+            onClick={clear}
+          >
             Clear
           </button>
           {EXAMPLES.map((t, k) => (
-            <button key={t} className="cb cb--sm" type="button" onClick={() => example(k)}>
+            <button
+              key={t}
+              className="min-h-11 cursor-pointer border border-edge px-3.5 font-medium hover:bg-white hover:text-ink"
+              type="button"
+              onClick={() => example(k)}
+            >
               {t}
             </button>
           ))}
         </div>
       </div>
-      <div className="panel__col panel__col--right">
-        <p role="status" className="guess">
+      <div className="flex min-w-0 flex-[1.4_1_460px] flex-col gap-2.5 p-5">
+        <p role="status" className="font-display text-[30px] leading-[1.1] font-bold">
           {guessTxt}
         </p>
-        <canvas ref={viewRef} className="padview" aria-hidden="true" />
-        <p className="note">{trainTxt}</p>
+        <canvas ref={viewRef} className="h-80 w-full" aria-hidden="true" />
+        <p className="text-[14px] text-subtle">{trainTxt}</p>
       </div>
     </>
   );

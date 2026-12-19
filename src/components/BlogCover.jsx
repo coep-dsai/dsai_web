@@ -1,5 +1,11 @@
 // Each cover uses the same 360 × 150 drawing area and inherits the link colour.
-const layers = [[25, 50, 75, 100, 125], [40, 75, 110], [63, 87], [40, 75, 110], [25, 50, 75, 100, 125]];
+const layers = [
+  [25, 50, 75, 100, 125],
+  [40, 75, 110],
+  [63, 87],
+  [40, 75, 110],
+  [25, 50, 75, 100, 125],
+];
 
 function Autoencoder() {
   return layers.map((nodes, i) => (
@@ -32,10 +38,22 @@ const covers = {
   pixels: (
     <>
       {Array.from({ length: 25 * 10 }, (_, i) => (
-        <rect key={i} x={31 + (i % 25) * 12} y={16 + Math.floor(i / 25) * 12}
-          width="10" height="10" opacity={0.12 + 0.88 * Math.abs(Math.sin(i * i * 13))} />
+        <rect
+          key={i}
+          x={31 + (i % 25) * 12}
+          y={16 + Math.floor(i / 25) * 12}
+          width="10"
+          height="10"
+          opacity={0.12 + 0.88 * Math.abs(Math.sin(i * i * 13))}
+        />
       ))}
-      <rect x="143" y="38" width="74" height="74" fill="var(--tint)" />
+      <rect
+        x="143"
+        y="38"
+        width="74"
+        height="74"
+        className="fill-tint group-hover:fill-ink group-focus-visible:fill-ink"
+      />
       <path d="M163 58H197L173 97" stroke="currentColor" strokeWidth="9" fill="none" />
     </>
   ),
@@ -57,12 +75,21 @@ const covers = {
       ))}
     </>
   ),
-  python: <text x="180" y="100" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="82">&gt;&gt;&gt;_</text>,
+  python: (
+    <text x="180" y="100" textAnchor="middle" className="font-mono text-[82px]">
+      &gt;&gt;&gt;_
+    </text>
+  ),
 };
 
 export function BlogCover({ name }) {
   return (
-    <svg className="blog-cover" viewBox="0 0 360 150" fill="currentColor" aria-hidden="true">
+    <svg
+      className="w-full bg-tint text-ink group-hover:bg-ink group-hover:text-white group-focus-visible:bg-ink group-focus-visible:text-white"
+      viewBox="0 0 360 150"
+      fill="currentColor"
+      aria-hidden="true"
+    >
       {covers[name] ?? covers.autoencoder}
     </svg>
   );

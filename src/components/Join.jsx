@@ -141,22 +141,34 @@ export function Join() {
     ['input x', 'hidden h¹', 'hidden h²'].forEach((t2, l) => ctx.fillText(t2, lay.pos[l][0][0], h - 8));
   });
   return (
-    <section id="join" className="dk join" aria-labelledby="join-h">
-      <div className="wrap join__in">
-        <div className="join__copy">
-          <h2 id="join-h">ŷ = you.</h2>
-          <p>Every forward pass ends in one output. This one is waiting for the next member.</p>
-          <div className="join__ctas">
-            <a className="btn btn--light" href={links.joinForm} {...ext(links.joinForm)}>
+    <section id="join" className="bg-ink text-white **:focus-visible:outline-white" aria-labelledby="join-h">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-10 px-6 py-27.5">
+        <div className="min-w-0 flex-[1_1_420px]">
+          <h2 id="join-h" className="mb-4 text-[clamp(60px,9vw,120px)] leading-[0.95]">
+            ŷ = you.
+          </h2>
+          <p className="mb-7.5 max-w-[440px] text-[19px] text-soft">
+            Every forward pass ends in one output. This one is waiting for the next member.
+          </p>
+          <div className="flex flex-wrap items-center gap-5.5">
+            <a
+              className="inline-flex min-h-13 items-center bg-white px-7.5 font-semibold whitespace-nowrap text-ink hover:bg-soft"
+              href={links.joinForm}
+              {...ext(links.joinForm)}
+            >
               Join DSAI
             </a>
-            <a href={links.community} {...ext(links.community)}>
+            <a
+              className="-my-2 inline-flex min-h-11 items-center font-medium underline"
+              href={links.community}
+              {...ext(links.community)}
+            >
               Open the community group
             </a>
           </div>
         </div>
-        <div className="join__net">
-          <canvas ref={cvRef} aria-hidden="true" />
+        <div className="relative h-[460px] min-w-0 flex-[1.2_1_480px]">
+          <canvas className="absolute inset-0 size-full" ref={cvRef} aria-hidden="true" />
         </div>
       </div>
     </section>

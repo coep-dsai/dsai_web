@@ -73,32 +73,27 @@ export function LearningPath() {
     }
   });
   return (
-    <section ref={secRef} className="wrap sec" aria-labelledby="path-h">
-      <h2
-        id="path-h"
-        className="h2"
-        style={{
-          maxWidth: 820,
-        }}
-      >
+    <section ref={secRef} className="mx-auto max-w-7xl px-6 pt-35" aria-labelledby="path-h">
+      <h2 id="path-h" className="mb-3.5 max-w-[820px] text-section">
         Start from zero. Climb from there.
       </h2>
-      <p
-        className="lede"
-        style={{
-          maxWidth: 560,
-        }}
-      >
+      <p className="mb-10 max-w-[560px] text-copy">
         No prerequisites. Joining works like training a model: four steps, and each one takes your learning a little
         higher than the last.
       </p>
-      <canvas ref={cvRef} className="path__canvas" aria-hidden="true" />
-      <ol className="steps">
+      <canvas ref={cvRef} className="h-[260px] w-full" aria-hidden="true" />
+      <ol className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5">
         {STEPS.map((s, i) => (
-          <li key={s.t} className={i < step ? 'is-on' : undefined}>
-            <span className="steps__n">{i + 1}</span>
-            <h3>{s.t}</h3>
-            <p>{s.d}</p>
+          <li
+            key={s.t}
+            data-active={i < step ? '' : undefined}
+            className="group border-t-2 border-line pt-4 data-active:border-ink motion-safe:transition-colors motion-safe:duration-300"
+          >
+            <span className="inline-flex size-8 items-center justify-center border border-ink bg-white font-display font-bold group-data-active:bg-ink group-data-active:text-white motion-safe:transition-colors motion-safe:duration-300">
+              {i + 1}
+            </span>
+            <h3 className="mt-3 mb-1.5 text-[24px] leading-[1.1]">{s.t}</h3>
+            <p className="text-[16px] text-copy">{s.d}</p>
           </li>
         ))}
       </ol>

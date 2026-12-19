@@ -27,13 +27,19 @@ export function Playground() {
     tabRefs.current[n]?.focus();
   };
   return (
-    <section id="playground" className="dk play" aria-labelledby="play-h">
-      <div className="wrap play__in">
-        <h2 id="play-h" className="h2">
+    <section
+      id="playground"
+      className="mt-35 bg-ink text-white **:focus-visible:outline-white"
+      aria-labelledby="play-h"
+    >
+      <div className="mx-auto max-w-7xl px-6 py-30">
+        <h2 id="play-h" className="mb-3.5 text-section">
           Try it yourself.
         </h2>
-        <p className="lede">Two small models you can play with. Both learn right here in your browser, from scratch.</p>
-        <div role="tablist" aria-label="Experiments" className="tablist" onKeyDown={onKey}>
+        <p className="mb-9 max-w-[600px] text-soft">
+          Two small models you can play with. Both learn right here in your browser, from scratch.
+        </p>
+        <div role="tablist" aria-label="Experiments" className="flex flex-wrap border-b border-copy" onKeyDown={onKey}>
           {TABS.map(([k, label], i) => (
             <button
               key={k}
@@ -41,7 +47,7 @@ export function Playground() {
                 tabRefs.current[i] = el;
               }}
               id={'tab-' + k}
-              className="tab"
+              className="min-h-12 cursor-pointer touch-manipulation px-5.5 text-[16px] leading-[normal] font-semibold aria-selected:bg-white aria-selected:text-ink aria-[selected=false]:hover:bg-divider"
               role="tab"
               type="button"
               aria-selected={tab === k}
@@ -53,10 +59,22 @@ export function Playground() {
             </button>
           ))}
         </div>
-        <div id="panel-draw" role="tabpanel" aria-labelledby="tab-draw" className="panel" hidden={tab !== 'draw'}>
+        <div
+          id="panel-draw"
+          role="tabpanel"
+          aria-labelledby="tab-draw"
+          className="flex flex-wrap border-x border-b border-copy"
+          hidden={tab !== 'draw'}
+        >
           <DrawShape getTrainer={getTrainer} />
         </div>
-        <div id="panel-build" role="tabpanel" aria-labelledby="tab-build" className="panel" hidden={tab !== 'build'}>
+        <div
+          id="panel-build"
+          role="tabpanel"
+          aria-labelledby="tab-build"
+          className="flex flex-wrap border-x border-b border-copy"
+          hidden={tab !== 'build'}
+        >
           <SplitDots />
         </div>
       </div>

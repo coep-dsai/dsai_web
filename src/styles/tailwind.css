@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  --font-display: 'Chakra Petch', 'Arial Black', sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-ink: #0a0a0a;
+  --color-copy: #3a3a3a;
+  --color-muted: #4a4a4a;
+  --color-line: #e6e6e6;
+  --color-tint: #f2f2f2;
+  --color-subtle: #bdbdbd;
+  --color-soft: #d6d6d6;
+  --color-edge: #5a5a5a;
+  --color-divider: #2a2a2a;
+
+  --spacing-header: 73px;
+  --spacing-page: clamp(48px, 6vw, 90px);
+  --text-section: clamp(36px, 4.6vw, 62px);
+  --text-section--line-height: 1.02;
+}
+
+@custom-variant compact (@media (max-width: 900px));
+@custom-variant phone (@media (max-width: 600px));
+
+@layer base {
+  h1, h2, h3 {
+    @apply font-display font-bold;
+  }
+
+  :is(a, button, summary, canvas):focus-visible {
+    @apply outline-2 outline-offset-3 outline-ink;
+  }
+}

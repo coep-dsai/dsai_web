@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { pages } from './src/config/pages.js';
@@ -35,7 +36,7 @@ const staticRoutes = {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), staticRoutes],
+  plugins: [react(), tailwindcss(), staticRoutes],
   test: {
     environment: 'node',
     include: ['src/**/*.test.{js,jsx}'],

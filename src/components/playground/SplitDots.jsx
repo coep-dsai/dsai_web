@@ -4,6 +4,11 @@ import { sizeCanvas } from '../../lib/canvas';
 import { mlpPredict } from '../../ml/mlp';
 import { hasBothColours, newSplitModel, SPLIT_PATTERNS, splitPattern, trainSplit } from '../../ml/split';
 
+const chip =
+  'min-h-11 cursor-pointer border px-3.5 text-[15px] leading-[normal] font-medium hover:bg-white hover:text-ink';
+const colourButton = `${chip} inline-flex items-center gap-2 border-white aria-pressed:bg-white aria-pressed:text-ink`;
+const patternButton = `${chip} border-edge`;
+
 export function SplitDots() {
   const cvRef = useRef(null);
   const board = useRef(null);
@@ -156,48 +161,49 @@ export function SplitDots() {
         : 'Dots with a dashed ring are on the wrong side. Give it a second to keep learning.';
   return (
     <>
-      <div className="split__board">
+      <div className="relative h-[clamp(320px,62vw,480px)] flex-[1.6_1_440px] border-r border-copy">
         <canvas
+          className="absolute inset-0 size-full cursor-crosshair touch-none"
           ref={cvRef}
           onPointerDown={onDown}
           role="img"
           aria-label={`Board of dots, ${count} placed. Click or tap to add a ${colour ? 'white' : 'black'} dot.`}
         />
       </div>
-      <div className="split__side">
-        <p className="panel__hint">
+      <div className="flex min-w-0 flex-[1_1_280px] flex-col gap-5 p-5.5">
+        <p className="text-[15px] text-soft">
           Click the board to drop dots. A small neural network learns, live, where the black dots end and the white ones
           begin.
         </p>
         <div>
-          <p className="split__label">Dot colour</p>
-          <div className="chips">
-            <button className="cb" type="button" aria-pressed={colour === 0} onClick={() => setColour(0)}>
-              <span className="swatch swatch--black" />
+          <p className="mb-2 font-semibold">Dot colour</p>
+          <div className="flex flex-wrap gap-1.5">
+            <button className={colourButton} type="button" aria-pressed={colour === 0} onClick={() => setColour(0)}>
+              <span className="size-3.5 rounded-full border-2 border-white bg-ink" />
               Black
             </button>
-            <button className="cb" type="button" aria-pressed={colour === 1} onClick={() => setColour(1)}>
-              <span className="swatch swatch--white" />
+            <button className={colourButton} type="button" aria-pressed={colour === 1} onClick={() => setColour(1)}>
+              <span className="size-3.5 rounded-full border-2 border-ink bg-white ring-1 ring-white" />
               White
             </button>
           </div>
         </div>
         <div>
-          <p className="split__label">Start from a pattern</p>
-          <div className="chips">
+          <p className="mb-2 font-semibold">Start from a pattern</p>
+          <div className="flex flex-wrap gap-1.5">
             {SPLIT_PATTERNS.map((t, k) => (
-              <button key={t} className="cb" type="button" onClick={() => reset(splitPattern(k))}>
+              <button key={t} className={patternButton} type="button" onClick={() => reset(splitPattern(k))}>
                 {t}
               </button>
             ))}
-            <button className="cb" type="button" onClick={() => reset([])}>
+            <button className={patternButton} type="button" onClick={() => reset([])}>
               Clear
             </button>
           </div>
         </div>
         <div aria-live="polite">
-          <p className="split__head">{head}</p>
-          <p className="note">{note}</p>
+          <p className="font-display text-[32px] leading-[1.1] font-bold">{head}</p>
+          <p className="mt-1.5 text-[14px] text-subtle">{note}</p>
         </div>
       </div>
     </>

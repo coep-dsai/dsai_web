@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { routes } from './App';
-import './styles/global.css';
+import './styles/tailwind.css';
 
 // The entry module lives in src/ locally and assets/ in the build.
 // Its parent directory is the site root, including on GitHub Pages.
