@@ -92,6 +92,21 @@ export function sampleLetters(pts) {
 }
 
 export function heroLayout(net, w, h) {
+  if (w <= 600) {
+    // Stack the layers vertically. Each row uses the full width, including
+    // the five touch targets and the three output labels.
+    const width = Math.min(w - 24, 456);
+    const top = Math.max(134, h * 0.205);
+    const bottom = h - (h < 600 ? 146 : 164);
+    const pos = net.sizes.map((count, layer) =>
+      Array.from({ length: count }, (_, i) => [
+        w / 2 + ((i + 0.5) / count - 0.5) * width,
+        top + (layer * (bottom - top)) / (net.sizes.length - 1),
+      ]),
+    );
+    return { pos, vertical: true, r: Math.min(12, width / 32) };
+  }
+
   const narrow = w < 900;
   const nw = Math.min(820, w - 300);
   const x0 = narrow ? 62 : (w - nw) / 2;
@@ -108,9 +123,12 @@ export function heroLayout(net, w, h) {
 export function clickInput(net, x, y, w, h) {
   const lay = heroLayout(net, w, h);
   let hit = -1;
-  let bd = (lay.r + 12) ** 2;
+  // On phones the number and the input circle are one tap target.
+  const radius = lay.vertical ? 24 : lay.r + 12;
+  let bd = radius ** 2;
   lay.pos[0].forEach((q, i) => {
-    const d = (q[0] - x) ** 2 + (q[1] - y) ** 2;
+    const dy = lay.vertical ? Math.max(y - q[1], q[1] - 32 - y, 0) : q[1] - y;
+    const d = (q[0] - x) ** 2 + dy ** 2;
     if (d < bd) {
       bd = d;
       hit = i;
@@ -126,6 +144,83 @@ export function clickInput(net, x, y, w, h) {
   net.ph = 0;
   net.manual = performance.now();
   return true;
+}
+
+// Allocate the remaining percentage points to the largest fractional parts.
+export function outputPercentages(probabilities) {
+  const exact = probabilities.map((p) => p * 100);
+  const result = exact.map(Math.floor);
+  const remainder = 100 - result.reduce((sum, n) => sum + n, 0);
+  const order = exact.map((n, i) => i).sort((a, b) => (exact[b] - result[b]) - (exact[a] - result[a]));
+  for (const index of order.slice(0, remainder)) result[index]++;
+  return result;
+}
+
+function drawPhoneLabels(ctx, net, pos, w, h, alpha) {
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#0A0A0A';
+  ctx.globalAlpha = alpha;
+  ctx.font = '500 13px "IBM Plex Mono", monospace';
+  const inputs = shownActs(net, 0);
+  pos[0].forEach(([x, y], i) => {
+    const v = inputs[i];
+    ctx.fillText((v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2), x, y - 27);
+  });
+
+  const outputs = shownActs(net, 4);
+  const best = outputs.indexOf(Math.max(...outputs));
+  const percentages = outputPercentages(outputs);
+  const bar = Math.min(92, pos[4][1][0] - pos[4][0][0] - 24);
+  pos[4].forEach(([x, y], i) => {
+    const name = OUT_NAMES[i];
+    ctx.fillStyle = i === best ? '#0A0A0A' : '#4A4A4A';
+    ctx.font = '500 14px "IBM Plex Sans", sans-serif';
+    ctx.fillText(name[0].toUpperCase() + name.slice(1), x, y + 36);
+    ctx.font = '700 23px "Chakra Petch", sans-serif';
+    ctx.fillText(percentages[i] + '%', x, y + 62);
+    ctx.fillStyle = '#E6E6E6';
+    ctx.fillRect(x - bar / 2, y + 73, bar, 4);
+    ctx.fillStyle = i === best ? '#0A0A0A' : '#777777';
+    ctx.fillRect(x - bar / 2, y + 73, bar * outputs[i], 4);
+  });
+
+  ctx.fillStyle = '#4A4A4A';
+  ctx.font = '13px "IBM Plex Sans", sans-serif';
+  const captionY = pos[4][0][1] + (h < 600 ? 103 : 114);
+  ctx.fillText('Three hidden layers (8 → 8 → 6) use tanh.', w / 2, captionY);
+  ctx.fillText('Softmax converts scores to probabilities.', w / 2, captionY + 19);
+}
+
+function drawColumnLabels(ctx, net, lay, sw) {
+  const nr = lay.r;
+  const ly = lay.cy + ((lay.maxN - 1) / 2) * lay.sp + nr + 28;
+  ctx.font = '12px "IBM Plex Sans", sans-serif';
+  ctx.fillStyle = '#0A0A0A';
+  ctx.textAlign = 'center';
+  lay.pos.forEach((col, l) => {
+    ctx.globalAlpha = sw * 0.9;
+    ctx.fillText(LAYER_NAMES[l], col[0][0], ly);
+    ctx.globalAlpha = sw * 0.55;
+    ctx.fillText(
+      l === 0 ? net.sizes[l] + ' values' : l === 4 ? 'softmax' : net.sizes[l] + ' tanh',
+      col[0][0],
+      ly + 16,
+    );
+  });
+  ctx.font = '12px "IBM Plex Mono", monospace';
+  ctx.globalAlpha = sw * 0.9;
+  ctx.textAlign = 'right';
+  lay.pos[0].forEach((q, i) => {
+    const v = shownActs(net, 0)[i];
+    ctx.fillText((v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2), q[0] - nr - 8, q[1] + 4);
+  });
+  ctx.textAlign = 'left';
+  const o = shownActs(net, 4);
+  const best = o.indexOf(Math.max(...o));
+  lay.pos[4].forEach((q, i) => {
+    ctx.font = (i === best ? '600 ' : '') + (lay.narrow ? '11px' : '13px') + ' "IBM Plex Mono", monospace';
+    ctx.fillText(OUT_NAMES[i] + ' ' + o[i].toFixed(2), q[0] + nr + 10, q[1] + 4);
+  });
 }
 
 export function drawHero(ctx, w, h, S, dt, a, b, still) {
@@ -179,7 +274,8 @@ export function drawHero(ctx, w, h, S, dt, a, b, still) {
     return [x, y];
   });
   const noiseW = (1 - a) * (1 - b);
-  const R = Math.max(110, Math.min(160, w / 9));
+  // Shorter connections keep the same 440 particles legible on smaller screens.
+  const R = w < 900 ? Math.min(110, Math.sqrt(w * h) / 8) : Math.max(110, Math.min(160, w / 9));
   const R3 = (S.lstep || 0.014) * LW * 1.5;
   ctx.strokeStyle = '#0A0A0A';
   ctx.lineWidth = 0.8;
@@ -239,7 +335,7 @@ export function drawHero(ctx, w, h, S, dt, a, b, still) {
       ctx,
       net,
       lay.pos,
-      net.sizes.map(() => nr),
+      net.sizes.map((_, l) => (lay.vertical && (l === 0 || l === 4) ? 15 : nr)),
       {
         ink: '#0A0A0A',
         paper: '#FFFFFF',
@@ -249,38 +345,9 @@ export function drawHero(ctx, w, h, S, dt, a, b, still) {
         still,
       },
     );
-    const ly = lay.cy + ((lay.maxN - 1) / 2) * lay.sp + nr + 28;
-    ctx.font = '12px "IBM Plex Sans", sans-serif';
-    ctx.fillStyle = '#0A0A0A';
-    ctx.textAlign = 'center';
-    // Fit labels between adjacent neurons on phones.
-    const labelWidth = Math.min(80, lay.pos[1][0][0] - lay.pos[0][0][0] - 3);
-    lay.pos.forEach((col, l) => {
-      ctx.globalAlpha = sw * 0.9;
-      ctx.fillText(LAYER_NAMES[l], col[0][0], ly, labelWidth);
-      ctx.globalAlpha = sw * 0.55;
-      ctx.fillText(
-        l === 0 ? net.sizes[l] + ' values' : l === 4 ? 'softmax' : net.sizes[l] + ' tanh',
-        col[0][0],
-        ly + 16,
-        labelWidth,
-      );
-    });
-    ctx.font = '12px "IBM Plex Mono", monospace';
-    ctx.globalAlpha = sw * 0.9;
-    ctx.textAlign = 'right';
-    lay.pos[0].forEach((q, i) => {
-      const v = shownActs(net, 0)[i];
-      ctx.fillText((v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2), q[0] - nr - 8, q[1] + 4);
-    });
-    ctx.textAlign = 'left';
-    const o = shownActs(net, 4);
-    const best = o.indexOf(Math.max(...o));
-    lay.pos[4].forEach((q, i) => {
-      ctx.font = (i === best ? '600 ' : '') + (lay.narrow ? '11px' : '13px') + ' "IBM Plex Mono", monospace';
-      ctx.fillText(OUT_NAMES[i] + ' ' + o[i].toFixed(2), q[0] + nr + 10, q[1] + 4);
-    });
-    if (hv) {
+    if (lay.vertical) drawPhoneLabels(ctx, net, lay.pos, w, h, sw);
+    else drawColumnLabels(ctx, net, lay, sw);
+    if (hv && !lay.vertical) {
       const H = hv;
       const v = shownActs(net, H.l)[H.i];
       const q = lay.pos[H.l][H.i];

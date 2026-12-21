@@ -142,7 +142,7 @@ export function Join() {
   });
   return (
     <section id="join" className="bg-ink text-white **:focus-visible:outline-white" aria-labelledby="join-h">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-10 px-6 py-27.5">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-10 px-6 py-27.5 phone:gap-6 phone:px-5 phone:py-12">
         <div className="min-w-0 flex-[1_1_420px]">
           <h2 id="join-h" className="mb-4 text-[clamp(60px,9vw,120px)] leading-[0.95]">
             ŷ = you.
@@ -167,7 +167,7 @@ export function Join() {
             </a>
           </div>
         </div>
-        <div className="relative h-[460px] min-w-0 flex-[1.2_1_480px]">
+        <div className="relative h-[460px] min-w-0 flex-[1.2_1_480px] phone:h-[clamp(300px,90vw,400px)]">
           <canvas className="absolute inset-0 size-full" ref={cvRef} aria-hidden="true" />
         </div>
       </div>

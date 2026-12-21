@@ -56,4 +56,4 @@ npm run preview
 
 The build writes to `dist/`. Set `VITE_SITE_URL` to the published URL with its trailing slash for the canonical and sharing tags. Vite generates copies of the single HTML template for direct visits on GitHub Pages. All of them load the same React app. Publish the entire `dist/` folder.
 
-Before publishing, fill in the five link placeholders, confirm eligible branches and years and the membership fee, and get project leads to approve all five summaries. The photo captions are complete.
+Before publishing, fill in the membership form and community invite links, confirm eligible branches and years and the membership fee, and get project leads to approve all five summaries. The photo captions are complete.

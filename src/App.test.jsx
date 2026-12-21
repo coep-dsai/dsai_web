@@ -6,7 +6,7 @@ import { routes } from './App';
 import { BLOGS } from './config/blogs';
 import { PHOTOS, STATS } from './config/content';
 import { EVENTS } from './config/events';
-import { buildPoints, clickInput, heroLayout, HERO_SEED, HERO_SIZES } from './hero/scene';
+import { buildPoints, clickInput, heroLayout, HERO_SEED, HERO_SIZES, outputPercentages } from './hero/scene';
 import { makeNet } from './ml/net';
 
 function renderRoute(url, basename = '/') {
@@ -63,6 +63,17 @@ it('resolves direct links, anchors and assets under the GitHub Pages base path',
   expect(html).toContain('/dsai_web/assets/photos/inauguration-2018-talk-640.jpg');
 });
 
+it('keeps footer navigation in sync with the header on nested routes', () => {
+  const html = renderRoute('/dsai_web/events/', '/dsai_web/');
+  const header = html.split('<header')[1].split('</header>')[0];
+  const footer = html.split('<footer')[1].split('</footer>')[0];
+  for (const [, href] of header.matchAll(/href="([^"]+)"/g)) {
+    expect(footer).toContain(`href="${href}"`);
+  }
+  expect(footer).toContain('href="/dsai_web/events/#main"');
+  expect(footer.match(/href="https:\/\/[^"]+" target="_blank" rel="noopener noreferrer"/g)).toHaveLength(3);
+});
+
 it('lists posts newest first and links the header and footer to the blog archive', () => {
   const html = renderRoute('/dsai_web/blogs/', '/dsai_web/');
   expect(html.match(/href="\/dsai_web\/blogs\/"/g)).toHaveLength(2);
@@ -111,10 +122,41 @@ it('maps the 440 particles to the phone network and responds to input changes', 
   const net = makeNet(HERO_SIZES, HERO_SEED);
   const { pos } = heroLayout(net, 375, 760);
   expect(pos.map((layer) => layer.length)).toEqual([5, 8, 8, 6, 3]);
-  expect(pos[0][0][0]).toBe(62);
-  expect(pos[4][0][0]).toBe(375 - 128);
+  expect(pos[0][2][0]).toBe(375 / 2);
+  expect(pos[4][1][0]).toBe(375 / 2);
+  expect(pos[0][2][1]).toBeLessThan(pos[4][1][1]);
   const before = net.acts[4];
   expect(clickInput(net, ...pos[0][2], 375, 760)).toBe(true);
   expect(net.acts[4]).not.toEqual(before);
   expect(clickInput(net, 0, 0, 375, 760)).toBe(false);
+});
+
+it.each([[320, 480], [360, 750], [430, 760], [600, 600]])(
+  'spaces the input targets and accepts taps on their values at %i × %i',
+  (w, h) => {
+    const net = makeNet(HERO_SIZES, HERO_SEED);
+    const { pos } = heroLayout(net, w, h);
+    pos[0].forEach(([x, y], i) => {
+      if (i) expect(x - pos[0][i - 1][0]).toBeGreaterThanOrEqual(48);
+      const before = net.acts[0];
+      expect(clickInput(net, x, y - 30, w, h)).toBe(true);
+      const changed = net.acts[0].map((v, j) => v !== before[j]);
+      expect(changed).toEqual(before.map((_, j) => j === i));
+    });
+    expect(clickInput(net, ...pos[1][0], w, h)).toBe(false);
+  },
+);
+
+it('keeps wider networks flowing left to right', () => {
+  const net = makeNet(HERO_SIZES, HERO_SEED);
+  const { pos } = heroLayout(net, 1024, 700);
+  expect(pos[0][2][0]).toBeLessThan(pos[4][1][0]);
+  expect(pos[0][2][1]).toBe(pos[4][1][1]);
+  expect(clickInput(net, ...pos[0][2], 1024, 700)).toBe(true);
+});
+
+it('displays rounded probabilities that add up to 100%', () => {
+  expect(outputPercentages([0.593, 0.283, 0.124])).toEqual([59, 28, 13]);
+  expect(outputPercentages([0.586, 0.287, 0.127])).toEqual([58, 29, 13]);
+  expect(outputPercentages([1, 0, 0])).toEqual([100, 0, 0]);
 });

@@ -26,6 +26,12 @@
 @custom-variant phone (@media (max-width: 600px));
 
 @layer base {
+  @media (max-width: 600px) {
+    :root {
+      --spacing-header: 65px;
+    }
+  }
+
   h1, h2, h3 {
     @apply font-display font-bold;
   }

@@ -1,8 +1,7 @@
-// Replace the placeholder anchors once the club supplies the official URLs.
 export const links = {
-  github: '#github', // TODO: GitHub organisation
-  linkedin: '#linkedin', // TODO: LinkedIn page
-  instagram: '#instagram', // TODO: Instagram account
+  github: 'https://github.com/coepdsai',
+  linkedin: 'https://www.linkedin.com/company/dsaicoep/',
+  instagram: 'https://www.instagram.com/dsai_coep/',
   joinForm: '#join-form', // TODO: membership form
   community: '#community', // TODO: community invitation
 };
