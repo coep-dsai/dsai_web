@@ -254,14 +254,7 @@ export class ShapeTrainer {
     };
     this.data = [];
     this.test = [];
-    for (let i = 0; i < 1050; i++) {
-      const k = i % 3;
-      let input;
-      do {
-        input = shapeInput(shapeStrokes(k, r));
-      } while (!input);
-      (i < 900 ? this.data : this.test).push([input, k]);
-    }
+    this.random = r;
   }
   fwd(x) {
     const N = this.N;
@@ -294,7 +287,7 @@ export class ShapeTrainer {
     return ok / this.test.length;
   }
 
-  /** Per-sample SGD for up to `budgetMs`, so training never blocks the page for long. */
+  /** Generate examples and train within the same per-frame time budget. */
   train(budgetMs, now = () => performance.now(), shuffle = this.shuffle) {
     if (this.done) return;
     const N = this.N;
@@ -302,6 +295,12 @@ export class ShapeTrainer {
     const lr = 0.03;
     const d1 = new Array(32);
     while (now() - t0 < budgetMs) {
+      if (this.test.length < 150) {
+        const k = (this.data.length + this.test.length) % 3;
+        const input = shapeInput(shapeStrokes(k, this.random));
+        if (input) (this.data.length < 900 ? this.data : this.test).push([input, k]);
+        continue;
+      }
       const [x, y] = this.data[this.idx];
       const f = this.fwd(x);
       const h = f.h;
@@ -338,7 +337,7 @@ export class ShapeTrainer {
     }
   }
 
-  /** Train to completion in one go (used for reduced motion and in tests). */
+  /** Train to completion in one go for tests. */
   trainAll(shuffle = this.shuffle) {
     while (!this.done) this.train(1e9, () => 0, shuffle);
   }

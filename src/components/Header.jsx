@@ -44,8 +44,8 @@ function useCurrentSection(home) {
 export function Header({ page }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
-  const clubLogo = useHref('/assets/logos/dsai-logo.jpeg');
-  const collegeLogo = useHref('/assets/logos/coep-logo.png');
+  const clubLogo = useHref('/assets/logos/dsai-header.webp');
+  const collegeLogo = useHref('/assets/logos/coep-header.webp');
   const section = useCurrentSection(!page.path);
 
   function closeOnEscape(event) {
@@ -68,10 +68,10 @@ export function Header({ page }) {
         <Link
           to="/#top"
           onClick={() => setOpen(false)}
-          aria-label="DSAI home"
+          aria-label="DS·AI home"
           className="flex items-center gap-3 justify-self-start max-[1020px]:gap-2"
         >
-          <img className="size-12 object-contain phone:hidden" src={clubLogo} alt="DSAI logo" width={48} height={48} />
+          <img className="size-12 object-contain phone:hidden" src={clubLogo} loading="lazy" alt="DSAI logo" width={48} height={48} />
           <span className="font-display text-2xl font-bold tracking-tight phone:text-[26px]">
             DS·AI
           </span>

@@ -1,20 +1,18 @@
 import { Link } from 'react-router';
 import { useHeroCanvas } from '../hero/useHeroCanvas';
 
-const fade = 'motion-safe:transition-[opacity,visibility] motion-safe:duration-400 motion-safe:ease-[ease]';
+// Keep labels and links at full contrast even if scrolling stops mid-transition.
+const reveal = (visible) =>
+  'motion-safe:transition-transform motion-safe:duration-300 ' +
+  (visible ? 'visible' : 'invisible motion-safe:translate-y-3');
 const joinButton =
   'inline-flex min-h-13 items-center bg-ink px-7 font-semibold whitespace-nowrap text-white hover:bg-copy phone:min-h-12 phone:px-5 phone:text-base';
 
-const show = (o) => ({
-  opacity: o,
-  visibility: o > 0 ? 'visible' : 'hidden',
-});
-
 export function Hero() {
-  const { trackRef, stageRef, canvasRef, phase, onPointerMove, onPointerLeave, onClick } = useHeroCanvas();
+  const { trackRef, stageRef, canvasRef, introRef, phase, onPointerMove, onPointerLeave, onClick } = useHeroCanvas();
   const { a, b, ho } = phase;
-  const netO = Math.max(0, Math.min(1, (a - 0.6) / 0.3)) * Math.max(0, 1 - b * 3);
-  const endO = Math.max(0, Math.min(1, (b - 0.6) / 0.3));
+  const showNetwork = a >= 0.75 && b <= 0.15;
+  const showEnd = b >= 0.75;
   return (
     <section
       id="top"
@@ -37,8 +35,7 @@ export function Hero() {
             aria-label="Particles form a neural network and the DS·AI wordmark. Select an input to change its value."
           />
           <div
-            className={`pointer-events-none absolute inset-x-0 top-7.5 px-6 text-center phone:top-6 phone:px-4 motion-reduce:static motion-reduce:order-2 phone:motion-reduce:absolute ${fade}`}
-            style={show(netO)}
+            className={`pointer-events-none absolute inset-x-0 top-7.5 px-6 text-center phone:top-6 phone:px-4 motion-reduce:static motion-reduce:order-2 phone:motion-reduce:absolute ${reveal(showNetwork)}`}
           >
             <p className="mb-1 font-display text-[clamp(24px,2.8vw,36px)] leading-[1.1] font-bold">
               Noise in. Structure out.
@@ -56,10 +53,9 @@ export function Hero() {
             compact:bottom-auto compact:justify-start compact:pt-10 compact:motion-safe:pb-24
             compact:bg-linear-to-b compact:from-white compact:from-[calc(100%-6rem)] compact:to-transparent
             phone:px-5 phone:pt-[clamp(28px,5svh,52px)]
-            motion-reduce:static motion-reduce:order-1 motion-reduce:w-full motion-reduce:py-10 ${fade}`}
-          style={show(ho)}
+            motion-reduce:static motion-reduce:order-1 motion-reduce:w-full motion-reduce:py-10 ${reveal(ho >= 0.5)}`}
         >
-          <div className="pointer-events-auto max-w-[560px]">
+          <div ref={introRef} className="pointer-events-auto max-w-[560px]">
             <h1 className="mb-4.5 text-[clamp(38px,5vw,70px)] leading-[1.02] phone:mb-4 phone:text-[clamp(33px,10.5vw,48px)] phone:text-balance">
               <span>COEP Tech's data science and AI club.</span>
             </h1>
@@ -86,13 +82,12 @@ export function Hero() {
           </div>
         </div>
         <div
-          className={`absolute inset-x-0 bottom-10 flex flex-col items-center gap-4.5 px-6 text-center ${fade}`}
-          style={show(endO)}
+          className={`absolute inset-x-0 bottom-10 flex flex-col items-center gap-4.5 px-6 text-center ${reveal(showEnd)}`}
         >
           <p className="max-w-[760px] bg-white/85 font-display text-[clamp(22px,2.4vw,32px)] leading-[1.2] font-semibold">
             Every dot here was noise a moment ago.
           </p>
-          <Link className={joinButton} to="#join" tabIndex={endO > 0 ? 0 : -1}>
+          <Link className={joinButton} to="#join" tabIndex={showEnd ? 0 : -1}>
             Join DSAI
           </Link>
         </div>

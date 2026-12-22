@@ -1,5 +1,5 @@
 // All visible canvases share one clock. With reduced motion, only redraw on
-// interaction, layout changes and font loads.
+// interaction, layout changes, font loads and pending training work.
 const subscribers = new Set();
 const events = [
   'resize',
@@ -30,7 +30,7 @@ function tick(time) {
   const dt = still ? 0 : real;
   last = time;
   clock += dt;
-  const info = { dt, real, clock, still };
+  const info = { dt, real, clock, still, requestFrame };
   subscribers.forEach((draw) => draw(info));
   if (!still) requestFrame();
 }

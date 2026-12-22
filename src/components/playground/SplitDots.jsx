@@ -49,7 +49,7 @@ export function SplitDots() {
     });
     setCount(board.current.pts.length);
   };
-  useFrame(({ still }) => {
+  useFrame(cvRef, ({ still }) => {
     const S = sizeCanvas(cvRef.current);
     const B = board.current;
     if (!S || !B) return;

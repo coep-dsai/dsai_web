@@ -1,116 +1,160 @@
-import { useRef } from 'react';
+import { useEffect, useState } from 'react';
+import { Link, useHref, useLocation } from 'react-router';
 import { PHOTOS } from '../config/content';
-import { useHref } from 'react-router';
-import { useFrame } from '../hooks/useFrame';
-import { sizeCanvas } from '../lib/canvas';
-import { rng } from '../lib/math';
+import { TEAM } from '../config/team';
+import { TeamMap } from './TeamMap';
 
-const TEAM_SIZE = 66;
-function teamDots() {
-  const r = rng(66);
-  return Array.from(
-    {
-      length: TEAM_SIZE,
-    },
-    () => {
-      const a = r() * 6.2832;
-      const d = Math.sqrt(r());
-      return {
-        x: 0.5 + Math.cos(a) * d * 0.46,
-        y: 0.5 + Math.sin(a) * d * 0.42,
-        ph: r() * 6.28,
-        sp: 0.4 + r() * 0.6,
-      };
-    },
+const years = [...new Set(TEAM.flatMap(({ roles }) => Object.values(roles).flat()))].sort((a, b) => b - a);
+
+function term(year) {
+  return year === 2024 ? '2024' : year + '–' + String(year + 1).slice(-2);
+}
+
+function terms(list) {
+  if (list.length > 1 && list.at(-1) - list[0] === list.length - 1) {
+    return list[0] + '–' + String(list.at(-1) + 1).slice(-2);
+  }
+  return list.map(term).join(', ');
+}
+
+function MemberCard({ member, selected, root }) {
+  const { id, name, photo, roles } = member;
+  const initials = name.split(' ').map((word) => word[0]);
+  return (
+    <li>
+      <article
+        id={'member-' + id}
+        tabIndex={-1}
+        aria-labelledby={'name-' + id}
+        className={`group h-full scroll-mt-6 focus:outline-none ${selected ? 'bg-ink text-white ring-4 ring-ink' : ''}`}
+      >
+        <div className="aspect-square overflow-hidden bg-tint text-ink">
+          {photo ? (
+            <img
+              className={`size-full object-cover object-[50%_35%] motion-safe:transition-[filter] ${selected ? '' : 'grayscale group-hover:grayscale-0'}`}
+              src={root + photo}
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
+          ) : (
+            <div aria-hidden="true" className="grid size-full place-items-center font-display text-[clamp(42px,6vw,76px)] font-bold text-muted">
+              {initials[0]}{initials.at(-1)}
+            </div>
+          )}
+        </div>
+        <div className={`pt-3 pb-2 ${selected ? 'px-2' : ''}`}>
+          <h3 id={'name-' + id} className="text-xl leading-tight wrap-anywhere phone:text-[17px]">{name}</h3>
+          {Object.entries(roles).map(([role, dates]) => (
+            <p key={role} className={`mt-1 text-[15px] leading-snug phone:text-sm ${selected ? 'text-soft' : 'text-copy'}`}>
+              {role}
+              <span className="mt-0.5 block text-sm">{terms(dates)}</span>
+            </p>
+          ))}
+          {selected && (
+            <Link
+              className="mt-2 inline-flex min-h-11 w-full items-center gap-2 border-t border-edge text-sm font-medium hover:underline focus-visible:outline-white"
+              to="#team"
+            >
+              <span aria-hidden="true">↑</span> Team map
+            </Link>
+          )}
+        </div>
+      </article>
+    </li>
+  );
+}
+
+function Directory({ root, selected }) {
+  const [query, setQuery] = useState('');
+  const [year, setYear] = useState('');
+  const search = query.toLowerCase().trim();
+  const members = TEAM.filter(({ name, roles }) =>
+    Object.entries(roles).some(([role, dates]) =>
+      (!year || dates.includes(Number(year))) && (name + ' ' + role).toLowerCase().includes(search),
+    ),
+  );
+
+  return (
+    <section id="directory" tabIndex={-1} aria-labelledby="directory-h" className="scroll-mt-6 border-t-2 border-ink pt-6 focus:outline-none">
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+        <h2 id="directory-h" className="text-[clamp(28px,3vw,38px)] leading-tight">
+          Team directory <span aria-live="polite" className="text-lg font-medium text-muted">({members.length})</span>
+        </h2>
+        <div className="flex gap-3 text-[15px] phone:w-full phone:gap-2">
+          <label className="flex min-w-0 grow items-center gap-2 border border-soft px-3 focus-within:border-ink">
+            <svg aria-hidden="true" className="shrink-0" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <circle cx="8.5" cy="8.5" r="6.5" />
+              <path d="m13 13 5 5" />
+            </svg>
+            <input
+              type="search"
+              aria-label="Search by name or role"
+              placeholder="Name or role"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              className="min-h-11 w-full min-w-0 text-base placeholder:text-muted focus:outline-none"
+            />
+          </label>
+          <select
+            aria-label="Team year"
+            className="min-h-11 cursor-pointer border border-soft bg-white px-3 text-base phone:px-1"
+            value={year}
+            onChange={(event) => setYear(event.target.value)}
+          >
+            <option value="">All years</option>
+            {years.map((y) => <option key={y} value={y}>{term(y)}</option>)}
+          </select>
+        </div>
+      </div>
+      <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 phone:gap-x-3 phone:gap-y-5">
+        {members.map((member) => (
+          <MemberCard key={member.id} member={member} root={root} selected={member.id === selected} />
+        ))}
+      </ul>
+      {!members.length && (
+        <div className="py-12 text-center">
+          <p>No one matches this search.</p>
+          <button
+            className="min-h-11 cursor-pointer font-medium underline"
+            onClick={() => { setQuery(''); setYear(''); }}
+          >
+            Show everyone
+          </button>
+        </div>
+      )}
+    </section>
   );
 }
 
 export function Team() {
   const root = useHref('/');
-  const cvRef = useRef(null);
-  const T = useRef(null);
-  if (!T.current) T.current = teamDots();
-  const mouse = useRef({
-    x: -9999,
-    y: -9999,
-  });
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    mouse.current = {
-      x: e.clientX - r.left,
-      y: e.clientY - r.top,
-    };
-  };
-  const onLeave = () => {
-    mouse.current.x = -9999;
-  };
-  useFrame(({ clock: t }) => {
-    const S = sizeCanvas(cvRef.current);
-    if (!S) return;
-    const { ctx, w, h } = S;
-    const P = T.current.map((p) => [
-      p.x * w + Math.sin(t * p.sp + p.ph) * 14,
-      p.y * h + Math.cos(t * p.sp * 0.8 + p.ph) * 10,
-    ]);
-    const R = Math.min(140, w / 6);
-    ctx.strokeStyle = '#0A0A0A';
-    ctx.lineWidth = 0.8;
-    for (let i = 0; i < P.length; i++)
-      for (let k = i + 1; k < P.length; k++) {
-        const d = Math.hypot(P[i][0] - P[k][0], P[i][1] - P[k][1]);
-        if (d < R) {
-          ctx.globalAlpha = (1 - d / R) * 0.35;
-          ctx.beginPath();
-          ctx.moveTo(P[i][0], P[i][1]);
-          ctx.lineTo(P[k][0], P[k][1]);
-          ctx.stroke();
-        }
-      }
-    const { x: mx, y: my } = mouse.current;
-    if (mx > -999) {
-      for (const q of P) {
-        const d = Math.hypot(q[0] - mx, q[1] - my);
-        if (d < 200) {
-          ctx.globalAlpha = (1 - d / 200) * 0.8;
-          ctx.beginPath();
-          ctx.moveTo(mx, my);
-          ctx.lineTo(q[0], q[1]);
-          ctx.stroke();
-        }
-      }
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = '#0A0A0A';
-      ctx.beginPath();
-      ctx.arc(mx, my, 5, 0, 6.2832);
-      ctx.fill();
+  const { hash, key } = useLocation();
+  const selected = hash.startsWith('#member-') ? hash.slice(8) : null;
+
+  useEffect(() => {
+    if (selected || hash === '#directory' || hash === '#team') {
+      document.getElementById(hash.slice(1))?.focus({ preventScroll: true });
     }
-    ctx.fillStyle = '#0A0A0A';
-    ctx.globalAlpha = 0.9;
-    P.forEach((q) => {
-      ctx.beginPath();
-      ctx.arc(q[0], q[1], 4, 0, 6.2832);
-      ctx.fill();
-    });
-    ctx.globalAlpha = 1;
-  });
+  }, [hash, key, selected]);
+
   return (
-    <section id="team" className="mx-auto max-w-7xl px-6 py-page" aria-labelledby="team-h">
-      <h1 id="team-h" className="mb-3.5 text-section">
-        66 people built this club.
-      </h1>
-      <p className="mb-9 max-w-[600px] text-copy">
-        One dot for each student and faculty member on the team lists since 2018. Move your mouse through them: nobody
-        here builds alone.
-      </p>
-      <div className="relative h-[420px] border border-ink">
-        <canvas
-          className="absolute inset-0 size-full"
-          ref={cvRef}
-          onMouseMove={onMove}
-          onMouseLeave={onLeave}
-          aria-hidden="true"
-        />
+    <section id="team" tabIndex={-1} className="mx-auto max-w-7xl px-6 pb-page focus:outline-none phone:px-5" aria-labelledby="team-h">
+      <div className="grid items-center gap-10 py-9 compact:grid-cols-1 compact:gap-4 compact:py-7 min-[901px]:grid-cols-[2fr_3fr]">
+        <div>
+          <h1 id="team-h" className="mb-4 text-section">{TEAM.length} people built this club.</h1>
+          <p className="max-w-[44ch] text-copy">
+            Meet the students and faculty behind DSAI from 2018 to 2024. Each dot links to one person’s card.
+          </p>
+          <Link to="#directory" className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium underline underline-offset-4">
+            Browse everyone <span aria-hidden="true">↓</span>
+          </Link>
+        </div>
+        <TeamMap selected={selected} />
       </div>
+      {/* Reset filters on navigation so the linked card exists before scroll restoration. */}
+      <Directory key={key} root={root} selected={selected} />
+      <h2 className="mt-page border-t-2 border-ink pt-6 text-[clamp(28px,3vw,38px)]">Club photos</h2>
       <ul
         className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4 phone:grid-cols-2 phone:gap-3"
         aria-label="Club events"

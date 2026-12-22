@@ -12,7 +12,7 @@ export function LearningPath() {
   const cvRef = useRef(null);
   const [step, setStep] = useState(0);
   const stepRef = useRef(0);
-  useFrame(({ still }) => {
+  useFrame(cvRef, ({ still }) => {
     const S = sizeCanvas(cvRef.current);
     const sec = secRef.current;
     if (!S || !sec) return;

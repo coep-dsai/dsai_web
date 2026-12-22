@@ -6,7 +6,7 @@ import { SHAPE_EPOCHS, SHAPE_NAMES, shapeInput, shapeStrokes } from '../../ml/sh
 
 const EXAMPLES = ['Show a circle', 'Show a square', 'Show a triangle'];
 
-export function DrawShape({ getTrainer }) {
+export function DrawShape({ getTrainer, panelRef }) {
   const padRef = useRef(null);
   const viewRef = useRef(null);
   const pad = useRef({
@@ -105,12 +105,12 @@ export function DrawShape({ getTrainer }) {
     pad.current.fresh = true;
     classify();
   };
-  useFrame(({ still }) => {
+  useFrame(panelRef, ({ requestFrame }) => {
     const T = getTrainer();
     const S = pad.current;
     if (!T.done) {
-      if (still) T.trainAll();
-      else T.train(7);
+      T.train(6);
+      if (!T.done) requestFrame();
     }
     const cur = infoRef.current;
     if (cur.epoch !== T.epoch || cur.done !== T.done) {

@@ -130,7 +130,7 @@ export function Projects() {
     event.currentTarget.style.cursor = hit === -1 ? 'default' : 'pointer';
   }
 
-  useFrame(({ dt, clock }) => {
+  useFrame(cvRef, ({ dt, clock }) => {
     const S = sizeCanvas(cvRef.current);
     if (!S) return;
     const { ctx, w, h } = S;

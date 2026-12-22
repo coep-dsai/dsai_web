@@ -1,14 +1,41 @@
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, runnerImport } from 'vite';
 import react from '@vitejs/plugin-react';
+import { discoveryFiles } from './src/config/discovery.js';
 import { pages } from './src/config/pages.js';
 
-function pageHtml(template, page) {
+function pageHtml(template, page, content = '') {
   const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
   return template
     .replaceAll('__PAGE_TITLE__', escape(page.title))
     .replaceAll('__PAGE_DESCRIPTION__', escape(page.description))
-    .replaceAll('__PAGE_PATH__', page.path);
+    .replaceAll('__PAGE_PATH__', page.path)
+    .replace('<!--home-->', () => content);
+}
+
+// Serve the same discovery documents in development and in the static build.
+function discovery() {
+  let files;
+  return {
+    name: 'site-discovery',
+    configResolved(config) {
+      files = discoveryFiles(config.env.VITE_SITE_URL || 'https://coep-dsai.github.io/dsai_web/');
+    },
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = req.url.split('?')[0].slice(1);
+        if (!Object.hasOwn(files, path)) return next();
+        const type = path.endsWith('.json') ? 'application/json' : 'text/plain';
+        res.setHeader('Content-Type', type + '; charset=utf-8');
+        res.end(files[path]);
+      });
+    },
+    generateBundle() {
+      for (const [fileName, source] of Object.entries(files)) {
+        this.emitFile({ type: 'asset', fileName, source });
+      }
+    },
+  };
 }
 
 // GitHub Pages has no SPA rewrite rule. Give direct requests to each route
@@ -16,13 +43,18 @@ function pageHtml(template, page) {
 const staticRoutes = {
   name: 'static-routes',
   enforce: 'post',
-  transformIndexHtml(html, context) {
-    if (context.server) return pageHtml(html, pages.home);
+  async transformIndexHtml(html, context) {
+    if (!context.server) return;
+    const path = new URL(context.originalUrl || context.path, 'http://localhost').pathname;
+    if (path !== '/') return pageHtml(html, pages.home);
+    const { renderHome } = await context.server.ssrLoadModule('/src/prerender.jsx');
+    return pageHtml(html, pages.home, renderHome());
   },
-  generateBundle(_, bundle) {
+  async generateBundle(_, bundle) {
     const index = bundle['index.html'];
     const template = index.source;
-    index.source = pageHtml(template, pages.home);
+    const { module } = await runnerImport('./src/prerender.jsx', { configFile: false });
+    index.source = pageHtml(template, pages.home, module.renderHome());
     for (const page of Object.values(pages)) {
       if (!page.path) continue;
       this.emitFile({
@@ -36,7 +68,7 @@ const staticRoutes = {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss(), staticRoutes],
+  plugins: [react(), tailwindcss(), discovery(), staticRoutes],
   test: {
     environment: 'node',
     include: ['src/**/*.test.{js,jsx}'],

@@ -42,6 +42,7 @@ const TILES = [
 ];
 
 export function Fields() {
+  const sectionRef = useRef(null);
   const cvs = useRef([]);
   const viz = useRef(null);
   const vt = useRef(0);
@@ -66,7 +67,7 @@ export function Fields() {
       () => {},
     );
   }, []);
-  useFrame(({ dt, still }) => {
+  useFrame(sectionRef, ({ dt, still }) => {
     vt.current += dt;
     if (still && !settled.current) {
       settled.current = true;
@@ -81,7 +82,7 @@ export function Fields() {
     });
   });
   return (
-    <section id="learn" className="mx-auto max-w-7xl px-6 pt-35" aria-labelledby="learn-h">
+    <section ref={sectionRef} id="learn" className="mx-auto max-w-7xl px-6 pt-35" aria-labelledby="learn-h">
       <h2 id="learn-h" className="mb-3.5 text-section">
         Five fields, five live computations.
       </h2>

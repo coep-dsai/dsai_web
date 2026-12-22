@@ -33,7 +33,7 @@ export function Footer() {
           <div>
             <Link
               to="/#top"
-              aria-label="DSAI home"
+              aria-label="DS·AI home"
               className="inline-block bg-[radial-gradient(circle,#fff_1.7px,transparent_2px)] bg-size-[5px_5px] bg-clip-text font-display text-[96px] leading-[0.9] font-bold tracking-tight text-transparent phone:text-[68px] phone:bg-size-[4px_4px] phone:bg-[radial-gradient(circle,#fff_1.2px,transparent_1.6px)] forced-colors:text-white"
             >
               DS·AI

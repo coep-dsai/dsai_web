@@ -18,7 +18,7 @@ export const pages = {
   team: {
     path: 'team/',
     title: 'Team | DSAI COEP',
-    description: 'Meet the DSAI COEP community through an interactive view of its members and photos from club events since 2018.',
+    description: 'Find DSAI COEP students and faculty by name, role or year, explore the team map and browse club photos.',
   },
   blogs: {
     path: 'blogs/',

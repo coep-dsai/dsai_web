@@ -1,9 +1,27 @@
 import { useEffect, useRef } from 'react';
 import { subscribe } from '../lib/loop';
 
-/** Run `fn` on every frame of the shared animation loop. The latest `fn` is always used. */
-export function useFrame(fn) {
+/** Subscribe only while the canvas or its containing section is near the viewport. */
+export function useFrame(target, fn) {
   const ref = useRef(fn);
   ref.current = fn;
-  useEffect(() => subscribe((f) => ref.current(f)), []);
+  useEffect(() => {
+    const draw = (frame) => ref.current(frame);
+    if (!window.IntersectionObserver) return subscribe(draw);
+
+    let unsubscribe;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        unsubscribe ??= subscribe(draw);
+      } else {
+        unsubscribe?.();
+        unsubscribe = undefined;
+      }
+    }, { rootMargin: '200px 0px' });
+    observer.observe(target.current);
+    return () => {
+      observer.disconnect();
+      unsubscribe?.();
+    };
+  }, [target]);
 }

@@ -18,6 +18,7 @@ export function useHeroCanvas() {
   const trackRef = useRef(null);
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
+  const introRef = useRef(null);
   const S = useRef(null);
   const p = useRef(0);
   const ab = useRef({
@@ -34,20 +35,27 @@ export function useHeroCanvas() {
     S.current = {
       pts: buildPoints(),
       net: makeNet(HERO_SIZES, HERO_SEED),
-      lstep: 0.014,
+      elapsed: 0,
       mx: -9999,
       my: -9999,
     };
   useEffect(() => {
     const st = S.current;
-    const resample = () => {
-      const step = sampleLetters(st.pts);
-      if (step) st.lstep = step;
-    };
-    resample();
-    document.fonts?.load('700 200px "Chakra Petch"').then(resample, () => {});
+    // Sample only once the wordmark is needed. Invalidate a fallback sample
+    // if the visitor reaches the last phase before the font finishes loading.
+    document.fonts?.load('700 200px "Chakra Petch"').then(() => {
+      st.lstep = null;
+    }, () => {});
   }, []);
-  useFrame(({ dt, real, still }) => {
+  useFrame(canvasRef, ({ dt, real, still }) => {
+    const st = S.current;
+    // Limit idle drift to 24 fps, keeping interactions at display refresh rate.
+    st.elapsed += dt;
+    const idle = !still && window.scrollY === 0 && p.current < 0.04;
+    if (idle && !st.pointerMoved && st.elapsed < 1 / 24) return;
+    st.pointerMoved = false;
+    const elapsed = st.elapsed;
+    st.elapsed = 0;
     const target = progress(trackRef.current, stageRef.current);
     p.current = still ? 0.42 : p.current + (target - p.current) * Math.min(1, real * 5);
     const a = smooth((p.current - 0.04) / 0.3);
@@ -69,7 +77,11 @@ export function useHeroCanvas() {
     }
     const sz = sizeCanvas(canvasRef.current);
     if (!sz) return;
-    const { hoverInput } = drawHero(sz.ctx, sz.w, sz.h, S.current, dt, a, b, still);
+    if (b > 0 && !st.lstep) st.lstep = sampleLetters(st.pts) || 0.014;
+    // The compact intro is solid white down to the start of its gradient.
+    const intro = introRef.current;
+    const covered = idle && window.innerWidth <= 900 ? intro.offsetTop + intro.offsetHeight : 0;
+    const { hoverInput } = drawHero(sz.ctx, sz.w, sz.h, st, elapsed, a, b, still, covered);
     const cv = canvasRef.current;
     const cursor = hoverInput ? 'pointer' : 'crosshair';
     if (cv.style.cursor !== cursor) cv.style.cursor = cursor;
@@ -80,9 +92,11 @@ export function useHeroCanvas() {
     const r = cv.getBoundingClientRect();
     S.current.mx = e.clientX - r.left;
     S.current.my = e.clientY - r.top;
+    S.current.pointerMoved = true;
   }, []);
   const onPointerLeave = useCallback(() => {
     S.current.mx = -9999;
+    S.current.pointerMoved = true;
   }, []);
   const onClick = useCallback((e) => {
     const { a, b } = ab.current;
@@ -94,6 +108,7 @@ export function useHeroCanvas() {
     trackRef,
     stageRef,
     canvasRef,
+    introRef,
     phase,
     onPointerMove,
     onPointerLeave,

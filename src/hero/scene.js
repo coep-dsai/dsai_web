@@ -223,7 +223,31 @@ function drawColumnLabels(ctx, net, lay, sw) {
   });
 }
 
-export function drawHero(ctx, w, h, S, dt, a, b, still) {
+// Sweep along the longer axis so distant pairs never need a distance check.
+function drawConnections(ctx, points, radius, opacity, axis) {
+  const sorted = points.slice().sort((a, b) => a[axis] - b[axis]);
+  const limit = radius * radius;
+  for (let i = 0; i < sorted.length; i++) {
+    const p = sorted[i];
+    for (let j = i + 1; j < sorted.length; j++) {
+      const q = sorted[j];
+      if (q[axis] - p[axis] >= radius) break;
+      const dx = p[0] - q[0];
+      const dy = p[1] - q[1];
+      const squared = dx * dx + dy * dy;
+      if (squared >= limit) continue;
+      const alpha = (1 - Math.sqrt(squared) / radius) * opacity;
+      if (alpha <= 0.01) continue;
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.moveTo(p[0], p[1]);
+      ctx.lineTo(q[0], q[1]);
+      ctx.stroke();
+    }
+  }
+}
+
+export function drawHero(ctx, w, h, S, dt, a, b, still, covered = 0) {
   const { pts, net } = S;
   const lay = heroLayout(net, w, h);
   const nr = lay.r;
@@ -275,28 +299,15 @@ export function drawHero(ctx, w, h, S, dt, a, b, still) {
   });
   const noiseW = (1 - a) * (1 - b);
   // Shorter connections keep the same 440 particles legible on smaller screens.
-  const R = w < 900 ? Math.min(110, Math.sqrt(w * h) / 8) : Math.max(110, Math.min(160, w / 9));
+  const R = w < 900 ? Math.min(110, Math.sqrt(w * h) / 11) : Math.max(110, Math.min(160, w / 9));
   const R3 = (S.lstep || 0.014) * LW * 1.5;
   ctx.strokeStyle = '#0A0A0A';
   ctx.lineWidth = 0.8;
   if (noiseW > 0.01 || b > 0.01) {
-    for (let i = 0; i < P.length; i++)
-      for (let k = i + 1; k < P.length; k++) {
-        const dx = P[i][0] - P[k][0];
-        const dy = P[i][1] - P[k][1];
-        if (Math.abs(dx) > R || Math.abs(dy) > R) continue;
-        const d = Math.sqrt(dx * dx + dy * dy);
-        let al = 0;
-        if (d < R && noiseW > 0.01) al = (1 - d / R) * 0.4 * noiseW;
-        if (d < R3 && b > 0.01) al = Math.max(al, (1 - d / R3) * 0.7 * b);
-        if (al > 0.01) {
-          ctx.globalAlpha = al;
-          ctx.beginPath();
-          ctx.moveTo(P[i][0], P[i][1]);
-          ctx.lineTo(P[k][0], P[k][1]);
-          ctx.stroke();
-        }
-      }
+    const radius = noiseW > 0.01 ? R : R3;
+    // Include a margin for lines crossing the edge of the intro.
+    const visible = covered ? P.filter((q) => q[1] >= covered - radius) : P;
+    drawConnections(ctx, visible, radius, noiseW > 0.01 ? 0.4 * noiseW : 0.7 * b, w > h ? 0 : 1);
   }
   if (mx > -999 && noiseW + b > 0.05) {
     const cw = noiseW + b * 0.5;
@@ -369,6 +380,7 @@ export function drawHero(ctx, w, h, S, dt, a, b, still) {
   }
   ctx.fillStyle = '#0A0A0A';
   P.forEach((q, i) => {
+    if (q[1] + 3 < covered) return;
     let al = 0.85 * (1 - sw);
     if (pts[i].lx == null) al *= 1 - b;
     if (al < 0.02) return;

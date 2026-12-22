@@ -1,5 +1,6 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 @import "./fonts.css";
+@source "../../index.html";
 
 @theme {
   --font-display: 'Chakra Petch', 'Arial Black', sans-serif;

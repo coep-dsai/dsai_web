@@ -10,6 +10,7 @@ const TABS = [
 
 export function Playground() {
   const [tab, setTab] = useState('draw');
+  const drawPanel = useRef(null);
   const tabRefs = useRef([]);
   // The shape model lives here so its training survives switching tabs.
   const trainer = useRef(null);
@@ -60,13 +61,14 @@ export function Playground() {
           ))}
         </div>
         <div
+          ref={drawPanel}
           id="panel-draw"
           role="tabpanel"
           aria-labelledby="tab-draw"
           className="flex flex-wrap border-x border-b border-copy"
           hidden={tab !== 'draw'}
         >
-          <DrawShape getTrainer={getTrainer} />
+          <DrawShape panelRef={drawPanel} getTrainer={getTrainer} />
         </div>
         <div
           id="panel-build"

@@ -43,13 +43,22 @@ describe('forward passes return valid probabilities', () => {
   });
   it('shape model softmax sums to 1', () => {
     const t = new ShapeTrainer();
-    const { p, h } = t.fwd(t.test[0][0]);
+    const { p, h } = t.fwd(shapeInput(shapeStrokes(0, rng(1))));
     expect(h).toHaveLength(32);
     p.forEach((v) => expect(isProb(v)).toBe(true));
     expect(p[0] + p[1] + p[2]).toBeCloseTo(1, 9);
   });
 });
 describe('shape classifier', () => {
+  it('spreads example generation across training frames', () => {
+    const t = new ShapeTrainer();
+    expect(t.data).toHaveLength(0);
+    let time = 0;
+    t.train(10, () => time++);
+    expect(t.data.length).toBeGreaterThan(0);
+    expect(t.data.length).toBeLessThan(10);
+    expect(t.epoch).toBe(0);
+  });
   it('waits for an outline instead of guessing from a dot, straight line or two sides', () => {
     expect(shapeInput([])).toBeNull();
     expect(shapeInput([[[12, 30], [12, 30]]])).toBeNull();
@@ -94,9 +103,9 @@ describe('shape classifier', () => {
   });
   it('reaches at least 95% accuracy on the 150 held-out shapes', () => {
     const t = new ShapeTrainer();
+    t.trainAll(rng(123));
     expect(t.data).toHaveLength(900);
     expect(t.test).toHaveLength(150);
-    t.trainAll(rng(123));
     expect(t.epoch).toBe(12);
     expect(t.acc).toBeGreaterThanOrEqual(0.95);
   }, 30_000);

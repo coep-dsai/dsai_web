@@ -1,9 +1,8 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { routes } from './App';
-import './styles/tailwind.css';
 
 // The entry module lives in src/ locally and assets/ in the build.
 // Its parent directory is the site root, including on GitHub Pages.
@@ -16,8 +15,21 @@ for (const link of document.querySelectorAll('head link[href^="."]')) {
 
 const router = createBrowserRouter(routes, { basename });
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+const app = (
   <StrictMode>
     <RouterProvider router={router} />
-  </StrictMode>,
+  </StrictMode>
 );
+
+if (root.firstElementChild && location.pathname === basename) {
+  // Match the router's absolute paths before hydrating the portable homepage.
+  for (const attr of ['href', 'src']) {
+    for (const element of root.querySelectorAll(`[${attr}^="./"]`)) {
+      element.setAttribute(attr, basename + element.getAttribute(attr).slice(2));
+    }
+  }
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}

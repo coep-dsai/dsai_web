@@ -2,8 +2,6 @@ import { useEffect, useRef } from 'react';
 import { Link, Outlet, ScrollRestoration, useHref, useLocation, useMatches, useNavigationType } from 'react-router';
 import { pages } from './config/pages';
 import { About } from './components/About';
-import { Blogs } from './components/Blogs';
-import { Events } from './components/Events';
 import { Faq } from './components/Faq';
 import { Fields } from './components/Fields';
 import { Footer } from './components/Footer';
@@ -12,9 +10,7 @@ import { Hero } from './components/Hero';
 import { Join } from './components/Join';
 import { LearningPath } from './components/LearningPath';
 import { Playground } from './components/Playground';
-import { Projects } from './components/Projects';
 import { Stats } from './components/Stats';
-import { Team } from './components/Team';
 
 function Home() {
   return (
@@ -85,16 +81,38 @@ export function App() {
   );
 }
 
+function LoadingPage() {
+  const page = useMatches().at(-1).handle;
+  return <Header page={page} />;
+}
+
 export const routes = [
   {
     path: '/',
     Component: App,
+    HydrateFallback: LoadingPage,
     children: [
       { index: true, Component: Home, handle: pages.home },
-      { path: pages.events.path, Component: Events, handle: pages.events },
-      { path: pages.projects.path, Component: Projects, handle: pages.projects },
-      { path: pages.team.path, Component: Team, handle: pages.team },
-      { path: pages.blogs.path, Component: Blogs, handle: pages.blogs },
+      {
+        path: pages.events.path,
+        handle: pages.events,
+        lazy: async () => ({ Component: (await import('./components/Events')).Events }),
+      },
+      {
+        path: pages.projects.path,
+        handle: pages.projects,
+        lazy: async () => ({ Component: (await import('./components/Projects')).Projects }),
+      },
+      {
+        path: pages.team.path,
+        handle: pages.team,
+        lazy: async () => ({ Component: (await import('./components/Team')).Team }),
+      },
+      {
+        path: pages.blogs.path,
+        handle: pages.blogs,
+        lazy: async () => ({ Component: (await import('./components/Blogs')).Blogs }),
+      },
     ],
   },
 ];

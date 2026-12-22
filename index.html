@@ -10,6 +10,8 @@
     />
     <meta name="theme-color" content="#0A0A0A" />
     <link rel="canonical" href="%VITE_SITE_URL%__PAGE_PATH__" />
+    <link rel="ai-catalog" href="./.well-known/ai-catalog.json" />
+    <link rel="alternate" type="text/markdown" title="DSAI COEP site index" href="./llms.txt" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -18,6 +20,7 @@
     <!-- Self-hosted fonts: preload the two faces seen above the fold. -->
     <link rel="preload" href="/src/assets/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/assets/fonts/ibm-plex-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles/tailwind.css" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DSAI COEP" />
@@ -34,7 +37,7 @@
     <meta name="twitter:image" content="%VITE_SITE_URL%og-image.png" />
   </head>
   <body class="bg-white font-sans text-[17px] leading-[1.6] text-ink">
-    <div id="root" class="flex min-h-svh flex-col"></div>
+    <div id="root" class="flex min-h-svh flex-col"><!--home--></div>
     <noscript>
       <p class="p-6">
         DSAI, the data science and AI club of COEP Technological University, Pune. This page's demos need JavaScript.

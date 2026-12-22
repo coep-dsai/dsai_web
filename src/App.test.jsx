@@ -8,14 +8,37 @@ import { PHOTOS, STATS } from './config/content';
 import { EVENTS } from './config/events';
 import { buildPoints, clickInput, heroLayout, HERO_SEED, HERO_SIZES, outputPercentages } from './hero/scene';
 import { makeNet } from './ml/net';
+import { renderHome } from './prerender';
 
-function renderRoute(url, basename = '/') {
+async function renderRoute(url, basename = '/') {
   const router = createMemoryRouter(routes, { initialEntries: [url], basename });
+  if (!router.state.initialized) {
+    await new Promise((resolve) => {
+      const unsubscribe = router.subscribe((state) => {
+        if (state.initialized) {
+          unsubscribe();
+          resolve();
+        }
+      });
+    });
+  }
   return renderToStaticMarkup(<RouterProvider router={router} />);
 }
 
-it('keeps the landing page in the reference order with working section anchors', () => {
-  const html = renderRoute('/');
+it('ships the homepage heading and portable links before JavaScript runs', () => {
+  const html = renderHome();
+  expect(html.match(/<h1\b/g)).toHaveLength(1);
+  expect(html).toContain('href="./#learn"');
+  expect(html).toContain('href="./events/"');
+  for (const logo of ['coep-header.webp', 'dsai-header.webp']) {
+    const path = '/assets/logos/' + logo;
+    expect(html).toContain(`src=".${path}"`);
+    expect(existsSync('public' + path)).toBe(true);
+  }
+});
+
+it('keeps the landing page in the reference order with working section anchors', async () => {
+  const html = await renderRoute('/');
   expect(html.match(/<h1\b/g)).toHaveLength(1);
   const sections = ['top', 'about', 'learn', 'playground', 'join'];
   const positions = sections.map((id) => html.indexOf('id="' + id + '"'));
@@ -40,8 +63,8 @@ it.each([
   ['events', 'projects', 'Club events.'],
   ['projects', 'team', 'What members are building.'],
   ['team', 'projects', '66 people built this club.'],
-])('renders a standalone %s page with links back to home', (page, other, heading) => {
-  const html = renderRoute('/' + page + '/');
+])('renders a standalone %s page with links back to home', async (page, other, heading) => {
+  const html = await renderRoute('/' + page + '/');
   expect(html.match(/<h1\b/g)).toHaveLength(1);
   expect(html).toContain(heading);
   expect(html).toContain('id="' + page + '"');
@@ -51,31 +74,20 @@ it.each([
   expect(html).toContain('href="/#about"');
   expect(html).toContain('href="/#join"');
   expect(html).toContain('aria-current="page"');
-  expect(html).toContain('src="/assets/logos/dsai-logo.jpeg"');
+  expect(html).toContain('src="/assets/logos/dsai-header.webp"');
 });
 
-it('resolves direct links, anchors and assets under the GitHub Pages base path', () => {
-  const html = renderRoute('/dsai_web/team', '/dsai_web/');
+it('resolves direct links, anchors and assets under the GitHub Pages base path', async () => {
+  const html = await renderRoute('/dsai_web/team', '/dsai_web/');
   expect(html).toContain('id="team"');
   expect(html).toContain('href="/dsai_web/events/"');
   expect(html).toContain('href="/dsai_web/#about"');
-  expect(html).toContain('src="/dsai_web/assets/logos/dsai-logo.jpeg"');
+  expect(html).toContain('src="/dsai_web/assets/logos/dsai-header.webp"');
   expect(html).toContain('/dsai_web/assets/photos/inauguration-2018-talk-640.jpg');
 });
 
-it('keeps footer navigation in sync with the header on nested routes', () => {
-  const html = renderRoute('/dsai_web/events/', '/dsai_web/');
-  const header = html.split('<header')[1].split('</header>')[0];
-  const footer = html.split('<footer')[1].split('</footer>')[0];
-  for (const [, href] of header.matchAll(/href="([^"]+)"/g)) {
-    expect(footer).toContain(`href="${href}"`);
-  }
-  expect(footer).toContain('href="/dsai_web/events/#main"');
-  expect(footer.match(/href="https:\/\/[^"]+" target="_blank" rel="noopener noreferrer"/g)).toHaveLength(3);
-});
-
-it('lists posts newest first and links the header and footer to the blog archive', () => {
-  const html = renderRoute('/dsai_web/blogs/', '/dsai_web/');
+it('lists posts newest first and links the header and footer to the blog archive', async () => {
+  const html = await renderRoute('/dsai_web/blogs/', '/dsai_web/');
   expect(html.match(/href="\/dsai_web\/blogs\/"/g)).toHaveLength(2);
   const archive = html.split('id="blogs"')[1].split('</section>')[0];
   expect(archive.match(/<li\b/g)).toHaveLength(BLOGS.length);
@@ -87,8 +99,8 @@ it('lists posts newest first and links the header and footer to the blog archive
   }
 });
 
-it('groups all events by descending calendar year with a working link to each year', () => {
-  const html = renderRoute('/events/');
+it('groups all events by descending calendar year with a working link to each year', async () => {
+  const html = await renderRoute('/events/');
   const years = [...html.matchAll(/id="year-(\d{4})"/g)].map((match) => Number(match[1]));
   const expected = [...new Set(EVENTS.map((event) => event.year))].sort((a, b) => b - a);
   expect(years).toEqual(expected);

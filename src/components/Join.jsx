@@ -17,7 +17,7 @@ export function Join() {
     ids: [],
     t0: 0,
   });
-  useFrame(({ dt, clock, still }) => {
+  useFrame(cvRef, ({ dt, clock, still }) => {
     const S = sizeCanvas(cvRef.current);
     if (!S) return;
     const { ctx, w, h } = S;

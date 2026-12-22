@@ -1,4 +1,5 @@
 import { EVENTS } from './events';
+import { TEAM } from './team';
 
 // Adapted from the club's vision and mission at https://dsai-coep.netlify.app/
 export const VISION = [
@@ -28,7 +29,7 @@ export const STATS = [
     label: 'people counted across 9 sessions',
   },
   {
-    n: '66',
+    n: String(TEAM.length),
     label: 'students and faculty on the team lists',
   },
   {
