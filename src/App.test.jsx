@@ -6,6 +6,7 @@ import { routes } from './App';
 import { BLOGS } from './config/blogs';
 import { PHOTOS, STATS } from './config/content';
 import { EVENTS } from './config/events';
+import { TEAM } from './config/team';
 import { buildPoints, clickInput, heroLayout, HERO_SEED, HERO_SIZES, outputPercentages } from './hero/scene';
 import { makeNet } from './ml/net';
 import { renderHome } from './prerender';
@@ -62,7 +63,7 @@ it.each([
   ['blogs', 'events', 'Club blogs.'],
   ['events', 'projects', 'Club events.'],
   ['projects', 'team', 'What members are building.'],
-  ['team', 'projects', '66 people built this club.'],
+  ['team', 'projects', `${TEAM.length} people built this club.`],
 ])('renders a standalone %s page with links back to home', async (page, other, heading) => {
   const html = await renderRoute('/' + page + '/');
   expect(html.match(/<h1\b/g)).toHaveLength(1);
