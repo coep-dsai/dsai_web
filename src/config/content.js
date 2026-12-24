@@ -19,24 +19,27 @@ export const MISSION = {
   ],
 };
 
+
+
 export const STATS = [
   {
     n: String(EVENTS.length),
-    label: 'events since 2018',
+    label: 'documented events, 2018–2024',
   },
   {
-    n: '1,500',
-    label: 'people counted across 9 sessions',
+    n: '7',
+    label: 'years of documented club activity',
   },
   {
     n: String(TEAM.length),
-    label: 'students and faculty on the team lists',
+    label: 'historical students and faculty listed',
   },
   {
-    n: '19',
-    label: 'alumni, now working in the field',
+    n: '6',
+    label: 'articles in the club blog archive',
   },
 ];
+
 export const STEPS = [
   {
     t: 'Come to any session',
@@ -108,28 +111,34 @@ export const PROJECTS = [
     l: ['llm', 'gen', 'dl'],
   },
 ];
+
 export const FAQ = [
   {
     q: 'Do I need to know machine learning already?',
-    a: 'No. Sessions start from the basics, and plenty of members trained their first model at one.',
+    a: 'No. Sessions start from the basics, and beginners are welcome to learn and build their first machine learning models.',
   },
-  // TODO: the club to confirm which branches and years can join.
   {
     q: 'Can students from any branch join?',
-    a: '[The club to confirm: which branches and years can join.]',
-    todo: true,
+    a: 'Yes! Students from all engineering branches and departments at COEP are welcome to join the DSAI community.',
   },
-  // TODO: the club to confirm the membership fee, if any.
   {
     q: 'Does it cost anything?',
-    a: '[The club to confirm: membership fee, if any.]',
-    todo: true,
+    a: 'No. Joining the DSAI club is completely free.',
   },
   {
     q: 'How much time does it take?',
-    a: 'As much as you want. Come to one session, or join a project team for a semester.',
+    a: 'As much as you want. You can attend individual sessions or participate in project teams and club activities.',
   },
+
+
+{
+  q: 'How can I become an official DSAI member?',
+  a: 'Students from any branch can participate in the DSAI selection process. The selection includes a technical test followed by an interview. Selected candidates become official club members and receive access to the members-only WhatsApp group.',
+},
+
+
 ];
+
 /**
  * Club event photos. Captions come from the event headings on the old site's
  * events pages, where each photo was shown (not from guesswork).

@@ -1,9 +1,8 @@
+
 export const links = {
   github: 'https://github.com/coepdsai',
   linkedin: 'https://www.linkedin.com/company/dsaicoep/',
   instagram: 'https://www.instagram.com/dsai_coep/',
-  joinForm: '#join-form', // TODO: membership form
-  community: '#community', // TODO: community invitation
 };
 
 export const footerLinks = [
@@ -20,9 +19,12 @@ export const footerLinks = [
     href: links.instagram,
   },
 ];
+
 export const isExternal = (href) => /^https?:/.test(href);
 
-/** Open external links in a new tab, safely. */
+/**
+ * Open external links in a new tab, safely.
+ */
 export const ext = (href) =>
   isExternal(href)
     ? {
