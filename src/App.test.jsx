@@ -89,7 +89,7 @@ it('gives every project a complete brief that the list, graph and links can reac
     expect(GROUPS).toContain(project.group);
     expect(project.fields.length).toBeGreaterThan(0);
     expect(project.fields.every((field) => fields.includes(field))).toBe(true);
-    expect(project.steps).toHaveLength(4);
+    expect(project.summary && project.problem && project.stack).toBeTruthy();
   }
   for (const { repo = '' } of [...PROJECTS, ...OTHER_REPOS]) {
     expect(html).toContain(`href="https://github.com/coep-dsai/${repo}"`);

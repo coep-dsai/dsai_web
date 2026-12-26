@@ -36,7 +36,7 @@ To add an event, copy one entry in `src/config/events.js` and update its numeric
 
 To add a blog post, copy an entry in `src/config/blogs.js` and set its title, author, publication date (`YYYY-MM-DD`) and full article URL. Reuse an existing cover or omit it for the default network illustration. Posts sort automatically, newest first. The initial six articles come from the [club archive](https://coepdsai.github.io/).
 
-To add a project, copy an entry in `src/config/projects.js` and give it a unique `id`, which is also its link, for example `/projects/#exam-seat-finder`. Its `group` must appear in `GROUPS`, its `fields` in `DOMAINS`, and it needs four `steps`. Set `repo` to its repository name under [coep-dsai](https://github.com/coep-dsai); without one, the project links to the club's GitHub page. If the new project crowds the graph, change `SEED` in `src/components/projects/graph.js`.
+To add a project, copy an entry in `src/config/projects.js` and give it a unique `id`, which is also its link, for example `/projects/#exam-seat-finder`. Its `group` must appear in `GROUPS` and its `fields` in `DOMAINS`. Set `repo` to its repository name under [coep-dsai](https://github.com/coep-dsai); without one, the project links to the club's GitHub page. If the new project crowds the graph, change `SEED` in `src/components/projects/graph.js`.
 
 Each section has a JSX component under `src/components/`.
 

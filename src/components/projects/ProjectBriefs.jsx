@@ -3,31 +3,6 @@ import { useLocation } from 'react-router';
 import { GROUPS, PROJECTS, TARGET } from '../../config/projects';
 import { fieldNames, RepoLink } from './shared';
 
-function Steps({ steps }) {
-  return (
-    <ol className="grid grid-cols-4 phone:grid-cols-1">
-      {steps.map((step, i) => {
-        const last = i === steps.length - 1;
-        return (
-          <li key={step} className="relative pt-6.5 pr-5.5 text-[15px] leading-snug phone:pt-0 phone:pr-0 phone:pb-5.5 phone:pl-7.5">
-            <span
-              aria-hidden="true"
-              className={`absolute top-0 left-0 size-3.25 bg-ink phone:top-1 ${last ? 'outline-2 outline-offset-3 outline-ink' : ''}`}
-            />
-            {!last && (
-              <span
-                aria-hidden="true"
-                className="absolute top-1.5 right-2 left-5 border-t-2 border-dashed border-ink phone:top-5.5 phone:right-auto phone:bottom-0.5 phone:left-1.5 phone:border-t-0 phone:border-l-2"
-              />
-            )}
-            {step}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 function Fact({ label, children }) {
   return (
     <div>
@@ -38,8 +13,7 @@ function Fact({ label, children }) {
 }
 
 function Brief({ project, open }) {
-  const { id, title, summary, problem, steps, features, stack } = project;
-  const heading = 'mb-2 font-semibold';
+  const { id, title, summary, problem, stack } = project;
   return (
     <details id={id} open={open} className="group scroll-mt-3 border-b border-line">
       <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] gap-x-5 py-5 [&::-webkit-details-marker]:hidden">
@@ -57,35 +31,19 @@ function Brief({ project, open }) {
         </svg>
         <p className="col-start-1 mt-1 text-copy">{summary}</p>
       </summary>
-      <div className="grid gap-7.5 pt-1.5 pb-8.5">
+      <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-x-12 gap-y-7 pt-1.5 pb-8.5 phone:grid-cols-1">
         <div>
-          <h5 className={heading}>The problem</h5>
+          <h5 className="mb-2 font-semibold">The problem</h5>
           <p className="max-w-[66ch] text-lg leading-normal phone:text-[17px]">{problem}</p>
         </div>
-        <div>
-          <h5 className={heading}>How it will work</h5>
-          <Steps steps={steps} />
-        </div>
-        <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-x-12 gap-y-7 phone:grid-cols-1">
-          <div>
-            <h5 className={heading}>Main features</h5>
-            <ul>
-              {features.map((feature) => (
-                <li key={feature} className="border-b border-line py-2.25 leading-snug first:pt-0">
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <dl className="grid content-start gap-3.5">
-            <Fact label="Target">{TARGET}</Fact>
-            <Fact label="Fields">{fieldNames(project)}</Fact>
-            <Fact label="Planned stack">{stack}</Fact>
-            <Fact label="Code">
-              <RepoLink project={project} />
-            </Fact>
-          </dl>
-        </div>
+        <dl className="grid content-start gap-3.5">
+          <Fact label="Target">{TARGET}</Fact>
+          <Fact label="Fields">{fieldNames(project)}</Fact>
+          <Fact label="Planned stack">{stack}</Fact>
+          <Fact label="Code">
+            <RepoLink project={project} />
+          </Fact>
+        </dl>
       </div>
     </details>
   );
@@ -109,7 +67,7 @@ export function ProjectBriefs() {
         Project briefs
       </h2>
       <p className="mt-2.5 mb-9 max-w-[64ch] text-copy">
-        The problem each team is working on, how the finished project should work, and what they plan to build it with.
+        The problem each team is working on and what they plan to build it with.
       </p>
       {GROUPS.map((group) => (
         <section
