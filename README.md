@@ -21,7 +21,8 @@ This is a single-page application. React Router renders the homepage, `/events/`
 | --- | --- |
 | Routes and homepage section order | `src/App.jsx` |
 | Header links and hero introduction | `src/components/Header.jsx`, `src/components/Hero.jsx` |
-| Vision, mission, numbers, learning steps, projects, FAQ and photo captions | `src/config/content.js` |
+| Vision, mission, numbers, learning steps, FAQ and photo captions | `src/config/content.js` |
+| Projects, their fields and other club repositories | `src/config/projects.js` |
 | Event archive and homepage event count | `src/config/events.js` |
 | Blog posts and illustrations | `src/config/blogs.js`, `src/components/BlogCover.jsx` |
 | Social links, membership form and group invite | `src/config/links.js` |
@@ -35,7 +36,9 @@ To add an event, copy one entry in `src/config/events.js` and update its numeric
 
 To add a blog post, copy an entry in `src/config/blogs.js` and set its title, author, publication date (`YYYY-MM-DD`) and full article URL. Reuse an existing cover or omit it for the default network illustration. Posts sort automatically, newest first. The initial six articles come from the [club archive](https://coepdsai.github.io/).
 
-Each section has a JSX component under `src/components/`. To change a project description, find its name in `src/config/content.js` and edit the corresponding `d` field. The graph reads the project's field IDs from `l`. These IDs must appear in `DOMAINS`.
+To add a project, copy an entry in `src/config/projects.js` and give it a unique `id`, which is also its link, for example `/projects/#exam-seat-finder`. Its `group` must appear in `GROUPS` and its `fields` in `DOMAINS`. Set `repo` to its repository name under [coep-dsai](https://github.com/coep-dsai); without one, the project links to the club's GitHub page. If the new project crowds the graph, change `SEED` in `src/components/projects/graph.js`.
+
+Each section has a JSX component under `src/components/`.
 
 The three hero phases live in `src/hero/`. The models and five field demos are in `src/ml/`. Use `useFrame(targetRef, draw)` from `src/hooks/useFrame.js` to run an animation near the viewport. Pass a ref to the canvas or its containing section. Use `sizeCanvas` from `src/lib/canvas.js` to skip individual offscreen canvases. The shared clock in `src/lib/loop.js` handles reduced motion.
 
@@ -62,4 +65,4 @@ The build writes to `dist/`. Set `VITE_SITE_URL` to the published URL with its t
 
 The build uses the same URL for `llms.txt` and `.well-known/ai-catalog.json`. Include the hidden `.well-known/` directory when publishing. Each page links to the project’s catalog. Lighthouse requests `/llms.txt` and `/robots.txt` at the domain root, even when the site lives under `/dsai_web/`. On a shared domain, the root site controls those two responses. Include the club links in the root index and keep any existing site-wide crawler rules.
 
-Before publishing, fill in the membership form and community invite links, confirm eligible branches and years and the membership fee, and get project leads to approve all five summaries. The photo captions are complete.
+Before publishing, fill in the membership form and community invite links, confirm eligible branches and years and the membership fee, and get project leads to approve their entries in `src/config/projects.js`. The photo captions are complete.
