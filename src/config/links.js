@@ -1,8 +1,8 @@
-
 export const links = {
   github: 'https://github.com/coepdsai',
   linkedin: 'https://www.linkedin.com/company/dsaicoep/',
   instagram: 'https://www.instagram.com/dsai_coep/',
+  whatsapp: 'https://chat.whatsapp.com/Jwsx7vPFeKeCEZxiG70CGr',
 };
 
 export const footerLinks = [
@@ -17,6 +17,10 @@ export const footerLinks = [
   {
     label: 'Instagram',
     href: links.instagram,
+  },
+  {
+    label: 'WhatsApp Community',
+    href: links.whatsapp,
   },
 ];
 
