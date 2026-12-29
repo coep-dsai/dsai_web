@@ -84,19 +84,26 @@ function Directory({ root, selected }) {
     ),
   ).sort((a, b) => {
     const is2026 = (m) => Object.values(m.roles).some((dates) => dates.includes(2026));
-    const head = (m) => Object.keys(m.roles).some((role) =>
-      role === 'Core Team (Heads)' || role === 'Ex-Core (Previous Heads)',
-    );
-    const academicGroup = (m) => {
-      if (!is2026(m)) return 5;
-      if (head(m)) return 0;
-      if (m.academicYear === 'BTech') return 1;
-      if (m.academicYear === 'TY') return 2;
-      if (m.academicYear === 'SY' || m.academicYear === 'SYMTech') return 3;
-      if (m.academicYear === 'FY' || m.academicYear === 'FYMTech') return 4;
-      return 5;
+    const headRoles = new Set([
+      'Core Team (Heads)', 'Ex-Core (Previous Heads)',
+      'Accounts Head', 'Finance Head', 'Outreach Head', 'Research Head',
+      'Technical Head', 'Club Secretary',
+    ]);
+    const head = (m) => Object.keys(m.roles).some((role) => headRoles.has(role));
+    const rank = (m) => {
+      if (m.name === 'Om Kulkarni') return 0;
+      if (head(m)) return 1;
+      if (m.name === 'Dr. Y. V. Haribhakta') return 2;
+      if (m.name === 'Trishna Ugale') return 2;
+      if (!is2026(m)) return 8;
+      if (m.academicYear === 'BTech') return 3;
+      if (m.academicYear === 'TY') return 4;
+      if (m.academicYear === 'FYMTech' || m.academicYear === 'SYMTech') return 5;
+      if (m.academicYear === 'SY') return 6;
+      if (m.academicYear === 'FY') return 7;
+      return 7;
     };
-    return academicGroup(a) - academicGroup(b);
+    return rank(a) - rank(b);
   });
 
   return (
