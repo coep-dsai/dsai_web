@@ -64,7 +64,7 @@ export function BlogArticle() {
       {/* Back navigation */}
       <Link
         to="/blogs/"
-        className="mb-10 inline-flex items-center gap-2 text-sm text-muted hover:text-ink"
+        className="mb-10 inline-flex items-center gap-2 border border-ink px-4 py-2 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         <span aria-hidden="true">←</span>
         All blogs
