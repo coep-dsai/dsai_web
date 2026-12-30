@@ -102,16 +102,6 @@ export function Events() {
           <p className="max-w-[46ch] text-copy">
             Explore our workshops, talks and hackathons by year. Each dot represents one event, arranged from newest to oldest.
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-5 font-mono text-[12px] text-muted" aria-label="Timeline marker legend">
-            <span className="inline-flex items-center gap-2">
-              <span className="size-2.5 rounded-full bg-ink" aria-hidden="true" />
-              Dated in report
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="size-2.5 rounded-full border-2 border-ink bg-white" aria-hidden="true" />
-              Year only
-            </span>
-          </div>
         </div>
         <nav className="grid grid-cols-[repeat(auto-fit,minmax(38px,1fr))]" aria-label="Jump to year">
           {archive.map(({ year, events }) => (
@@ -123,14 +113,7 @@ export function Events() {
             >
               <span className="grid gap-1.25" aria-hidden="true">
                 {events.map((event) => (
-                  <span
-                    key={event.title}
-                    className={
-                      event.date
-                        ? 'size-3 rounded-full bg-current'
-                        : 'size-3 rounded-full border-2 border-current bg-transparent'
-                    }
-                  />
+                  <span key={event.title} className="size-3 rounded-full bg-current" />
                 ))}
               </span>
               {year}
@@ -170,11 +153,7 @@ export function Events() {
                   {/* Individual timeline dot/marker */}
                   <span
                     aria-hidden="true"
-                    className={
-                      hasDate
-                        ? 'absolute top-[37px] left-[8px] size-3 -translate-x-1/2 rounded-full bg-ink ring-4 ring-white compact:top-[25px]'
-                        : 'absolute top-[37px] left-[8px] size-3 -translate-x-1/2 rounded-full border-2 border-ink bg-white ring-4 ring-white compact:top-[25px]'
-                    }
+                    className="absolute top-[37px] left-[8px] size-3 -translate-x-1/2 rounded-full bg-ink ring-4 ring-white compact:top-[25px]"
                   />
                   {/* Hide trailing vertical line segment cleanly on very last item only if desired — keep continuous rail per year */}
                   <div className="min-w-0 pt-0.5 font-mono text-[13px] font-medium tracking-[0.04em] text-muted compact:flex compact:flex-wrap compact:items-baseline compact:gap-x-4 compact:gap-y-1">
@@ -227,44 +206,57 @@ export function Events() {
                       </div>
                     )}
 
-                    {event.photos?.length > 0 && (
-                      <div
-                        className="mt-6 grid grid-cols-2 gap-3.5 phone:grid-cols-1"
-                        aria-label={'Photographs from ' + event.title}
-                      >
-                        {event.photos.map((photo, photoIdx) => {
-                          const wide = isPanoramic(photo) || (event.photos.length === 1);
-                          return (
-                            <figure
-                              key={photo.src}
-                              className={wide ? 'col-span-2 phone:col-span-1' : ''}
-                            >
-                              <button
-                                type="button"
-                                onClick={() => setLightbox({ photos: event.photos, index: photoIdx })}
-                                aria-label={'Enlarge photograph: ' + (photo.caption || photo.alt)}
-                                className="group block w-full cursor-pointer overflow-hidden border border-line bg-tint text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                              >
-                                <img
-                                  src={root + photo.src.slice(1)}
-                                  width={photo.w}
-                                  height={photo.h}
-                                  alt={photo.alt}
-                                  loading="lazy"
-                                  decoding="async"
-                                  className="block h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
-                                />
-                              </button>
-                              {photo.caption && (
-                                <figcaption className="mt-1.5 font-mono text-[11px] leading-[1.4] text-muted">
-                                  {photo.caption}
-                                </figcaption>
-                              )}
-                            </figure>
-                          );
-                        })}
-                      </div>
-                    )}
+                    {event.photos?.length > 0 && (() => {
+                      const allPortrait =
+                        event.photos.length === 3 &&
+                        event.photos.every((photo) => photo.h > photo.w);
+                      const singlePortrait =
+                        event.photos.length === 1 &&
+                        event.photos[0].h > event.photos[0].w;
+                      return (
+                        <div
+                          className={
+                            allPortrait
+                              ? 'mt-6 grid grid-cols-3 gap-3.5 compact:grid-cols-2 phone:grid-cols-1'
+                              : 'mt-6 grid grid-cols-2 gap-3.5 phone:grid-cols-1'
+                          }
+                          aria-label={'Photographs from ' + event.title}
+                        >
+                          {event.photos.map((photo, photoIdx) => {
+                            const wide =
+                              !singlePortrait &&
+                              (isPanoramic(photo) ||
+                                event.photos.length === 1 ||
+                                (event.photos.length === 3 && !allPortrait && photoIdx === 0));
+                            const figClass = singlePortrait
+                              ? 'col-span-2 max-w-sm phone:col-span-1 phone:max-w-full'
+                              : wide
+                                ? 'col-span-2 phone:col-span-1'
+                                : '';
+                            return (
+                              <figure key={photo.src} className={figClass}>
+                                <button
+                                  type="button"
+                                  onClick={() => setLightbox({ photos: event.photos, index: photoIdx })}
+                                  aria-label={'Enlarge photograph: ' + (photo.caption || photo.alt)}
+                                  className="group block w-full cursor-pointer overflow-hidden border border-line bg-tint text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                                >
+                                  <img
+                                    src={root + photo.src.slice(1)}
+                                    width={photo.w}
+                                    height={photo.h}
+                                    alt={photo.alt}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="block h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                                  />
+                                </button>
+                              </figure>
+                            );
+                          })}
+                        </div>
+                      );
+                    })()}
                   </div>
                 </li>
               );

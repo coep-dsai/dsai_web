@@ -1,8 +1,270 @@
-// Event archive compiled from the club's original event reports and the
-// reference archive at https://dsai-web-redesign.vercel.app/events/.
+// Event archive compiled from the club's original event reports, the
+// reference archive at https://dsai-web-redesign.vercel.app/events/, and the
+// 2025–26 and 2026–27 annual club reports.
 // Events are grouped by the calendar year in which they took place, even when
 // a report appeared on the previous academic year's page.
 export const EVENTS = [
+  {
+    year: 2026,
+    date: '1–27 Dec 2026',
+    type: 'Community partnership',
+    title: 'Hack the Flame 2.0 — Community Partnership',
+    summary:
+      'In partnership with Ignite Room, the DSAI Club topped the national community partner leaderboard with 101 verified student registrations, earning an invitation to host an offline HackArena 2027 campus round at COEP.',
+    details: [
+      'Through a national community partnership with Ignite Room for the Hack the Flame 2.0 online hackathon (live on 26 and 27 December), the DSAI Club led campus outreach across COEP during the 1–27 December 2026 partnership period.',
+      'The club achieved the #1 Community Partner ranking on the national leaderboard with 101 verified student registrations. As a result of this recognition, COEP DSAI received an invitation to host an offline HackArena 2027 campus round at COEP in 2027.',
+    ],
+    photos: [
+      {
+        src: '/assets/events/2026-hack-the-flame-poster.png',
+        w: 1280,
+        h: 1600,
+        alt: 'Official Ignite Room Hack the Flame 2.0 partnership poster featuring the COEP DSAI Club as Community Partner',
+        caption: 'Official Hack the Flame 2.0 community partnership poster',
+      },
+    ],
+  },
+  {
+    year: 2026,
+    date: '19 Dec 2026',
+    venue: 'FlytBase Labs, Pune',
+    type: 'Industry visit',
+    title: 'FlytBase Labs Industry Visit & Technical Workshop',
+    summary:
+      'Seven DSAI members attended an invited industry-oriented technical session at FlytBase Labs in Pune exploring Physical AI, autonomous drones and drone automation engineering.',
+    details: [
+      'Seven members of the DSAI Club visited FlytBase Labs in Pune on 19 December 2026 for an invited industry-oriented technical workshop focused on Physical AI and autonomous drone engineering.',
+      'The session offered practical exposure to how robotics, perception and automation systems are engineered for real-world drone deployments, giving club members direct interaction with practitioners working in the field.',
+    ],
+    photos: [
+      {
+        src: '/assets/events/2026-flytbase-visit-group.jpeg',
+        w: 1600,
+        h: 901,
+        alt: 'DSAI Club members posing beneath the FlytBase logo during the industry visit in Pune',
+        caption: 'DSAI members at FlytBase Labs, Pune',
+      },
+      {
+        src: '/assets/events/2026-flytbase-visit-session.jpeg',
+        w: 1600,
+        h: 901,
+        alt: 'Speaker presenting a slide titled Robotics and its GPT 3 Moment during the technical session at FlytBase Labs',
+        caption: 'Technical session on Physical AI and robotics',
+      },
+      {
+        src: '/assets/events/2026-flytbase-visit-lab.jpeg',
+        w: 1600,
+        h: 901,
+        alt: 'FlytBase Labs workspace featuring a wall mural reading Crafting the magical evolution of drone autonomy',
+        caption: 'Inside the FlytBase Labs engineering workspace',
+      },
+    ],
+  },
+  {
+    year: 2026,
+    date: '3–4 Oct 2026',
+    venue: 'COEP Tech (MindSpark ’26)',
+    type: 'Competition',
+    title: 'Neural Nexus — Flagship AI Competition',
+    summary:
+      'Co-hosted with MindSpark ’26 and sponsored by T-Systems, Neural Nexus drew 500+ participants across 300+ teams to compete across Neural Sprint and Agent Nexus for an ₹18,000 prize pool.',
+    details: [
+      'Co-hosted with MindSpark ’26 and sponsored by T-Systems, Neural Nexus was a two-day flagship inter-college AI competition that brought together 500+ participants from 300+ teams, culminating in 21 finalist teams.',
+      'The competition featured two distinct components—Neural Sprint and Agent Nexus (including an algorithmic forecasting and live allocation challenge)—scored through a custom-built automated evaluation system. Winners competed for a total prize pool of ₹18,000.',
+    ],
+    photos: [
+      {
+        src: '/assets/events/2026-neural-nexus-round1.jpeg',
+        w: 1280,
+        h: 720,
+        alt: 'Students packed inside a COEP classroom during Round 1 of Neural Nexus',
+        caption: 'Round 1 (Neural Sprint) competition hall',
+      },
+      {
+        src: '/assets/events/2026-neural-nexus-round2.jpeg',
+        w: 1280,
+        h: 720,
+        alt: 'Finalists coding on laptops during Round 2: The Agent Nexus beneath a projected DS-AI, T-Systems and MindSpark banner',
+        caption: 'Round 2 (Agent Nexus) live challenge',
+      },
+      {
+        src: '/assets/events/2026-neural-nexus-banner.jpeg',
+        w: 1280,
+        h: 960,
+        alt: 'Organising team members holding the Neural Nexus banner inside a COEP classroom',
+        caption: 'Organising team with the Neural Nexus banner',
+      },
+    ],
+  },
+  {
+    year: 2026,
+    date: '8 Aug 2026',
+    venue: 'Bengaluru',
+    type: 'National recognition',
+    title: 'AMD AI Engage 2026 & AMD AI Dev Day',
+    summary:
+      'DSAI members Om Kulkarni and Ved Bajaj represented COEP among the Top 100 national selectees of AMD AI Engage 2026, attending AMD AI Dev Day in Bengaluru with exposure to ROCm, reinforcement learning, kernel optimization and robotics.',
+    details: [
+      'In this national-level external program organized by AMD (with Analytics India Magazine), two COEP DSAI Club members—Om Kulkarni and Ved Bajaj—were selected among the Top 100 participants nationwide in AMD AI Engage 2026.',
+      'Representing COEP at AMD AI Dev Day in Bengaluru on 8 August 2026, they attended technical keynotes and developer sessions spanning ROCm, reinforcement learning (including scaling RL for LLMs), GPU kernel optimization, and robotics and physical AI.',
+    ],
+    photos: [
+      {
+        src: '/assets/events/2026-amd-devday-sessions.jpeg',
+        w: 899,
+        h: 1599,
+        alt: 'Collage of AMD AI Dev Day Bengaluru technical sessions on Open AI, Scaling RL for LLMs, Shared Autonomy with PyTorch and AI Models at AMD India',
+        caption: 'Technical sessions at AMD AI Dev Day India 2026',
+      },
+      {
+        src: '/assets/events/2026-amd-devday-venue.jpeg',
+        w: 720,
+        h: 1280,
+        alt: 'Collage showing the AMD AI Dev Day Bengaluru conference hall, main stage and the AMD AI Developer Program portal on a laptop',
+        caption: 'AMD AI Dev Day hall and developer program setup',
+      },
+      {
+        src: '/assets/events/2026-amd-devday-reps.jpeg',
+        w: 900,
+        h: 1600,
+        alt: 'Collage of COEP DSAI representatives Om Kulkarni and Ved Bajaj with attendees beneath the AMD AI Dev Day India 2026 banner and main stage',
+        caption: 'COEP representatives at AMD AI Dev Day, Bengaluru',
+      },
+    ],
+  },
+  {
+    year: 2026,
+    date: '19 Apr 2026',
+    venue: 'COEP Tech',
+    type: 'Competition',
+    title: 'COEP LLM/SLM Contest',
+    summary:
+      'Co-hosted with the Software Development Society (SDS), the contest drew approximately 60 teams (150 students) and 12 finalist squads competing on LLM/SLM benchmarking and applied GenAI problem statements; a DSAI member won first prize.',
+    details: [
+      'Co-hosted with the Software Development Society (SDS), the COEP LLM/SLM Contest engaged approximately 60 teams (~150 students), with 12 finalist teams advancing to present their work before judges.',
+      'Supporting contest materials covered cross-disciplinary and branch-specific LLM benchmarking (technical Q&A, code generation and debugging, documentation, and reasoning) alongside structured real-world problem discovery and GenAI proposals—including finalist solutions such as a Qwen2.5-Coder–based SSH honeypot decoy and claim-verification pipelines. The top three teams were awarded, and one DSAI member secured first prize.',
+    ],
+    photos: [
+      {
+        src: '/assets/events/2026-llm-slm-contest-pitch.jpeg',
+        w: 1600,
+        h: 1200,
+        alt: 'Two students presenting an SLM-based SSH honeypot problem statement to judges during the COEP LLM/SLM Contest finals',
+        caption: 'Finalist team presenting an SLM-based SSH honeypot proposal',
+      },
+      {
+        src: '/assets/events/2026-llm-slm-contest-hall.jpeg',
+        w: 1600,
+        h: 901,
+        alt: 'Wide classroom view of finalists presenting their technical pipeline before faculty judges and attendees',
+        caption: 'Finalist pitch session before the judging panel',
+      },
+      {
+        src: '/assets/events/2026-llm-slm-contest-demo.jpeg',
+        w: 1600,
+        h: 901,
+        alt: 'Team members walking judges through inputs, outputs and consensus scoring for an LLM-based claim-verification system',
+        caption: 'LLM evaluation and consensus-scoring demonstration',
+      },
+    ],
+  },
+  {
+    year: 2026,
+    date: '13 Feb 2026',
+    time: '4:30 PM',
+    venue: 'Mini Auditorium, Academic Complex',
+    type: 'Guest lecture',
+    title: 'Expert Talk: Perspectives on AI in the Real World',
+    summary:
+      'Rudra Duraikkannu, Principal Program Manager at Microsoft (Seattle), addressed 60+ students on deploying AI inside large-scale operational systems, emphasizing systems thinking, trade-offs, judgment and ownership.',
+    details: [
+      'Organised in association with the Department of Computer Science and Engineering and the Institution’s Innovation Council, the club hosted Rudra Duraikkannu—Principal Program Manager in Microsoft’s Cloud Supply Chain organization in Seattle, supporting global Azure cloud infrastructure—for an expert talk attended by 60+ students.',
+      'Drawing on over 30 years across enterprise systems, physical supply chains and cloud infrastructure, he discussed what happens beyond model demos when deploying AI in mission-critical operational environments, highlighting systems thinking, engineering trade-offs, judgment and ownership.',
+    ],
+    photos: [
+      {
+        src: '/assets/events/2026-rudra-talk-stage.jpeg',
+        w: 1600,
+        h: 901,
+        alt: 'Rudra Duraikkannu presenting Engineering, AI, and Future of Work slides at the Mini Auditorium podium',
+        caption: 'Rudra Duraikkannu speaking in the Mini Auditorium',
+      },
+      {
+        src: '/assets/events/2026-rudra-talk-audience.jpeg',
+        w: 1280,
+        h: 720,
+        alt: 'Wide view of students seated in the Mini Auditorium during the Q&A session with Rudra Duraikkannu',
+        caption: 'Interactive Q&A with students in the Mini Auditorium',
+      },
+      {
+        src: '/assets/events/2026-rudra-talk-panel.jpeg',
+        w: 1600,
+        h: 901,
+        alt: 'Faculty Advisor Dr. Yashodhara Haribhakta, Rudra Duraikkannu and faculty seated on the dais during the opening remarks',
+        caption: 'Opening remarks at the Mini Auditorium dais',
+      },
+    ],
+  },
+  {
+    year: 2025,
+    date: '22 Nov 2025',
+    venue: 'Mini Auditorium',
+    type: 'Workshop',
+    title: 'Technical Session: Deep Dive into LLMs & SLMs',
+    summary:
+      'Chandan Prakash and Pavan Chittimalli of TCS Research led a session for 60+ students on Large and Small Language Models and real-world Generative AI applications in the lead-up to the co-hosted LLM/SLM contest.',
+    details: [
+      'Conducted in connection with the co-hosted COEP LLM/SLM Contest (alongside the Department of Computer Science and Engineering and SDS), this technical session featured Chandan Prakash and Pavan Chittimalli from TCS Research and was attended by 60+ students.',
+      'The speakers covered Large Language Models (LLMs), Small Language Models (SLMs) and real-world Generative AI applications, pairing practical industry insights with hands-on interaction to prepare students for building and evaluating language-model solutions in a competitive setting.',
+    ],
+    photos: [
+      {
+        src: '/assets/events/2025-tcs-llm-slm-poster.jpeg',
+        w: 1131,
+        h: 1600,
+        alt: 'Official poster for the Deep-Dive into GenAI and Small/Large Language Models talk by experts from TCS Research, introducing the co-hosted LLM/SLM Contest',
+        caption: 'Official poster for the TCS Research LLM/SLM session',
+      },
+    ],
+  },
+  {
+    year: 2025,
+    date: '8 Oct 2025',
+    time: '5:30 PM',
+    venue: 'Seminar Hall, ENTC Extension',
+    type: 'Guest lecture',
+    title: 'Guest Lecture: Computational Neuroscience & Brain-Inspired AI',
+    summary:
+      'Dr. Saurabh Gandhi of BITS Pilani spoke to 70+ attendees on computational neuroscience, brain activity mapping, brain-inspired AI and interdisciplinary research opportunities.',
+    details: [
+      'The club hosted Dr. Saurabh Gandhi—Professor at BITS Pilani (B.Sc. in Physics, IIT Bombay; Ph.D. research at MIT)—for a guest lecture titled “Exploring the Brain: Computational Neuroscience and Brain-Inspired AI”, attended by 70+ students and faculty.',
+      'The talk examined fundamentals of computational neuroscience, brain activity mapping and how biological principles inform modern AI models, highlighting interdisciplinary research opportunities at the intersection of neuroscience and engineering. An interactive Q&A followed on career paths, brain-modelling techniques and emerging research ideas.',
+    ],
+    photos: [
+      {
+        src: '/assets/events/2025-saurabh-gandhi-speaker.jpeg',
+        w: 1280,
+        h: 720,
+        alt: 'Dr. Saurabh Gandhi presenting a slide titled The brain as a substrate for cognition during the guest lecture',
+        caption: 'Dr. Saurabh Gandhi presenting at ENTC Extension Seminar Hall',
+      },
+      {
+        src: '/assets/events/2025-saurabh-gandhi-audience.jpeg',
+        w: 1280,
+        h: 720,
+        alt: 'Wide view of students and faculty listening to Dr. Saurabh Gandhi in the seminar hall',
+        caption: 'Audience during the brain-inspired AI lecture',
+      },
+      {
+        src: '/assets/events/2025-saurabh-gandhi-poster.jpeg',
+        w: 1600,
+        h: 1600,
+        alt: 'Official lecture poster for Dr. Saurabh Gandhi’s talk on Natural and Artificial Intelligence on 8 October at 5:30 PM in the ENTC Extension Seminar Hall',
+        caption: 'Official guest lecture poster',
+      },
+    ],
+  },
   {
     year: 2024,
     date: '9 Mar 2024',
