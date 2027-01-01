@@ -1,6 +1,17 @@
+
 import { useEffect, useRef } from 'react';
-import { Link, Outlet, ScrollRestoration, useHref, useLocation, useMatches, useNavigationType } from 'react-router';
+import {
+  Link,
+  Outlet,
+  ScrollRestoration,
+  useHref,
+  useLocation,
+  useMatches,
+  useNavigationType,
+} from 'react-router';
+
 import { pages } from './config/pages';
+
 import { About } from './components/About';
 import { Faq } from './components/Faq';
 import { Fields } from './components/Fields';
@@ -27,30 +38,49 @@ function Home() {
   );
 }
 
-// Direct visits share the router's "default" key. Keep their scroll positions
-// separate so a previous visit to home cannot override a link to an event year.
+// Keep scroll positions separate for direct visits to different routes.
 function scrollKey({ key, pathname, search, hash }) {
-  return key === 'default' ? pathname + search + hash : key;
+  return key === 'default'
+    ? pathname + search + hash
+    : key;
 }
 
 export function App() {
   const main = useRef(null);
+
   const page = useMatches().at(-1).handle;
+
   const root = useHref('/');
+
   const { hash } = useLocation();
+
   const navigation = useNavigationType();
-  // Let ScrollRestoration jump immediately on direct visits and Back/Forward.
-  const smoothScroll = navigation !== 'POP' && hash && hash !== '#main';
+
+  const smoothScroll =
+    navigation !== 'POP' && hash && hash !== '#main';
 
   useEffect(() => {
-    const url = new URL(page.path, import.meta.env.VITE_SITE_URL || window.location.origin + root).href;
+    const url = new URL(
+      page.path,
+      import.meta.env.VITE_SITE_URL ||
+        window.location.origin + root
+    ).href;
+
     document.title = page.title;
+
     document.querySelector('link[rel="canonical"]').href = url;
+
     document.querySelector('meta[property="og:url"]').content = url;
-    for (const tag of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
+
+    for (const tag of document.querySelectorAll(
+      'meta[property="og:title"], meta[name="twitter:title"]'
+    )) {
       tag.content = page.title;
     }
-    const descriptions = 'meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]';
+
+    const descriptions =
+      'meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]';
+
     for (const tag of document.querySelectorAll(descriptions)) {
       tag.content = page.description;
     }
@@ -65,7 +95,9 @@ export function App() {
       >
         Skip to content
       </Link>
+
       <Header page={page} />
+
       <main
         id="main"
         className="grow has-[#projects]:grid has-[#projects]:grid-cols-1"
@@ -75,7 +107,9 @@ export function App() {
       >
         <Outlet />
       </main>
+
       <Footer />
+
       <ScrollRestoration getKey={scrollKey} />
     </>
   );
@@ -83,6 +117,7 @@ export function App() {
 
 function LoadingPage() {
   const page = useMatches().at(-1).handle;
+
   return <Header page={page} />;
 }
 
@@ -91,27 +126,54 @@ export const routes = [
     path: '/',
     Component: App,
     HydrateFallback: LoadingPage,
+
     children: [
-      { index: true, Component: Home, handle: pages.home },
+      {
+        index: true,
+        Component: Home,
+        handle: pages.home,
+      },
+
       {
         path: pages.events.path,
         handle: pages.events,
-        lazy: async () => ({ Component: (await import('./components/Events')).Events }),
+        lazy: async () => ({
+          Component: (await import('./components/Events')).Events,
+        }),
       },
+
       {
         path: pages.projects.path,
         handle: pages.projects,
-        lazy: async () => ({ Component: (await import('./components/Projects')).Projects }),
+        lazy: async () => ({
+          Component: (await import('./components/Projects')).Projects,
+        }),
       },
+
       {
         path: pages.team.path,
         handle: pages.team,
-        lazy: async () => ({ Component: (await import('./components/Team')).Team }),
+        lazy: async () => ({
+          Component: (await import('./components/Team')).Team,
+        }),
       },
+
+      // Individual article pages.
+      {
+        path: 'blogs/:slug/',
+        handle: pages.blogs,
+        lazy: async () => ({
+          Component: (await import('./components/BlogArticle')).BlogArticle,
+        }),
+      },
+
+      // Blog listing page.
       {
         path: pages.blogs.path,
         handle: pages.blogs,
-        lazy: async () => ({ Component: (await import('./components/Blogs')).Blogs }),
+        lazy: async () => ({
+          Component: (await import('./components/Blogs')).Blogs,
+        }),
       },
     ],
   },
