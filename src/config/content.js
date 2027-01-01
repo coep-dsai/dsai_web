@@ -55,59 +55,6 @@ export const STEPS = [
     d: 'Our hackathon: a weekend to ship an idea end to end.',
   },
 ];
-export const DOMAINS = [
-  ['ml', 'Machine learning'],
-  ['dl', 'Deep learning'],
-  ['nlp', 'NLP'],
-  ['cv', 'Computer vision'],
-  ['rl', 'Reinforcement learning'],
-  ['gen', 'Generative AI'],
-  ['ds', 'Data science'],
-  ['llm', 'LLMs'],
-];
-export const DOMAIN_EDGES = [
-  ['ml', 'dl'],
-  ['dl', 'nlp'],
-  ['dl', 'cv'],
-  ['ml', 'rl'],
-  ['dl', 'gen'],
-  ['ml', 'ds'],
-  ['nlp', 'llm'],
-  ['gen', 'llm'],
-  ['ds', 'cv'],
-];
-export const PROJECTS = [
-  {
-    t: 'Self-Correcting RAG System',
-    d: 'A retrieval-augmented generation pipeline that checks its answers against the retrieved sources and searches again when an answer is not supported.',
-    tech: 'Python, embeddings, vector search, LLMs',
-    l: ['llm', 'nlp', 'gen'],
-  },
-  {
-    t: 'Adaptive Auto-Harness',
-    d: 'An evaluation harness that writes and adapts its own test cases to find where a model is weak.',
-    tech: 'Python, LLM evaluation',
-    l: ['llm', 'ml', 'ds'],
-  },
-  {
-    t: 'Codebase Intelligent Assistant',
-    d: 'An assistant that indexes a repository so you can ask questions about the code in plain language.',
-    tech: 'Python, code embeddings, LLMs',
-    l: ['llm', 'nlp'],
-  },
-  {
-    t: 'LLM Hallucination Detection',
-    d: 'Methods for flagging statements a language model makes that the evidence does not support.',
-    tech: 'Python, NLP, classifiers',
-    l: ['llm', 'nlp', 'ml'],
-  },
-  {
-    t: 'Code Review Assistant',
-    d: 'A tool that reads pull requests and suggests review comments on bugs, style and design.',
-    tech: 'Python, LLMs, Git',
-    l: ['llm', 'gen', 'dl'],
-  },
-];
 export const FAQ = [
   {
     q: 'Do I need to know machine learning already?',

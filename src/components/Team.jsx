@@ -18,7 +18,7 @@ function terms(list) {
 }
 
 function MemberCard({ member, selected, root }) {
-  const { id, name, photo, roles } = member;
+  const { id, name, photo, roles, academicYear, github } = member;
   const initials = name.split(' ').map((word) => word[0]);
   return (
     <li>
@@ -31,7 +31,7 @@ function MemberCard({ member, selected, root }) {
         <div className="aspect-square overflow-hidden bg-tint text-ink">
           {photo ? (
             <img
-              className={`size-full object-cover object-[50%_35%] motion-safe:transition-[filter] ${selected ? '' : 'grayscale group-hover:grayscale-0'}`}
+              className="size-full object-cover object-[50%_35%]"
               src={root + photo}
               loading="lazy"
               decoding="async"
@@ -51,6 +51,15 @@ function MemberCard({ member, selected, root }) {
               <span className="mt-0.5 block text-sm">{terms(dates)}</span>
             </p>
           ))}
+          {academicYear && (
+            <div className={`mt-2 text-sm leading-snug ${selected ? 'text-soft' : 'text-muted'}`}>
+              <p>Year: {academicYear}</p>
+              {github && /^https?:\/\//.test(github) && (
+                <a className="underline" href={github} target="_blank" rel="noreferrer">GitHub</a>
+              )}
+              {github && !/^https?:\/\//.test(github) && <p>GitHub: {github}</p>}
+            </div>
+          )}
           {selected && (
             <Link
               className="mt-2 inline-flex min-h-11 w-full items-center gap-2 border-t border-edge text-sm font-medium hover:underline focus-visible:outline-white"
@@ -69,11 +78,33 @@ function Directory({ root, selected }) {
   const [query, setQuery] = useState('');
   const [year, setYear] = useState('');
   const search = query.toLowerCase().trim();
-  const members = TEAM.filter(({ name, roles }) =>
+  const members = TEAM.filter(({ name, roles, academicYear, github }) =>
     Object.entries(roles).some(([role, dates]) =>
-      (!year || dates.includes(Number(year))) && (name + ' ' + role).toLowerCase().includes(search),
+      (!year || dates.includes(Number(year))) && (name + ' ' + role + ' ' + (academicYear || '') + ' ' + (github || '')).toLowerCase().includes(search),
     ),
-  );
+  ).sort((a, b) => {
+    const is2026 = (m) => Object.values(m.roles).some((dates) => dates.includes(2026));
+    const headRoles = new Set([
+      'Core Team (Heads)', 'Ex-Core (Previous Heads)',
+      'Accounts Head', 'Finance Head', 'Outreach Head', 'Research Head',
+      'Technical Head', 'Club Secretary',
+    ]);
+    const head = (m) => Object.keys(m.roles).some((role) => headRoles.has(role));
+    const rank = (m) => {
+      if (m.name === 'Om Kulkarni') return 0;
+      if (head(m)) return 1;
+      if (m.name === 'Dr. Y. V. Haribhakta') return 2;
+      if (m.name === 'Trishna Ugale') return 2;
+      if (!is2026(m)) return 8;
+      if (m.academicYear === 'BTech') return 3;
+      if (m.academicYear === 'TY') return 4;
+      if (m.academicYear === 'FYMTech' || m.academicYear === 'SYMTech') return 5;
+      if (m.academicYear === 'SY') return 6;
+      if (m.academicYear === 'FY') return 7;
+      return 7;
+    };
+    return rank(a) - rank(b);
+  });
 
   return (
     <section id="directory" tabIndex={-1} aria-labelledby="directory-h" className="scroll-mt-6 border-t-2 border-ink pt-6 focus:outline-none">
@@ -144,7 +175,7 @@ export function Team() {
         <div>
           <h1 id="team-h" className="mb-4 text-section">{TEAM.length} people built this club.</h1>
           <p className="max-w-[44ch] text-copy">
-            Meet the students and faculty behind DSAI from 2018 to 2024. Each dot links to one person’s card.
+            Meet the students and faculty behind DSAI from 2018 to 2026. Each dot links to one person’s card.
           </p>
           <Link to="#directory" className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium underline underline-offset-4">
             Browse everyone <span aria-hidden="true">↓</span>

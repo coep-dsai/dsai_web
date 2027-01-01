@@ -5,7 +5,9 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { routes } from './App';
 import { BLOGS } from './config/blogs';
 import { PHOTOS, STATS } from './config/content';
+import { DOMAINS, GROUPS, OTHER_REPOS, PROJECTS } from './config/projects';
 import { EVENTS } from './config/events';
+import { TEAM } from './config/team';
 import { buildPoints, clickInput, heroLayout, HERO_SEED, HERO_SIZES, outputPercentages } from './hero/scene';
 import { makeNet } from './ml/net';
 import { renderHome } from './prerender';
@@ -62,7 +64,7 @@ it.each([
   ['blogs', 'events', 'Club blogs.'],
   ['events', 'projects', 'Club events.'],
   ['projects', 'team', 'What members are building.'],
-  ['team', 'projects', '66 people built this club.'],
+  ['team', 'projects', `${TEAM.length} people built this club.`],
 ])('renders a standalone %s page with links back to home', async (page, other, heading) => {
   const html = await renderRoute('/' + page + '/');
   expect(html.match(/<h1\b/g)).toHaveLength(1);
@@ -75,6 +77,24 @@ it.each([
   expect(html).toContain('href="/#join"');
   expect(html).toContain('aria-current="page"');
   expect(html).toContain('src="/assets/logos/dsai-header.webp"');
+});
+
+it('gives every project a complete brief that the list, graph and links can reach', async () => {
+  const html = await renderRoute('/projects/');
+  const fields = DOMAINS.map(([id]) => id);
+  expect(new Set(PROJECTS.map(({ id }) => id)).size).toBe(PROJECTS.length);
+  expect(html.match(/<details\b/g)).toHaveLength(PROJECTS.length);
+  expect(html.match(/aria-pressed=/g)).toHaveLength(PROJECTS.length);
+  for (const project of PROJECTS) {
+    expect(html).toContain(`<details id="${project.id}"`);
+    expect(GROUPS).toContain(project.group);
+    expect(project.fields.length).toBeGreaterThan(0);
+    expect(project.fields.every((field) => fields.includes(field))).toBe(true);
+    expect(project.summary && project.problem && project.stack).toBeTruthy();
+  }
+  for (const { repo = '' } of [...PROJECTS, ...OTHER_REPOS]) {
+    expect(html).toContain(`href="https://github.com/coep-dsai/${repo}"`);
+  }
 });
 
 it('resolves direct links, anchors and assets under the GitHub Pages base path', async () => {
