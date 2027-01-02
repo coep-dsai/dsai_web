@@ -51,7 +51,7 @@ The three hero phases live in `src/hero/`. The models and five field demos are i
 
 ## Checks and publishing
 
-GitHub Actions tests and builds pull requests targeting `main`. Pushes to `main` also deploy the production build to [GitHub Pages](https://coep-dsai.github.io/dsai_web/). The workflow sets `VITE_SITE_URL` in `.github/workflows/pages.yml`. The original static website is preserved on the `legacy` branch and at tag `v1.0.0`.
+GitHub Actions tests and builds pull requests targeting `main`. Pushes to `main` also deploy the production build to [GitHub Pages](https://coep-dsai.github.io/dsai_web/). The workflow sets `VITE_SITE_URL` to `https://dsaicoeptech.duckdns.org/` for the sitemap and canonical links in `.github/workflows/pages.yml`. The original static website is preserved on the `legacy` branch and at tag `v1.0.0`.
 
 ```sh
 npm test

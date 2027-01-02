@@ -1,4 +1,4 @@
-import { pages } from './pages.js';
+import { pages, publishedPages } from './pages.js';
 
 export function discoveryFiles(siteUrl) {
   const url = (path) => new URL(path, siteUrl).href;
@@ -38,6 +38,15 @@ export function discoveryFiles(siteUrl) {
   };
 
   return {
+    'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${url('sitemap.xml')}\n`,
+    'sitemap.xml': [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...publishedPages.map(({ path }) =>
+        `  <url><loc>${url(path).replaceAll('&', '&amp;')}</loc></url>`),
+      '</urlset>',
+      '',
+    ].join('\n'),
     'llms.txt': index,
     '.well-known/ai-catalog.json': JSON.stringify(catalog, null, 2) + '\n',
   };

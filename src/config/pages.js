@@ -1,3 +1,5 @@
+import { BLOGS } from './blogs.js';
+
 // Shared by React Router and the static links generated for GitHub Pages.
 export const pages = {
   home: {
@@ -26,3 +28,12 @@ export const pages = {
     description: 'Read tutorials and research notes from DSAI COEP members on Python, computer vision, forecasting and machine learning.',
   },
 };
+
+export const articlePages = BLOGS.map(({ slug, title, author, category }) => ({
+  slug,
+  path: `${pages.blogs.path}${slug}/`,
+  title: `${title} | DSAI COEP`,
+  description: `${title} by ${author}. A DSAI COEP article on ${category}.`,
+}));
+
+export const publishedPages = [...Object.values(pages), ...articlePages];

@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, runnerImport } from 'vite';
 import react from '@vitejs/plugin-react';
 import { discoveryFiles } from './src/config/discovery.js';
-import { pages } from './src/config/pages.js';
+import { pages, publishedPages } from './src/config/pages.js';
 
 function pageHtml(template, page, content = '') {
   const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
@@ -19,13 +19,15 @@ function discovery() {
   return {
     name: 'site-discovery',
     configResolved(config) {
-      files = discoveryFiles(config.env.VITE_SITE_URL || 'https://coep-dsai.github.io/dsai_web/');
+      config.env.VITE_SITE_URL ||= 'https://dsaicoeptech.duckdns.org/';
+      files = discoveryFiles(config.env.VITE_SITE_URL);
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const path = req.url.split('?')[0].slice(1);
         if (!Object.hasOwn(files, path)) return next();
-        const type = path.endsWith('.json') ? 'application/json' : 'text/plain';
+        const types = { json: 'application/json', xml: 'application/xml' };
+        const type = types[path.split('.').pop()] || 'text/plain';
         res.setHeader('Content-Type', type + '; charset=utf-8');
         res.end(files[path]);
       });
@@ -55,12 +57,13 @@ const staticRoutes = {
     const template = index.source;
     const { module } = await runnerImport('./src/prerender.jsx', { configFile: false });
     index.source = pageHtml(template, pages.home, module.renderHome());
-    for (const page of Object.values(pages)) {
+    for (const page of publishedPages) {
       if (!page.path) continue;
+      const relativeRoot = '../'.repeat(page.path.split('/').length - 1);
       this.emitFile({
         type: 'asset',
         fileName: page.path + 'index.html',
-        source: pageHtml(template.replaceAll('"./', '"../'), page),
+        source: pageHtml(template.replaceAll('"./', '"' + relativeRoot), page),
       });
     }
   },

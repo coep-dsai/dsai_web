@@ -1,3 +1,4 @@
+import { BLOGS } from './blogs';
 import { existsSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { discoveryFiles } from './discovery';
@@ -22,5 +23,18 @@ it.each(['https://example.org/', 'https://example.org/dsai_web/'])(
       expect(existsSync('public/' + entry.url.slice(base.length))).toBe(true);
       expect(index).toContain(`](${entry.url})`);
     }
+  },
+);
+
+it.each(['https://example.org/', 'https://example.org/dsai_web/'])(
+  'advertises one sitemap URL per page and article under %s',
+  (base) => {
+    const files = discoveryFiles(base);
+    expect(files['robots.txt']).toContain('Sitemap: ' + base + 'sitemap.xml');
+    const locations = [...files['sitemap.xml'].matchAll(/<loc>(.*?)<\/loc>/g)];
+    expect(locations.map((match) => match[1]).sort()).toEqual([
+      ...Object.values(pages).map(({ path }) => base + path),
+      ...BLOGS.map(({ slug }) => base + 'blogs/' + slug + '/'),
+    ].sort());
   },
 );

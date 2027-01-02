@@ -10,7 +10,7 @@ import {
   useNavigationType,
 } from 'react-router';
 
-import { pages } from './config/pages';
+import { articlePages, pages } from './config/pages';
 
 import { About } from './components/About';
 import { Faq } from './components/Faq';
@@ -48,7 +48,10 @@ function scrollKey({ key, pathname, search, hash }) {
 export function App() {
   const main = useRef(null);
 
-  const page = useMatches().at(-1).handle;
+  const { handle, params } = useMatches().at(-1);
+  const page = params.slug
+    ? articlePages.find(({ slug }) => slug === params.slug) ?? handle
+    : handle;
 
   const root = useHref('/');
 
@@ -116,7 +119,10 @@ export function App() {
 }
 
 function LoadingPage() {
-  const page = useMatches().at(-1).handle;
+  const { handle, params } = useMatches().at(-1);
+  const page = params.slug
+    ? articlePages.find(({ slug }) => slug === params.slug) ?? handle
+    : handle;
 
   return <Header page={page} />;
 }
